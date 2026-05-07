@@ -1,0 +1,110 @@
+/**
+ * مكتبة اختصارات Office
+ * Office Shortcuts Library
+ */
+
+const SHORTCUTS = [
+  // Word
+  { app: 'word', category: 'تنسيق', keys: 'Ctrl + B', description: 'تثبيت/إلغاء الخط العريض', tip: 'الأكثر استخداماً' },
+  { app: 'word', category: 'تنسيق', keys: 'Ctrl + I', description: 'مائل (Italic)' },
+  { app: 'word', category: 'تنسيق', keys: 'Ctrl + U', description: 'تسطير (Underline)' },
+  { app: 'word', category: 'تنسيق', keys: 'Ctrl + Shift + N', description: 'إعادة النص لتنسيق Normal' },
+  { app: 'word', category: 'تنقّل', keys: 'Ctrl + Home', description: 'الذهاب لبداية المستند' },
+  { app: 'word', category: 'تنقّل', keys: 'Ctrl + End', description: 'الذهاب لنهاية المستند' },
+  { app: 'word', category: 'تنقّل', keys: 'Ctrl + F', description: 'بحث في المستند' },
+  { app: 'word', category: 'تنقّل', keys: 'Ctrl + H', description: 'بحث واستبدال' },
+  { app: 'word', category: 'تنقّل', keys: 'Ctrl + G', description: 'الذهاب لصفحة محددة' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + C', description: 'نسخ' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + X', description: 'قص' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + V', description: 'لصق' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + Shift + V', description: 'لصق نص فقط (بدون تنسيق)', tip: 'مفيد جداً للنسخ من الويب' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + Z', description: 'تراجع' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + Y', description: 'إعادة' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + A', description: 'تحديد الكل' },
+  { app: 'word', category: 'تحرير', keys: 'Ctrl + S', description: 'حفظ' },
+  { app: 'word', category: 'تحرير', keys: 'F12', description: 'حفظ باسم' },
+  { app: 'word', category: 'احترافي', keys: 'Alt + Shift + ↑/↓', description: 'تحريك الفقرة لأعلى/لأسفل', tip: 'سريع جداً!' },
+  { app: 'word', category: 'احترافي', keys: 'Ctrl + Enter', description: 'فاصل صفحة (Page Break)' },
+  { app: 'word', category: 'احترافي', keys: 'Ctrl + Shift + L', description: 'إنشاء قائمة نقطية' },
+  { app: 'word', category: 'احترافي', keys: 'Ctrl + Click', description: 'تحديد جملة كاملة' },
+  
+  // Excel
+  { app: 'excel', category: 'تحرير', keys: 'Ctrl + Z', description: 'تراجع' },
+  { app: 'excel', category: 'تحرير', keys: 'Ctrl + Y', description: 'إعادة' },
+  { app: 'excel', category: 'تحرير', keys: 'Ctrl + S', description: 'حفظ' },
+  { app: 'excel', category: 'تحرير', keys: 'F2', description: 'تحرير الخلية الحالية' },
+  { app: 'excel', category: 'تحرير', keys: 'Ctrl + ;', description: 'إدخال التاريخ الحالي', tip: 'لا تحتاج كتابته يدوياً!' },
+  { app: 'excel', category: 'تحرير', keys: 'Ctrl + Shift + ;', description: 'إدخال الوقت الحالي' },
+  { app: 'excel', category: 'تحرير', keys: 'Ctrl + D', description: 'نسخ من الخلية العلوية' },
+  { app: 'excel', category: 'تحرير', keys: 'Ctrl + R', description: 'نسخ من الخلية اليسرى' },
+  { app: 'excel', category: 'تنقّل', keys: 'Ctrl + ↑/↓/←/→', description: 'الانتقال لآخر خلية في الاتجاه' },
+  { app: 'excel', category: 'تنقّل', keys: 'Ctrl + Home', description: 'العودة لبداية الورقة' },
+  { app: 'excel', category: 'تنقّل', keys: 'Ctrl + End', description: 'الذهاب لآخر خلية بها بيانات' },
+  { app: 'excel', category: 'تنقّل', keys: 'Ctrl + Page Up/Down', description: 'التنقّل بين الأوراق (Sheets)' },
+  { app: 'excel', category: 'تحديد', keys: 'Ctrl + Shift + ↑/↓/←/→', description: 'تحديد حتى آخر خلية في الاتجاه' },
+  { app: 'excel', category: 'تحديد', keys: 'Ctrl + A', description: 'تحديد كل البيانات المتصلة' },
+  { app: 'excel', category: 'تحديد', keys: 'Ctrl + Space', description: 'تحديد العمود كاملاً' },
+  { app: 'excel', category: 'تحديد', keys: 'Shift + Space', description: 'تحديد الصف كاملاً' },
+  { app: 'excel', category: 'تنسيق', keys: 'Ctrl + 1', description: 'فتح نافذة Format Cells', tip: 'الأهم في Excel' },
+  { app: 'excel', category: 'تنسيق', keys: 'Ctrl + Shift + $', description: 'تنسيق عملة' },
+  { app: 'excel', category: 'تنسيق', keys: 'Ctrl + Shift + %', description: 'تنسيق نسبة مئوية' },
+  { app: 'excel', category: 'تنسيق', keys: 'Ctrl + Shift + #', description: 'تنسيق تاريخ' },
+  { app: 'excel', category: 'احترافي', keys: 'Alt + =', description: 'إدراج SUM تلقائياً', tip: 'يوفر نصف الوقت' },
+  { app: 'excel', category: 'احترافي', keys: 'F4', description: 'تثبيت المرجع ($A$1)', tip: 'أهم اختصار في الصيغ' },
+  { app: 'excel', category: 'احترافي', keys: 'Ctrl + T', description: 'تحويل النطاق إلى Table' },
+  { app: 'excel', category: 'احترافي', keys: 'Alt + N + V', description: 'إنشاء Pivot Table' },
+  { app: 'excel', category: 'احترافي', keys: 'Ctrl + Shift + L', description: 'تفعيل/إيقاف الفلاتر' },
+  
+  // Outlook
+  { app: 'outlook', category: 'بريد', keys: 'Ctrl + N', description: 'بريد جديد' },
+  { app: 'outlook', category: 'بريد', keys: 'Ctrl + R', description: 'الرد على البريد الحالي' },
+  { app: 'outlook', category: 'بريد', keys: 'Ctrl + Shift + R', description: 'الرد للجميع (Reply All)' },
+  { app: 'outlook', category: 'بريد', keys: 'Ctrl + F', description: 'إعادة توجيه (Forward)' },
+  { app: 'outlook', category: 'بريد', keys: 'Ctrl + Enter', description: 'إرسال البريد' },
+  { app: 'outlook', category: 'بريد', keys: 'Ctrl + K', description: 'فحص الأسماء (Check Names)' },
+  { app: 'outlook', category: 'تنقّل', keys: 'Ctrl + 1', description: 'الذهاب للبريد' },
+  { app: 'outlook', category: 'تنقّل', keys: 'Ctrl + 2', description: 'الذهاب للتقويم' },
+  { app: 'outlook', category: 'تنقّل', keys: 'Ctrl + 3', description: 'الذهاب لجهات الاتصال' },
+  { app: 'outlook', category: 'تنقّل', keys: 'Ctrl + 4', description: 'الذهاب للمهام' },
+  { app: 'outlook', category: 'احترافي', keys: 'Ctrl + Shift + V', description: 'نقل الرسالة لمجلد', tip: 'بدل السحب والإفلات' },
+  { app: 'outlook', category: 'احترافي', keys: 'Ctrl + Shift + G', description: 'تعليم برسالة لمتابعة لاحقة' },
+  { app: 'outlook', category: 'احترافي', keys: 'Ctrl + D', description: 'حذف الرسالة' },
+  { app: 'outlook', category: 'احترافي', keys: 'Ctrl + Q', description: 'تعليم كمقروء' },
+  { app: 'outlook', category: 'احترافي', keys: 'Ctrl + U', description: 'تعليم كغير مقروء' },
+  
+  // PowerPoint
+  { app: 'powerpoint', category: 'إنشاء', keys: 'Ctrl + M', description: 'إضافة شريحة جديدة' },
+  { app: 'powerpoint', category: 'إنشاء', keys: 'Ctrl + D', description: 'تكرار الشريحة الحالية' },
+  { app: 'powerpoint', category: 'إنشاء', keys: 'Ctrl + Enter', description: 'الانتقال للعنصر التالي في الشريحة' },
+  { app: 'powerpoint', category: 'عرض', keys: 'F5', description: 'بدء العرض من البداية' },
+  { app: 'powerpoint', category: 'عرض', keys: 'Shift + F5', description: 'بدء العرض من الشريحة الحالية' },
+  { app: 'powerpoint', category: 'عرض', keys: 'Esc', description: 'إنهاء العرض' },
+  { app: 'powerpoint', category: 'عرض', keys: 'B', description: 'شاشة سوداء أثناء العرض' },
+  { app: 'powerpoint', category: 'عرض', keys: 'W', description: 'شاشة بيضاء أثناء العرض' },
+  { app: 'powerpoint', category: 'عرض', keys: 'رقم + Enter', description: 'الانتقال لشريحة محددة' },
+  { app: 'powerpoint', category: 'تحرير', keys: 'Ctrl + Shift + C', description: 'نسخ التنسيق فقط' },
+  { app: 'powerpoint', category: 'تحرير', keys: 'Ctrl + Shift + V', description: 'لصق التنسيق' },
+  
+  // عام
+  { app: 'general', category: 'Windows', keys: 'Win + L', description: 'قفل الكمبيوتر', tip: 'استخدمه عند مغادرة المكتب' },
+  { app: 'general', category: 'Windows', keys: 'Win + D', description: 'إظهار سطح المكتب' },
+  { app: 'general', category: 'Windows', keys: 'Win + E', description: 'فتح File Explorer' },
+  { app: 'general', category: 'Windows', keys: 'Win + V', description: 'محفوظات الحافظة (Clipboard History)', tip: 'يحفظ آخر ٢٥ نسخة' },
+  { app: 'general', category: 'Windows', keys: 'Alt + Tab', description: 'التنقل بين النوافذ' },
+  { app: 'general', category: 'Windows', keys: 'Win + Tab', description: 'عرض كل النوافذ والـ Desktops' },
+  { app: 'general', category: 'Windows', keys: 'Win + Shift + S', description: 'لقطة شاشة جزئية', tip: 'بديل Print Screen' },
+  { app: 'general', category: 'متصفح', keys: 'Ctrl + T', description: 'فتح تبويب جديد' },
+  { app: 'general', category: 'متصفح', keys: 'Ctrl + W', description: 'إغلاق التبويب' },
+  { app: 'general', category: 'متصفح', keys: 'Ctrl + Shift + T', description: 'استعادة آخر تبويب مغلق' },
+  { app: 'general', category: 'متصفح', keys: 'Ctrl + Tab', description: 'التنقّل بين التبويبات' },
+  { app: 'general', category: 'متصفح', keys: 'Ctrl + L', description: 'الانتقال لشريط العنوان' }
+];
+
+const SHORTCUT_APPS = {
+  all: { name: 'كل التطبيقات', icon: '⌨️', color: '#0a1f44' },
+  word: { name: 'Word', icon: '📝', color: '#2b579a' },
+  excel: { name: 'Excel', icon: '📊', color: '#217346' },
+  outlook: { name: 'Outlook', icon: '📧', color: '#0078d4' },
+  powerpoint: { name: 'PowerPoint', icon: '📑', color: '#d24726' },
+  general: { name: 'Windows / متصفح', icon: '🖥️', color: '#5e5e5e' }
+};

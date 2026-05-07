@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار نمط المدير — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <style>
+    .question-progress {
+      display: flex;
+      gap: 0.3em;
+      margin-bottom: 1.5em;
+    }
+    .progress-segment {
+      flex: 1;
+      height: 4px;
+      background: var(--color-cream-dark);
+      border-radius: 2px;
+      transition: background var(--duration) var(--ease);
+    }
+    .progress-segment.active { background: var(--color-gold); }
+    .result-card {
+      background: linear-gradient(135deg, var(--color-navy-dark), #1a4480);
+      color: white;
+      padding: 2.5em;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      border: 3px solid var(--color-gold);
+    }
+    .result-icon { font-size: 4rem; margin-bottom: 0.5em; }
+    .result-card h2 { color: var(--color-gold-light); margin: 0.3em 0; }
+    .strategy-section { padding: 1.5em; background: var(--color-paper); border-radius: var(--radius-md); margin-top: 1em; border-right: 4px solid var(--color-gold); }
+    .strategy-section h3 { margin-top: 0; color: var(--color-navy-dark); }
+    .strategy-section ul { padding-right: 1.2em; }
+    .strategy-section li { margin: 0.5em 0; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a> <span>›</span>
+          <a href="../index.html#tools">الأدوات</a> <span>›</span>
+          <span>نمط المدير</span>
+        </div>
+        <h1>اختبار <span class="gold">نمط مديرك</span></h1>
+        <p class="page-header-en">Discover Your Manager's Style — Adapt Your Approach</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em; max-width: 800px;">
+    
+    <div id="intro">
+      <div class="card">
+        <h2 style="margin-top: 0;">٨ أسئلة عن سلوك مديرك</h2>
+        <p>أجب بصدق عن سلوك مديرك الفعلي (لا ما تتمناه). سيظهر النمط الأكثر سيطرة + استراتيجية تعامل مفصلة معه.</p>
+        <div class="box box-tip">
+          <p><strong>ملاحظة:</strong> معظم المديرين خليط من نمطين، لكن واحداً مهيمن.</p>
+        </div>
+        <button class="btn btn-gold btn-lg" id="start-btn">ابدأ الاختبار 👔</button>
+      </div>
+    </div>
+    
+    <div id="quiz" class="hidden">
+      <div class="question-progress" id="progress"></div>
+      <div id="question-area"></div>
+    </div>
+    
+    <div id="results" class="hidden"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    const QUESTIONS = [
+      {
+        q: 'كيف يتخذ مديرك القرارات عادة؟',
+        options: [
+          { text: 'بسرعة، دون كثير من الأسئلة', type: 'dominant' },
+          { text: 'يحتاج بيانات وتحليلات قبل أي قرار', type: 'analyst' },
+          { text: 'يستشير الفريق ويبحث عن إجماع', type: 'friendly' },
+          { text: 'يقفز بين الأفكار، يقرّر بناءً على الإلهام', type: 'creative' }
+        ]
+      },
+      {
+        q: 'عندما تقدم له تقريراً، يفضّل:',
+        options: [
+          { text: 'الخلاصة في سطرين، والباقي إن سأل', type: 'dominant' },
+          { text: 'كل التفاصيل، الأرقام، والمصادر', type: 'analyst' },
+          { text: 'يسأل عن رأي الفريق أيضاً', type: 'friendly' },
+          { text: 'العنوان الكبير، ثم يبدأ بطرح أسئلة جانبية', type: 'creative' }
+        ]
+      },
+      {
+        q: 'في الاجتماعات، كيف يتحدث؟',
+        options: [
+          { text: 'مباشر، حازم، يقطع المداخلات الطويلة', type: 'dominant' },
+          { text: 'هادئ، يطرح أسئلة دقيقة، يدوّن ملاحظات', type: 'analyst' },
+          { text: 'يهتم بمشاعر الحاضرين، يتجنب الصدام', type: 'friendly' },
+          { text: 'حماسي، يطرح أفكاراً كثيرة، ينتقل بين المواضيع', type: 'creative' }
+        ]
+      },
+      {
+        q: 'عند حدوث مشكلة، رد فعله الأول:',
+        options: [
+          { text: '"أعطني الحل، ليس المشكلة"', type: 'dominant' },
+          { text: '"دعنا نحلّل ما حدث بالضبط"', type: 'analyst' },
+          { text: '"كيف يشعر الفريق؟ كيف نتعاون لحلها؟"', type: 'friendly' },
+          { text: '"عندي ٣ أفكار جديدة قد تحلّها أو تتجاوزها"', type: 'creative' }
+        ]
+      },
+      {
+        q: 'ما الذي يزعجه أكثر في عملك؟',
+        options: [
+          { text: 'البطء في التنفيذ', type: 'dominant' },
+          { text: 'الأخطاء في التفاصيل والأرقام', type: 'analyst' },
+          { text: 'التوتر بين أعضاء الفريق', type: 'friendly' },
+          { text: 'العمل الروتيني بلا إبداع', type: 'creative' }
+        ]
+      },
+      {
+        q: 'ما الذي يقدّره فيك أكثر؟',
+        options: [
+          { text: 'إنجاز المهام بسرعة وبدون كثير شرح', type: 'dominant' },
+          { text: 'الدقة والاحترافية في الوثائق', type: 'analyst' },
+          { text: 'بناء علاقات جيدة مع الفريق', type: 'friendly' },
+          { text: 'القدرة على مواكبة أفكاره المتقافزة', type: 'creative' }
+        ]
+      },
+      {
+        q: 'كيف يعطي التغذية الراجعة؟',
+        options: [
+          { text: 'مباشرة، أحياناً قاسية، لكن واضحة', type: 'dominant' },
+          { text: 'بالتفصيل، مع أمثلة محددة وبيانات', type: 'analyst' },
+          { text: 'بلطف، يُغلّف النقد بمدح', type: 'friendly' },
+          { text: 'بشكل عام، يقفز بين النقاط', type: 'creative' }
+        ]
+      },
+      {
+        q: 'في وقت الضغط، تصرّفه:',
+        options: [
+          { text: 'يتولى القيادة بحزم ويصدر أوامر سريعة', type: 'dominant' },
+          { text: 'يطلب وقتاً للتحليل ويخطّط بدقة', type: 'analyst' },
+          { text: 'يجمع الفريق ليأخذ قراراً جماعياً', type: 'friendly' },
+          { text: 'يبتكر حلاً غير تقليدي على الفور', type: 'creative' }
+        ]
+      }
+    ];
+    
+    const RESULTS = {
+      dominant: {
+        title: 'القائد المسيطر',
+        titleEn: 'The Dominant Leader',
+        icon: '⚡',
+        description: 'يحب التحكم، يقرر بسرعة، يكره التفاصيل الزائدة، يريد الجوهر فوراً.',
+        strategies: [
+          'اكتب باختصار شديد: ٣ نقاط ماكسيمم',
+          'قدّم له حلولاً جاهزة، لا مشاكل مفتوحة',
+          'إذا أردت قراراً، اعطه ٣ خيارات + توصيتك',
+          'لا تشرح إلا إذا سأل — أعد الشرح متى طلب',
+          'احترم وقته: اجتماعات ١٥ دقيقة كحد أقصى',
+          'استخدم الأرقام: "٢٠٪ زيادة" أفضل من "زيادة ملحوظة"'
+        ]
+      },
+      analyst: {
+        title: 'المحلّل الدقيق',
+        titleEn: 'The Detail-Oriented Analyst',
+        icon: '🔬',
+        description: 'يحب الأرقام، التحليل، البيانات، والوثائق المكتملة قبل أي قرار.',
+        strategies: [
+          'قدّم التقارير الكاملة مع المصادر والمراجع',
+          'لا تختصر — هو يقرأ كل التفاصيل ويُقدّرها',
+          'استخدم الجداول، الرسوم البيانية، والـ Excel',
+          'وثّق كل قرار وكل اجتماع بدقة',
+          'استبق أسئلته: ضع قسم FAQ في تقاريرك',
+          'لا تبدأ بقرار قبل أن يتم التحليل'
+        ]
+      },
+      friendly: {
+        title: 'الودود التعاوني',
+        titleEn: 'The Friendly Collaborator',
+        icon: '🤝',
+        description: 'يهتم بالعلاقات، يكره الصراع، يبحث عن إجماع، يهتم بمشاعر الفريق.',
+        strategies: [
+          'اذكر آراء الفريق في تقاريرك ("اتفق الجميع على...")',
+          'اقترح حلولاً ترضي معظم الأطراف',
+          'تجنّب الصراحة الجارحة — اختر كلمات لطيفة',
+          'استثمر في الحديث الشخصي قبل الموضوع',
+          'إذا كان هناك خلاف، اقترح وساطة لا قراراً فردياً',
+          'أرسل ملاحظات شكر للفريق نيابة عنه'
+        ]
+      },
+      creative: {
+        title: 'المُلهِم الإبداعي',
+        titleEn: 'The Inspirational Creative',
+        icon: '✨',
+        description: 'أفكار كثيرة، طاقة عالية، تفاصيل قليلة، يقفز بين المواضيع، يحب الجديد.',
+        strategies: [
+          'دوّن كل فكرة يطرحها — حتى لو نسي هو',
+          'حافظ على الزخم: لا تثبط حماسه بـ "هذا صعب"',
+          'كن أنت "حافظ التفاصيل" التي ينساها',
+          'قدّم له "خرائط ذهنية" بدلاً من الجداول',
+          'احذر النسيان: ذكّره بالمواعيد قبل وقت كافٍ',
+          'استخدم القصص والأمثلة، لا الأرقام الجافة'
+        ]
+      }
+    };
+    
+    let answers = [];
+    let currentQ = 0;
+    
+    function buildProgress() {
+      document.getElementById('progress').innerHTML = QUESTIONS.map((_, i) => 
+        `<div class="progress-segment ${i <= currentQ ? 'active' : ''}"></div>`
+      ).join('');
+    }
+    
+    function showQuestion() {
+      buildProgress();
+      const q = QUESTIONS[currentQ];
+      
+      document.getElementById('question-area').innerHTML = `
+        <div class="card">
+          <div style="font-family: var(--font-en-display); color: var(--color-gold-dark); letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.85rem;">
+            Question ${toAr(currentQ + 1)} of ${toAr(QUESTIONS.length)}
+          </div>
+          <h2 style="margin: 0.5em 0 1.5em;">${q.q}</h2>
+          <div id="options-list">
+            ${q.options.map((opt, i) => `
+              <div class="option" data-type="${opt.type}" data-idx="${i}">
+                <div class="option-marker">${'أبجد'[i]}</div>
+                <div>${opt.text}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          answers.push(opt.dataset.type);
+          if (currentQ < QUESTIONS.length - 1) {
+            currentQ++;
+            showQuestion();
+          } else {
+            showResults();
+          }
+        });
+      });
+    }
+    
+    function showResults() {
+      // عد الأنماط
+      const counts = { dominant: 0, analyst: 0, friendly: 0, creative: 0 };
+      answers.forEach(a => counts[a]++);
+      
+      // النمط الأكثر
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const primary = sorted[0][0];
+      const secondary = sorted[1][1] > 0 ? sorted[1][0] : null;
+      
+      const result = RESULTS[primary];
+      
+      Storage.set('managerType', { primary, secondary, counts, date: new Date().toISOString() });
+      
+      document.getElementById('quiz').classList.add('hidden');
+      document.getElementById('results').classList.remove('hidden');
+      
+      document.getElementById('results').innerHTML = `
+        <div class="result-card">
+          <div class="result-icon">${result.icon}</div>
+          <p style="font-family: var(--font-en-display); letter-spacing: 0.2em; opacity: 0.7; margin: 0;">YOUR MANAGER IS</p>
+          <h2>${result.title}</h2>
+          <p style="font-style: italic; opacity: 0.9; font-family: var(--font-en-display);">${result.titleEn}</p>
+          <p style="margin: 1em auto; max-width: 30em;">${result.description}</p>
+          ${secondary ? `<p style="opacity: 0.8; font-size: 0.9rem;">سمات ثانوية: ${RESULTS[secondary].title}</p>` : ''}
+        </div>
+        
+        <div class="strategy-section">
+          <h3>🎯 استراتيجية التعامل مع هذا النمط</h3>
+          <ul>
+            ${result.strategies.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+        
+        <div class="box box-gold mt-3">
+          <h4>📌 ملاحظة مهمة</h4>
+          <p>هذا التصنيف <strong>ليس قالباً جامداً</strong>. مع الوقت، سترى تنوّعاً في سلوك مديرك. الأهم أن تتعلّم متى يكون أي نمط مهيمناً (مثلاً: في الأزمات يصبح أكثر "Dominant").</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2em; display: flex; gap: 1em; justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="location.reload()">🔄 إعادة الاختبار</button>
+          <a href="../index.html#tools" class="btn btn-gold">للأدوات الأخرى</a>
+        </div>
+      `;
+    }
+    
+    document.getElementById('start-btn').addEventListener('click', () => {
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('quiz').classList.remove('hidden');
+      currentQ = 0;
+      answers = [];
+      showQuestion();
+    });
+  </script>
+</body>
+</html>

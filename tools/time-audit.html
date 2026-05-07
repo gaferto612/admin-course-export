@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محاسبة الوقت — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <style>
+    .audit-grid { display: grid; grid-template-columns: 1fr; gap: 1.5em; }
+    @media (min-width: 1024px) { .audit-grid { grid-template-columns: 1fr 1fr; } }
+    .activity-row {
+      display: grid; grid-template-columns: 1fr 100px 100px auto; gap: 0.5em; align-items: center;
+      padding: 0.5em 0;
+    }
+    @media (max-width: 768px) { .activity-row { grid-template-columns: 1fr; } }
+    
+    .category-tag {
+      padding: 0.25em 0.7em; border-radius: 100px; font-size: 0.85rem; font-weight: 600;
+    }
+    .cat-deep { background: #2e7d32; color: white; }
+    .cat-admin { background: #1976d2; color: white; }
+    .cat-meeting { background: #d4af37; color: #5d4037; }
+    .cat-comm { background: #7b1fa2; color: white; }
+    .cat-break { background: #757575; color: white; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a> <span>›</span>
+          <a href="../index.html#tools">الأدوات</a> <span>›</span>
+          <span>محاسبة الوقت</span>
+        </div>
+        <h1>محاسبة <span class="gold">الوقت</span></h1>
+        <p class="page-header-en">Discover Where Your Time Actually Goes</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <div class="box box-key">
+      <h4>⏱ كيف تستفيد؟</h4>
+      <p>سجّل أنشطتك اليومية بالأوقات الفعلية لمدة أسبوع. ستفاجأ كم تضيع على المقاطعات والاجتماعات. النتائج تظهر كرسم دائري + توصيات للتحسين.</p>
+    </div>
+    
+    <div class="audit-grid mt-3">
+      <div class="day-log">
+        <h2 style="margin-top: 0;">سجّل نشاطاً</h2>
+        
+        <div class="form-group">
+          <label>اسم النشاط</label>
+          <input type="text" id="activity-name" placeholder="مثال: الرد على بريد المدير" />
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>المدة (دقيقة)</label>
+            <input type="number" id="activity-duration" min="1" placeholder="30" />
+          </div>
+          <div class="form-group">
+            <label>الفئة</label>
+            <select id="activity-category">
+              <option value="deep">🎯 عمل عميق</option>
+              <option value="admin">📋 عمل إداري</option>
+              <option value="meeting">👥 اجتماعات</option>
+              <option value="comm">💬 تواصل/بريد</option>
+              <option value="break">☕ استراحة</option>
+            </select>
+          </div>
+        </div>
+        
+        <button class="btn btn-gold" id="add-btn" style="width: 100%;">إضافة النشاط</button>
+        
+        <h3 style="margin-top: 1.5em;">أنشطة اليوم</h3>
+        <div id="activities-list" style="background: var(--color-paper); padding: 0.5em; border-radius: var(--radius-md); border: 1px solid var(--color-line);"></div>
+        
+        <button class="btn btn-ghost" id="reset-btn" style="margin-top: 1em; width: 100%;">🔄 مسح اليوم</button>
+      </div>
+      
+      <div class="day-log">
+        <h2 style="margin-top: 0;">📊 تحليل وقتك</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1em; margin-bottom: 1.5em;">
+          <div class="stat-card">
+            <div class="stat-card-num" id="total-hours">٠</div>
+            <div class="stat-card-label">إجمالي الساعات</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num" id="deep-hours">٠</div>
+            <div class="stat-card-label">ساعات العمل العميق</div>
+          </div>
+        </div>
+        
+        <div style="height: 300px; max-width: 400px; margin: 0 auto;">
+          <canvas id="time-chart"></canvas>
+        </div>
+        
+        <div id="recommendations" style="margin-top: 1.5em;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    const CATEGORIES = {
+      deep:    { name: '🎯 عمل عميق',   color: '#2e7d32', class: 'cat-deep' },
+      admin:   { name: '📋 إداري',     color: '#1976d2', class: 'cat-admin' },
+      meeting: { name: '👥 اجتماعات',   color: '#d4af37', class: 'cat-meeting' },
+      comm:    { name: '💬 تواصل',     color: '#7b1fa2', class: 'cat-comm' },
+      break:   { name: '☕ استراحة',    color: '#757575', class: 'cat-break' }
+    };
+    
+    let activities = [];
+    let chart = null;
+    
+    function render() {
+      // قائمة الأنشطة
+      const list = document.getElementById('activities-list');
+      if (activities.length === 0) {
+        list.innerHTML = '<div class="empty-state" style="padding: 1em;"><p>لا أنشطة بعد. أضف نشاطك الأول.</p></div>';
+      } else {
+        list.innerHTML = activities.map((a, idx) => `
+          <div class="activity-row">
+            <div>${a.name}</div>
+            <div style="font-family: var(--font-en-display); font-weight: 700;">${toAr(a.duration)} د</div>
+            <span class="category-tag ${CATEGORIES[a.category].class}">${CATEGORIES[a.category].name}</span>
+            <button class="file-action" onclick="removeActivity(${idx})" style="color: #c62828;">×</button>
+          </div>
+        `).join('');
+      }
+      
+      // الإحصائيات
+      const totalMin = activities.reduce((sum, a) => sum + a.duration, 0);
+      const deepMin = activities.filter(a => a.category === 'deep').reduce((sum, a) => sum + a.duration, 0);
+      
+      document.getElementById('total-hours').textContent = (totalMin / 60).toFixed(1).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      document.getElementById('deep-hours').textContent = (deepMin / 60).toFixed(1).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      
+      // الرسم
+      const byCategory = {};
+      Object.keys(CATEGORIES).forEach(c => byCategory[c] = 0);
+      activities.forEach(a => byCategory[a.category] += a.duration);
+      
+      const ctx = document.getElementById('time-chart').getContext('2d');
+      if (chart) chart.destroy();
+      
+      chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(CATEGORIES).map(c => CATEGORIES[c].name),
+          datasets: [{
+            data: Object.keys(CATEGORIES).map(c => byCategory[c]),
+            backgroundColor: Object.keys(CATEGORIES).map(c => CATEGORIES[c].color),
+            borderWidth: 2,
+            borderColor: '#fff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                font: { family: 'Tajawal', size: 12 },
+                padding: 12,
+                boxWidth: 14
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const min = ctx.parsed;
+                  const hrs = (min / 60).toFixed(1);
+                  const pct = totalMin ? Math.round((min / totalMin) * 100) : 0;
+                  return `${ctx.label}: ${hrs} ساعة (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+      
+      // توصيات
+      const reco = [];
+      if (totalMin > 0) {
+        const deepPct = (deepMin / totalMin) * 100;
+        const meetingPct = (byCategory.meeting / totalMin) * 100;
+        const commPct = (byCategory.comm / totalMin) * 100;
+        
+        if (deepPct < 25) reco.push('🎯 العمل العميق أقل من ٢٥٪. حاول حماية ساعتين متواصلتين يومياً للمهام المهمة.');
+        if (meetingPct > 40) reco.push('👥 الاجتماعات تأخذ أكثر من ٤٠٪ من وقتك. راجع: هل كل اجتماع ضروري؟ هل يمكن أن يكون بريداً بدلاً منه؟');
+        if (commPct > 35) reco.push('💬 البريد والتواصل يسرقان وقتك. طبّق قاعدة "نوافذ البريد" — مرتين فقط يومياً.');
+        if (byCategory.break === 0) reco.push('☕ لم تسجّل أي استراحة. الدماغ يحتاج راحة ١٠ دقائق كل ٩٠ دقيقة لكي يحافظ على التركيز.');
+        if (deepPct > 60) reco.push('💪 ممتاز! ساعات العمل العميق عالية. أنت تستثمر وقتك بحكمة.');
+      }
+      
+      const recoHtml = reco.length ? `
+        <div class="box box-tip">
+          <h4>📌 توصيات</h4>
+          ${reco.map(r => `<p style="margin: 0.5em 0;">${r}</p>`).join('')}
+        </div>
+      ` : '';
+      document.getElementById('recommendations').innerHTML = recoHtml;
+    }
+    
+    window.removeActivity = function(idx) {
+      activities.splice(idx, 1);
+      render();
+    };
+    
+    document.getElementById('add-btn').addEventListener('click', () => {
+      const name = document.getElementById('activity-name').value.trim();
+      const duration = parseInt(document.getElementById('activity-duration').value);
+      const category = document.getElementById('activity-category').value;
+      
+      if (!name || !duration) {
+        showToast('يرجى ملء الحقول', 'error');
+        return;
+      }
+      
+      activities.push({ name, duration, category });
+      document.getElementById('activity-name').value = '';
+      document.getElementById('activity-duration').value = '';
+      render();
+    });
+    
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      if (confirm('مسح كل الأنشطة؟')) { activities = []; render(); }
+    });
+    
+    render();
+  </script>
+</body>
+</html>

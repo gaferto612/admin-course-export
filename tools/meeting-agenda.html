@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مولّد جدول الأعمال — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <style>
+    .agenda-output {
+      background: white;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-md);
+      padding: 2.5em;
+      font-family: var(--font-arabic-body);
+      line-height: 1.8;
+      direction: rtl;
+    }
+    .agenda-header { border-bottom: 3px double var(--color-gold); padding-bottom: 1em; margin-bottom: 1em; }
+    .agenda-title { color: var(--color-navy-dark); margin: 0; font-size: 1.4rem; }
+    .agenda-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5em 1.5em;
+      margin: 1em 0;
+      font-size: 0.95rem;
+    }
+    .agenda-goal {
+      background: rgba(212, 175, 55, 0.08);
+      border-right: 3px solid var(--color-gold);
+      padding: 0.75em 1em;
+      border-radius: var(--radius-sm);
+      margin: 1em 0;
+    }
+    .agenda-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1em;
+      align-items: start;
+      padding: 0.85em 0;
+      border-bottom: 1px dashed var(--color-line);
+    }
+    .agenda-item:last-child { border-bottom: none; }
+    .agenda-item-num {
+      background: var(--color-navy-dark);
+      color: var(--color-gold);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .agenda-item-time {
+      background: var(--color-cream-dark);
+      padding: 0.2em 0.7em;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-family: var(--font-sans);
+      color: var(--color-navy-dark);
+      white-space: nowrap;
+    }
+    .agenda-item-content strong { color: var(--color-navy-dark); }
+    .agenda-item-content small { color: var(--color-ink-muted); display: block; margin-top: 0.2em; }
+    
+    .item-row {
+      display: grid;
+      grid-template-columns: 50px 1fr 1fr 90px auto;
+      gap: 0.5em;
+      align-items: center;
+      margin-bottom: 0.5em;
+    }
+    @media (max-width: 768px) {
+      .item-row { grid-template-columns: 1fr; }
+    }
+    .remove-btn {
+      background: transparent;
+      border: 1.5px solid #c62828;
+      color: #c62828;
+      padding: 0.4em 0.7em;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .remove-btn:hover { background: #c62828; color: white; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a> <span>›</span>
+          <a href="../index.html#tools">الأدوات</a> <span>›</span>
+          <span>جدول الأعمال</span>
+        </div>
+        <h1>مولّد <span class="gold">جدول الأعمال</span></h1>
+        <p class="page-header-en">Professional Meeting Agenda Generator</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    <div class="tool-layout">
+      <div class="tool-input-panel">
+        <h3 style="margin-top: 0;">معلومات الاجتماع</h3>
+        
+        <div class="form-group">
+          <label>عنوان الاجتماع</label>
+          <input type="text" id="meeting-title" placeholder="استراتيجية المبيعات Q4" />
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" id="meeting-date" />
+          </div>
+          <div class="form-group">
+            <label>الوقت</label>
+            <input type="time" id="meeting-time" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>المكان / الرابط</label>
+          <input type="text" id="meeting-location" placeholder="قاعة الاجتماعات الرئيسية أو رابط Zoom" />
+        </div>
+        
+        <div class="form-group">
+          <label>الحاضرون</label>
+          <input type="text" id="meeting-attendees" placeholder="مثال: المدير التنفيذي، رئيس المبيعات، فريق التسويق" />
+        </div>
+        
+        <div class="form-group">
+          <label>هدف الاجتماع (جملة واحدة)</label>
+          <textarea id="meeting-goal" placeholder="ما الذي تريد تحقيقه؟"></textarea>
+        </div>
+        
+        <h3 style="margin-top: 1.5em;">بنود جدول الأعمال</h3>
+        <div id="items-list"></div>
+        <button class="btn btn-outline btn-sm mt-2" id="add-item-btn">+ إضافة بند جديد</button>
+        
+        <div style="margin-top: 1.5em; padding-top: 1em; border-top: 1px solid var(--color-line);">
+          <button class="btn btn-ghost btn-sm" id="quick-template-btn">⚡ تحميل قالب سريع</button>
+        </div>
+      </div>
+      
+      <div class="tool-output-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em;">
+          <h3 style="margin: 0;">المعاينة</h3>
+          <div style="display: flex; gap: 0.5em;">
+            <button class="btn btn-primary btn-sm" id="copy-btn">📋 نسخ</button>
+            <button class="btn btn-outline btn-sm" id="print-btn">🖨️ طباعة</button>
+          </div>
+        </div>
+        
+        <div id="agenda-output" class="agenda-output">
+          <div class="empty-state">
+            <div class="icon">📋</div>
+            <p>املأ التفاصيل لتظهر معاينة جدول الأعمال هنا</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    let items = [];
+    let nextId = 1;
+    
+    function addItem(data = {}) {
+      items.push({ 
+        id: nextId++, 
+        title: data.title || '', 
+        owner: data.owner || '', 
+        duration: data.duration || '', 
+        notes: data.notes || '' 
+      });
+      renderItems();
+      updatePreview();
+    }
+    
+    function renderItems() {
+      const container = document.getElementById('items-list');
+      container.innerHTML = items.map((item, idx) => `
+        <div style="background: var(--color-cream); padding: 1em; border-radius: var(--radius-md); margin-bottom: 0.5em;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5em;">
+            <strong>البند ${toAr(idx + 1)}</strong>
+            <button class="remove-btn" data-remove="${item.id}">حذف</button>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.5em;">
+            <input type="text" placeholder="عنوان البند" data-id="${item.id}" data-field="title" value="${item.title}" />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 100px; gap: 0.5em;">
+            <input type="text" placeholder="المسؤول/العارض" data-id="${item.id}" data-field="owner" value="${item.owner}" />
+            <input type="text" placeholder="٢٠ دقيقة" data-id="${item.id}" data-field="duration" value="${item.duration}" />
+          </div>
+          <input type="text" placeholder="ملاحظات (اختياري)" data-id="${item.id}" data-field="notes" value="${item.notes}" style="margin-top: 0.5em;" />
+        </div>
+      `).join('');
+      
+      container.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const id = parseInt(e.target.dataset.id);
+          const field = e.target.dataset.field;
+          const item = items.find(i => i.id === id);
+          if (item) {
+            item[field] = e.target.value;
+            updatePreview();
+          }
+        });
+      });
+      
+      container.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.remove);
+          items = items.filter(i => i.id !== id);
+          renderItems();
+          updatePreview();
+        });
+      });
+    }
+    
+    function updatePreview() {
+      const title = document.getElementById('meeting-title').value;
+      const date = document.getElementById('meeting-date').value;
+      const time = document.getElementById('meeting-time').value;
+      const location = document.getElementById('meeting-location').value;
+      const attendees = document.getElementById('meeting-attendees').value;
+      const goal = document.getElementById('meeting-goal').value;
+      
+      if (!title || items.length === 0) {
+        document.getElementById('agenda-output').innerHTML = `
+          <div class="empty-state">
+            <div class="icon">📋</div>
+            <p>${!title ? 'أدخل عنوان الاجتماع' : 'أضف بنداً واحداً على الأقل'}</p>
+          </div>
+        `;
+        return;
+      }
+      
+      const totalMinutes = items.reduce((sum, item) => {
+        const num = parseInt(item.duration) || 0;
+        return sum + num;
+      }, 0);
+      
+      const itemsHtml = items.map((item, idx) => `
+        <div class="agenda-item">
+          <div class="agenda-item-num">${toAr(idx + 1)}</div>
+          <div class="agenda-item-content">
+            <strong>${item.title || 'بند بدون عنوان'}</strong>
+            ${item.owner ? `<small>👤 ${item.owner}</small>` : ''}
+            ${item.notes ? `<small>📌 ${item.notes}</small>` : ''}
+          </div>
+          ${item.duration ? `<div class="agenda-item-time">⏱ ${item.duration}</div>` : ''}
+        </div>
+      `).join('');
+      
+      document.getElementById('agenda-output').innerHTML = `
+        <div class="agenda-header">
+          <h2 class="agenda-title">${title}</h2>
+          <div class="agenda-meta">
+            ${date ? `<div><strong>📅 التاريخ:</strong> ${date}</div>` : ''}
+            ${time ? `<div><strong>🕐 الوقت:</strong> ${time}</div>` : ''}
+            ${location ? `<div><strong>📍 المكان:</strong> ${location}</div>` : ''}
+            <div><strong>⏱ المدة الإجمالية:</strong> ${toAr(totalMinutes)} دقيقة</div>
+          </div>
+          ${attendees ? `<div><strong>👥 الحاضرون:</strong> ${attendees}</div>` : ''}
+        </div>
+        ${goal ? `<div class="agenda-goal"><strong>🎯 هدف الاجتماع:</strong> ${goal}</div>` : ''}
+        <h3 style="color: var(--color-navy-dark); margin-top: 1.5em;">جدول الأعمال</h3>
+        <div>${itemsHtml}</div>
+        <div style="margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--color-line); color: var(--color-ink-muted); font-size: 0.85rem; text-align: center;">
+          الرجاء قراءة جدول الأعمال قبل الاجتماع — أي بند خارج الأجندة يُرسَل قبل ٢٤ ساعة
+        </div>
+      `;
+    }
+    
+    function getPlainText() {
+      const title = document.getElementById('meeting-title').value;
+      const date = document.getElementById('meeting-date').value;
+      const time = document.getElementById('meeting-time').value;
+      const location = document.getElementById('meeting-location').value;
+      const attendees = document.getElementById('meeting-attendees').value;
+      const goal = document.getElementById('meeting-goal').value;
+      
+      let text = `جدول أعمال اجتماع: ${title}\n`;
+      text += '='.repeat(50) + '\n\n';
+      if (date) text += `التاريخ: ${date}\n`;
+      if (time) text += `الوقت: ${time}\n`;
+      if (location) text += `المكان: ${location}\n`;
+      if (attendees) text += `الحاضرون: ${attendees}\n`;
+      if (goal) text += `\nهدف الاجتماع: ${goal}\n`;
+      text += '\nجدول الأعمال:\n';
+      text += '-'.repeat(40) + '\n';
+      items.forEach((item, idx) => {
+        text += `${idx + 1}. ${item.title}`;
+        if (item.duration) text += ` (${item.duration})`;
+        text += '\n';
+        if (item.owner) text += `   المسؤول: ${item.owner}\n`;
+        if (item.notes) text += `   ملاحظة: ${item.notes}\n`;
+      });
+      return text;
+    }
+    
+    document.getElementById('add-item-btn').addEventListener('click', () => addItem());
+    
+    document.getElementById('quick-template-btn').addEventListener('click', () => {
+      items = [];
+      addItem({ title: 'افتتاح ومراجعة الأهداف', duration: '٥ دقائق', owner: 'رئيس الاجتماع' });
+      addItem({ title: 'متابعة قرارات الاجتماع السابق', duration: '١٠ دقائق' });
+      addItem({ title: 'البند الرئيسي', duration: '٢٠ دقيقة', notes: 'قرار مطلوب' });
+      addItem({ title: 'البند الثاني', duration: '١٥ دقيقة' });
+      addItem({ title: 'أخرى وتلخيص', duration: '١٠ دقائق', notes: 'مراجعة المهام والمسؤوليات' });
+      showToast('تم تحميل القالب السريع', 'success');
+    });
+    
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      copyToClipboard(getPlainText(), document.getElementById('copy-btn'));
+    });
+    
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+    
+    document.querySelectorAll('#meeting-title, #meeting-date, #meeting-time, #meeting-location, #meeting-attendees, #meeting-goal').forEach(el => {
+      el.addEventListener('input', updatePreview);
+    });
+    
+    // ابدأ ببنود فارغة
+    addItem();
+    addItem();
+    addItem();
+  </script>
+</body>
+</html>

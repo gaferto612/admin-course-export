@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبة القوالب الكاملة — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+  <style>
+    .templates-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      align-items: center;
+      margin-bottom: 1.5em;
+    }
+    .templates-toolbar input {
+      flex: 1;
+      min-width: 250px;
+      padding: 0.7em 1em;
+      border: 2px solid var(--color-line);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .templates-toolbar input:focus {
+      outline: none;
+      border-color: var(--color-gold);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em;
+      margin-bottom: 2em;
+    }
+    .category-tab {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: 100px;
+      padding: 0.5em 1.1em;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--color-ink-soft);
+      transition: all 0.2s;
+    }
+    .category-tab:hover {
+      border-color: var(--color-gold);
+    }
+    .category-tab.active {
+      background: var(--color-navy-dark);
+      color: var(--color-gold-light);
+      border-color: var(--color-navy-dark);
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25em;
+    }
+    @media (min-width: 768px) {
+      .templates-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1100px) {
+      .templates-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .template-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 1.5em;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .template-card:hover {
+      border-color: var(--color-gold);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .template-card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.5em;
+    }
+    .template-card h3 {
+      margin: 0 0 0.3em 0;
+      color: var(--color-navy-dark);
+      font-size: 1.1rem;
+    }
+    .template-card-en {
+      font-family: var(--font-en-display);
+      font-size: 0.85rem;
+      color: var(--color-ink-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75em;
+    }
+    .template-card-desc {
+      font-size: 0.9rem;
+      color: var(--color-ink-soft);
+      line-height: 1.6;
+      margin-bottom: 0.75em;
+    }
+    .template-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      color: var(--color-gold-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 31, 68, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1em;
+    }
+    .modal-backdrop.show {
+      display: flex;
+    }
+    .modal {
+      background: white;
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      background: var(--color-navy-dark);
+      color: white;
+      padding: 1.2em 1.5em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .modal-header h2 {
+      margin: 0;
+      color: var(--color-gold-light);
+      font-size: 1.25rem;
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold-light);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      background: var(--color-gold);
+      color: var(--color-navy-dark);
+    }
+    .modal-body {
+      padding: 1.5em;
+    }
+    .lang-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 1em;
+      border-bottom: 2px solid var(--color-line);
+    }
+    .lang-tab {
+      background: transparent;
+      border: none;
+      padding: 0.7em 1.5em;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--color-ink-soft);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+    .lang-tab.active {
+      color: var(--color-navy-dark);
+      border-bottom-color: var(--color-gold);
+      font-weight: 700;
+    }
+    .template-content {
+      background: #fafaf5;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-md);
+      padding: 1.2em;
+      font-family: var(--font-arabic-body);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .template-content.en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Georgia', serif;
+    }
+    .template-subject {
+      background: var(--color-cream-dark);
+      padding: 0.75em 1em;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1em;
+      font-weight: 600;
+      color: var(--color-navy-dark);
+    }
+    .template-subject.en { direction: ltr; text-align: left; }
+    
+    .modal-footer {
+      padding: 1em 1.5em;
+      border-top: 1px solid var(--color-line);
+      display: flex;
+      gap: 0.75em;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools" class="active">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#chapters">الفصول</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>/</span>
+        <a href="../index.html#tools">الأدوات</a>
+        <span>/</span>
+        <span>مكتبة القوالب</span>
+      </nav>
+      <h1>مكتبة القوالب الكاملة</h1>
+      <p class="page-header-en">Complete Templates Library — Browse, Copy, Use</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2em 0 5em 0;">
+
+    <div style="background: linear-gradient(135deg, #fff8e1 0%, #fffbf0 100%); border-right: 4px solid var(--color-gold); padding: 1em 1.2em; border-radius: var(--radius-md); margin-bottom: 2em;">
+      <strong>📚 ٢٥+ قالب احترافي</strong> — تصفّح وانسخ القوالب بنسختين عربية وإنجليزية. للقوالب التي تحتاج تخصيصاً تفاعلياً (مثل البريد بمعلومات محددة)، استخدم 
+      <a href="email-generator.html" style="color: var(--color-navy-dark); font-weight: 700;">مولّد البريد التفاعلي</a>.
+    </div>
+
+    <div class="templates-toolbar">
+      <input type="text" id="searchBox" placeholder="🔍 ابحث في القوالب...">
+    </div>
+
+    <div class="category-tabs" id="categoryTabs">
+      <button class="category-tab active" data-cat="all">📂 الكل</button>
+      <button class="category-tab" data-cat="email">📧 بريد إلكتروني</button>
+      <button class="category-tab" data-cat="meeting">📋 اجتماعات</button>
+      <button class="category-tab" data-cat="formal">📜 رسمية</button>
+      <button class="category-tab" data-cat="report">📊 تقارير</button>
+      <button class="category-tab" data-cat="checklist">✅ قوائم مرجعية</button>
+    </div>
+
+    <div class="templates-grid" id="templatesGrid"></div>
+
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="lang-tabs">
+          <button class="lang-tab active" data-lang="ar" onclick="switchLang('ar')">🇸🇦 العربية</button>
+          <button class="lang-tab" data-lang="en" onclick="switchLang('en')">🇬🇧 English</button>
+        </div>
+        <div id="modalSubject" class="template-subject"></div>
+        <div id="modalContent" class="template-content"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="copyTemplate()">📋 نسخ</button>
+        <button class="btn btn-primary" onclick="downloadTemplate()">💾 تحميل كملف</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 المساعد الإداري المحترف — Eng. Kaasem Mohammad Al-Daaas</p>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../data/templates.js"></script>
+  <script>
+    // قائمة موسّعة لكل القوالب — تشمل ما في templates.js + قوالب إضافية
+    // التي ليست تفاعلية بل عامة
+    const ALL_TEMPLATES = [
+      // قوالب البريد التفاعلية - من templates.js
+      ...Object.values(EMAIL_TEMPLATES).map(t => ({
+        id: t.id,
+        title: t.title,
+        titleEn: t.titleEn,
+        icon: t.icon,
+        category: 'email',
+        desc: 'قالب بريد إلكتروني تفاعلي قابل للتخصيص حسب الموقف',
+        type: 'interactive',
+        link: 'email-generator.html?template=' + t.id
+      })),
+      
+      // قوالب الاجتماعات
+      {
+        id: 'meeting_agenda', icon: '📋', title: 'جدول أعمال اجتماع', titleEn: 'Meeting Agenda',
+        category: 'meeting', desc: 'قالب جدول أعمال احترافي مع توقيت لكل بند',
+        type: 'static',
+        subject: 'جدول أعمال — [موضوع الاجتماع]',
+        subjectEn: 'Agenda — [Meeting Topic]',
+        content: `اجتماع: [الموضوع]
+التاريخ: [اليوم، التاريخ]
+الوقت: [البداية] – [النهاية] (المدة: ٦٠ دقيقة)
+المكان: [القاعة/الرابط]
+الحضور: [القائمة]
+هدف الاجتماع: [جملة واحدة]
+
+━━━ جدول الأعمال ━━━
+
+١. افتتاح ومراجعة الأهداف — ٥ دقائق
+   [اسم رئيس الاجتماع]
+
+٢. متابعة قرارات الاجتماع السابق — ١٠ دقائق
+
+٣. [البند الرئيسي] — ٢٠ دقيقة
+   عرض: [اسم العارض]
+   قرار مطلوب: [محدد]
+
+٤. [البند الثاني] — ١٥ دقيقة
+
+٥. أخرى وتلخيص — ١٠ دقائق`,
+        contentEn: `Meeting: [Topic]
+Date: [Day, Date]
+Time: [Start] – [End] (Duration: 60 min)
+Location: [Room/Link]
+Attendees: [List]
+Goal: [One sentence]
+
+━━━ AGENDA ━━━
+
+1. Opening & Goals Review — 5 min
+2. Previous Action Items Follow-up — 10 min
+3. [Main Topic] — 20 min
+   Decision needed: [specific]
+4. [Second Topic] — 15 min
+5. AOB & Wrap-up — 10 min`
+      },
+      {
+        id: 'meeting_minutes', icon: '📝', title: 'محضر اجتماع', titleEn: 'Meeting Minutes',
+        category: 'meeting', desc: 'محضر اجتماع رسمي مع القرارات والمهام',
+        type: 'static',
+        subject: 'محضر اجتماع — [الموضوع]',
+        subjectEn: 'Meeting Minutes — [Topic]',
+        content: `محضر اجتماع: [الموضوع]
+التاريخ: [اليوم، التاريخ]
+الوقت: [البداية] – [النهاية الفعلية]
+كاتب المحضر: [الاسم]
+
+━ الحاضرون ━
+• [الاسم] — [المنصب]
+• [الاسم] — [المنصب]
+
+━ الغائبون (مع اعتذار) ━
+• [الاسم]
+
+━ القرارات المتّخذة ━
+١. تم اعتماد [القرار]
+٢. تم رفض [الاقتراح] لـ: [السبب]
+٣. تم تأجيل [البند] للاجتماع القادم
+
+━ المهام والمسؤوليات ━
+[اسم ١]: [المهمة] — موعد: [التاريخ]
+[اسم ٢]: [المهمة] — موعد: [التاريخ]
+
+━ النقاط المعلّقة ━
+• [البند الأول]
+
+━ الاجتماع التالي ━
+التاريخ: [التاريخ]
+الموضوع الرئيسي: [الموضوع]`,
+        contentEn: `Meeting Minutes: [Topic]
+Date: [Day, Date]
+Time: [Start] – [Actual End]
+Recorded by: [Name]
+
+━ ATTENDEES ━
+• [Name] — [Position]
+
+━ APOLOGIES ━
+• [Name]
+
+━ DECISIONS MADE ━
+1. Approved: [Decision]
+2. Rejected: [Proposal] due to [Reason]
+3. Deferred: [Item] to next meeting
+
+━ ACTION ITEMS ━
+[Person 1]: [Task] — Due: [Date]
+[Person 2]: [Task] — Due: [Date]
+
+━ OPEN ITEMS (Next Meeting) ━
+• [Item]
+
+━ NEXT MEETING ━
+Date: [Date]
+Main Topic: [Topic]`
+      },
+      
+      // قوالب رسمية
+      {
+        id: 'formal_letter', icon: '📜', title: 'خطاب رسمي خارجي', titleEn: 'Formal External Letter',
+        category: 'formal', desc: 'خطاب رسمي للجهات الخارجية بالشكل القانوني الصحيح',
+        type: 'static',
+        subject: '[الموضوع المحدد]',
+        subjectEn: '[Specific Subject]',
+        content: `[ترويسة الشركة]
+
+الرقم: ___    التاريخ: ___
+
+السيد/السيدة [المنصب]
+[اسم الجهة]
+المحترم/المحترمة
+
+تحية طيبة وبعد،
+
+الموضوع: [الموضوع المحدد]
+
+[الفقرة الأولى — السياق والمقدمة في ٢-٣ أسطر]
+
+[الفقرة الثانية — الموضوع الرئيسي والتفاصيل في ٣-٤ أسطر]
+
+[الفقرة الثالثة — الإجراء المطلوب أو الخاتمة في سطرين]
+
+وتفضّلوا بقبول فائق الاحترام والتقدير.
+
+[الاسم]
+[المنصب]
+[التوقيع والختم]`,
+        contentEn: `[Company Letterhead]
+
+Ref: ___    Date: ___
+
+[Recipient's Name and Title]
+[Organization]
+
+Dear Sir/Madam,
+
+Subject: [Specific Subject]
+
+[Paragraph 1 — Context and introduction]
+
+[Paragraph 2 — Main topic and details]
+
+[Paragraph 3 — Required action or closing]
+
+Yours sincerely,
+
+[Name]
+[Position]
+[Signature and Stamp]`
+      },
+      {
+        id: 'experience_certificate', icon: '🏆', title: 'شهادة خبرة', titleEn: 'Experience Certificate',
+        category: 'formal', desc: 'شهادة خبرة احترافية لموظف سابق',
+        type: 'static',
+        subject: 'شهادة خبرة',
+        subjectEn: 'Certificate of Experience',
+        content: `[ترويسة الشركة]
+
+شهادة خبرة
+
+التاريخ: ___
+
+تشهد [اسم الشركة] بأن السيد/السيدة:
+
+الاسم: [الاسم الكامل]
+الجنسية: [الجنسية]
+رقم الإقامة/الهوية: [الرقم]
+
+قد عمل/عملت لدينا في منصب [المنصب] خلال الفترة من [تاريخ البداية] حتى [تاريخ النهاية].
+
+المهام الرئيسية:
+• [المهمة الأولى]
+• [المهمة الثانية]
+• [المهمة الثالثة]
+
+وقد أدّى/أدّت مهامه/مهامها بـ كفاءة والتزام وإحترافية عالية، ونتمنى له/لها التوفيق.
+
+[الاسم] — [المنصب]
+[التوقيع والختم الرسمي]`,
+        contentEn: `[Company Letterhead]
+
+CERTIFICATE OF EXPERIENCE
+
+Date: ___
+
+This is to certify that:
+
+Name: [Full Name]
+Nationality: [Nationality]
+ID/Iqama Number: [Number]
+
+was employed at [Company Name] in the position of [Job Title] from [Start Date] to [End Date].
+
+Key Responsibilities:
+• [Task 1]
+• [Task 2]
+• [Task 3]
+
+He/She performed all duties with high competence, commitment, and professionalism. We wish him/her continued success.
+
+[Name] — [Position]
+[Signature and Official Seal]`
+      },
+      {
+        id: 'recommendation_letter', icon: '⭐', title: 'خطاب توصية', titleEn: 'Recommendation Letter',
+        category: 'formal', desc: 'خطاب توصية لموظف بصياغة قوية ومقنعة',
+        type: 'static',
+        subject: 'خطاب توصية للسيد/السيدة [الاسم]',
+        subjectEn: 'Letter of Recommendation for [Name]',
+        content: `[ترويسة الشركة]
+
+التاريخ: ___
+إلى من يهمه الأمر،
+
+الموضوع: خطاب توصية للسيد/السيدة [الاسم]
+
+يسعدني أن أكتب هذا الخطاب توصيةً للسيد/السيدة [الاسم]، الذي/التي عمل/عملت معي في [اسم الشركة] خلال [الفترة] في منصب [المنصب].
+
+خلال فترة عمله/عملها معنا، أظهر/أظهرت [الاسم] مستوى احترافياً عالياً يتميّز بـ:
+
+• [الصفة الأولى]: [مثال محدد]
+• [الصفة الثانية]: [مثال محدد]
+• [الصفة الثالثة]: [مثال محدد]
+
+من بين إنجازاته/إنجازاتها:
+• [إنجاز محدد]
+• [إنجاز محدد]
+
+أوصي به/بها بشدة لأي منصب يتطلّب [المهارات]. أنا واثق من قدرته/قدرتها على إضافة قيمة لأي مؤسسة ينضم/تنضم إليها.
+
+للاستفسار، يمكن التواصل معي على [البريد/الهاتف].
+
+تحياتي،
+[الاسم] — [المنصب]`,
+        contentEn: `[Company Letterhead]
+
+Date: ___
+To Whom It May Concern,
+
+Subject: Letter of Recommendation for [Name]
+
+It is my pleasure to write this letter of recommendation for [Name], who worked with me at [Company Name] during [Period] as [Position].
+
+Throughout their tenure, [Name] demonstrated a high professional standard characterized by:
+
+• [Quality 1]: [Specific example]
+• [Quality 2]: [Specific example]
+• [Quality 3]: [Specific example]
+
+Notable achievements include:
+• [Specific achievement]
+• [Specific achievement]
+
+I highly recommend [Name] for any position requiring [Skills]. I am confident in their ability to add value to any organization they join.
+
+For further inquiries, please contact me at [email/phone].
+
+Sincerely,
+[Name] — [Position]`
+      },
+      {
+        id: 'internal_memo', icon: '📃', title: 'مذكرة داخلية', titleEn: 'Internal Memo',
+        category: 'formal', desc: 'مذكرة داخلية مختصرة وفعالة',
+        type: 'static',
+        subject: '[موضوع المذكرة]',
+        subjectEn: '[Memo Subject]',
+        content: `مذكرة داخلية
+━━━━━━━━━━━━━━━━━━
+
+إلى: [الاسم/القسم]
+من: [الاسم/القسم]
+التاريخ: ___
+الموضوع: [موضوع محدد]
+الأولوية: [عالية/متوسطة/منخفضة]
+
+━━━━━━━━━━━━━━━━━━
+
+الخلاصة (سطر واحد):
+[الرسالة الرئيسية]
+
+التفاصيل:
+[٢-٣ فقرات قصيرة]
+
+الإجراء المطلوب:
+• [الإجراء الأول] — موعد: [التاريخ]
+• [الإجراء الثاني] — موعد: [التاريخ]
+
+للاستفسار: [الاسم - الرقم/البريد]`,
+        contentEn: `INTERNAL MEMO
+━━━━━━━━━━━━━━━━━━
+
+TO: [Name/Department]
+FROM: [Name/Department]
+DATE: ___
+SUBJECT: [Specific Topic]
+PRIORITY: [High/Medium/Low]
+
+━━━━━━━━━━━━━━━━━━
+
+SUMMARY (one line):
+[Main message]
+
+DETAILS:
+[2-3 short paragraphs]
+
+ACTION REQUIRED:
+• [Action 1] — Due: [Date]
+• [Action 2] — Due: [Date]
+
+INQUIRIES: [Name - Phone/Email]`
+      },
+      
+      // التقارير
+      {
+        id: 'weekly_report', icon: '📊', title: 'تقرير أسبوعي', titleEn: 'Weekly Status Report',
+        category: 'report', desc: 'تقرير حالة أسبوعي للمدير',
+        type: 'static',
+        subject: 'تقرير الأسبوع: [التاريخ - التاريخ]',
+        subjectEn: 'Weekly Report: [Date - Date]',
+        content: `تقرير الأسبوع: [التاريخ - التاريخ]
+المُعِد: [الاسم]
+
+━ الخلاصة التنفيذية ━
+[٢-٣ أسطر فقط]
+
+━ ما تم إنجازه ━
+✓ [إنجاز ١] — [أثره]
+✓ [إنجاز ٢] — [أثره]
+✓ [إنجاز ٣] — [أثره]
+
+━ ما هو قيد العمل ━
+🔄 [مهمة ١] — [النسبة المئوية] — [التسليم]
+🔄 [مهمة ٢] — [النسبة] — [التسليم]
+
+━ القرارات/الموافقات المطلوبة ━
+1. [قرار ١] — [موعد القرار]
+2. [قرار ٢] — [موعد القرار]
+
+━ مخاطر/عوائق ━
+⚠ [العائق] — [اقتراحي للحل]
+
+━ خطة الأسبوع القادم ━
+• [الأولوية الأولى]
+• [الأولوية الثانية]`,
+        contentEn: `Weekly Report: [Date - Date]
+Prepared by: [Name]
+
+━ EXECUTIVE SUMMARY ━
+[2-3 lines only]
+
+━ ACCOMPLISHED ━
+✓ [Achievement 1] — [Impact]
+✓ [Achievement 2] — [Impact]
+
+━ IN PROGRESS ━
+🔄 [Task 1] — [%] — [Delivery date]
+🔄 [Task 2] — [%] — [Delivery date]
+
+━ DECISIONS NEEDED ━
+1. [Decision 1] — [Decision date]
+2. [Decision 2] — [Decision date]
+
+━ RISKS / BLOCKERS ━
+⚠ [Blocker] — [Proposed solution]
+
+━ NEXT WEEK PLAN ━
+• [Top priority]
+• [Second priority]`
+      },
+      
+      // قوائم مرجعية
+      {
+        id: 'morning_routine', icon: '🌅', title: 'قائمة بداية اليوم (٥ دقائق)', titleEn: 'Morning Routine Checklist',
+        category: 'checklist', desc: 'قائمة لبدء اليوم بشكل منظم',
+        type: 'static',
+        subject: '',
+        subjectEn: '',
+        content: `قائمة بداية اليوم (٥ دقائق)
+
+☐ راجع تقويم اليوم — هل كل اجتماع له هدف واضح؟
+☐ تفقّد بريد المدير — هل هناك ما يحتاج عملاً منك؟
+☐ تحقّق من المهام المعلّقة من أمس
+☐ اختر "المهمة الواحدة" التي تجعل اليوم ناجحاً
+☐ تأكّد من توفّر المواد للاجتماعات (ورق، أقلام، عرض جاهز)
+☐ راجع جدول المدير — هل تحتاج تحضيراً خاصاً لشيء؟
+☐ نوافذ البريد — حدّد متى ستفتح البريد اليوم`,
+        contentEn: `MORNING ROUTINE (5 min)
+
+☐ Review today's calendar — does each meeting have a clear goal?
+☐ Check manager's inbox — anything that needs your action?
+☐ Verify yesterday's pending tasks
+☐ Pick the ONE task that makes today successful
+☐ Ensure meeting materials are ready (paper, pens, deck)
+☐ Review manager's schedule — anything needs special prep?
+☐ Email windows — decide when you'll check email today`
+      },
+      {
+        id: 'evening_routine', icon: '🌙', title: 'قائمة نهاية اليوم (٥ دقائق)', titleEn: 'End of Day Routine',
+        category: 'checklist', desc: 'قائمة لإغلاق اليوم باحترافية',
+        type: 'static',
+        subject: '',
+        subjectEn: '',
+        content: `قائمة نهاية اليوم (٥ دقائق)
+
+☐ راجع: هل تمّت "المهمة الواحدة"؟
+☐ أرشف بريد اليوم في المجلدات المناسبة
+☐ أعدّ قائمة غد (٢-٢-٢): مهمتان كبيرتان، متوسطتان، سريعتان
+☐ اكتب ملاحظة شكر/تقدير لشخص واحد (إن أمكن)
+☐ راجع المواعيد المؤكدة لغد
+☐ سجّل أي تعلّم مهم من اليوم
+☐ أغلق الحاسوب — لا تحمل العمل للبيت`,
+        contentEn: `END OF DAY ROUTINE (5 min)
+
+☐ Review: Was "the one task" completed?
+☐ Archive today's email into proper folders
+☐ Prepare tomorrow's list (2-2-2): 2 big, 2 medium, 2 quick
+☐ Write a thank-you note to one person (if possible)
+☐ Confirm tomorrow's meetings
+☐ Note any important lessons from today
+☐ Shut down the computer — don't take work home`
+      },
+      {
+        id: 'travel_checklist', icon: '✈️', title: 'قائمة سفر دولي للمدير', titleEn: 'International Travel Checklist',
+        category: 'checklist', desc: 'قائمة شاملة لتنسيق سفر دولي',
+        type: 'static',
+        subject: '',
+        subjectEn: '',
+        content: `قائمة سفر دولي للمدير
+
+قبل ٣٠ يوماً:
+☐ التأكد من صلاحية جواز السفر (٦+ أشهر)
+☐ بدء إجراءات التأشيرة
+☐ حجز الرحلات (مرونة ٢٤ ساعة)
+☐ حجز الفنادق (موقع قريب من اجتماعات)
+☐ تحديث تأمين السفر
+
+قبل ١٤ يوماً:
+☐ تأكيد جدول الاجتماعات في الوجهة
+☐ تحضير وثائق الاجتماعات
+☐ حجز سيارات/سائقين
+☐ ترتيب وجبات خاصة على الطائرة (إن لزم)
+☐ شراء عملة محلية
+
+قبل ٧ أيام:
+☐ تأكيد كل الحجوزات (طيران + فندق + اجتماعات)
+☐ طباعة الوثائق + نسخ احتياطية رقمية
+☐ ترتيب نقل من المطار
+☐ تحديث الفريق بأرقام الطوارئ في الوجهة
+☐ إعلام البنك بالسفر (لتجنب تجميد البطاقة)
+
+يوم السفر:
+☐ تأكيد الرحلة قبل ٣ ساعات
+☐ التأكد من الـ Check-in
+☐ متابعة المدير بأي تأخير
+☐ التواصل مع الفندق لساعة الوصول
+
+أثناء السفر:
+☐ متابعة يومية مختصرة
+☐ التحضير لاجتماعات اليوم التالي
+☐ حفظ الفواتير للمحاسبة
+
+بعد العودة:
+☐ تقرير سفر مختصر للمدير
+☐ تسليم الفواتير للمحاسبة خلال ٣ أيام
+☐ متابعة المهام الناشئة من اجتماعات السفر`,
+        contentEn: `INTERNATIONAL TRAVEL CHECKLIST
+
+30 DAYS BEFORE:
+☐ Verify passport validity (6+ months)
+☐ Initiate visa procedures
+☐ Book flights (with 24h flexibility)
+☐ Book hotels (close to meetings)
+☐ Update travel insurance
+
+14 DAYS BEFORE:
+☐ Confirm meeting schedule
+☐ Prepare meeting documents
+☐ Book ground transportation
+☐ Arrange special meals if needed
+☐ Get local currency
+
+7 DAYS BEFORE:
+☐ Reconfirm all bookings
+☐ Print docs + digital backups
+☐ Arrange airport transfers
+☐ Share emergency numbers with team
+☐ Notify bank of travel
+
+TRAVEL DAY:
+☐ Confirm flight 3h before
+☐ Check-in completed
+☐ Update manager on any delays
+☐ Contact hotel about arrival time
+
+DURING TRAVEL:
+☐ Brief daily updates
+☐ Prep for next day's meetings
+☐ Save all receipts
+
+AFTER RETURN:
+☐ Brief trip report to manager
+☐ Submit receipts within 3 days
+☐ Follow up on action items`
+      }
+    ];
+
+    // الحالة
+    let currentTemplate = null;
+    let currentLang = 'ar';
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function renderGrid() {
+      const grid = document.getElementById('templatesGrid');
+      let filtered = ALL_TEMPLATES;
+      
+      if (activeCategory !== 'all') {
+        filtered = filtered.filter(t => t.category === activeCategory);
+      }
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(t => 
+          t.title.toLowerCase().includes(q) ||
+          t.titleEn.toLowerCase().includes(q) ||
+          t.desc.toLowerCase().includes(q)
+        );
+      }
+      
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3em; color: var(--color-ink-muted);">لا توجد قوالب تطابق بحثك</div>';
+        return;
+      }
+      
+      grid.innerHTML = filtered.map(t => `
+        <div class="template-card" onclick="openTemplate('${t.id}')">
+          <div class="template-card-icon">${t.icon}</div>
+          <h3>${t.title}</h3>
+          <div class="template-card-en">${t.titleEn}</div>
+          <div class="template-card-desc">${t.desc}</div>
+          <div class="template-card-cta">
+            ${t.type === 'interactive' ? '⚡ تخصيص تفاعلي' : '👁 عرض القالب'} →
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTemplate(id) {
+      const t = ALL_TEMPLATES.find(x => x.id === id);
+      if (!t) return;
+      
+      // إذا كان قالب تفاعلي، اذهب لمولد البريد
+      if (t.type === 'interactive' && t.link) {
+        window.location.href = t.link;
+        return;
+      }
+      
+      currentTemplate = t;
+      currentLang = 'ar';
+      
+      document.getElementById('modalTitle').textContent = t.title;
+      
+      // اضبط tabs
+      document.querySelectorAll('.lang-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.lang === 'ar');
+      });
+      
+      updateModalContent();
+      document.getElementById('modal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function switchLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.lang === lang);
+      });
+      updateModalContent();
+    }
+
+    function updateModalContent() {
+      if (!currentTemplate) return;
+      const subject = currentLang === 'ar' ? currentTemplate.subject : currentTemplate.subjectEn;
+      const content = currentLang === 'ar' ? currentTemplate.content : currentTemplate.contentEn;
+      
+      const subjEl = document.getElementById('modalSubject');
+      if (subject) {
+        subjEl.style.display = 'block';
+        subjEl.textContent = (currentLang === 'ar' ? 'الموضوع: ' : 'Subject: ') + subject;
+        subjEl.className = 'template-subject ' + (currentLang === 'en' ? 'en' : '');
+      } else {
+        subjEl.style.display = 'none';
+      }
+      
+      const contentEl = document.getElementById('modalContent');
+      contentEl.textContent = content;
+      contentEl.className = 'template-content ' + (currentLang === 'en' ? 'en' : '');
+    }
+
+    function copyTemplate() {
+      if (!currentTemplate) return;
+      const subject = currentLang === 'ar' ? currentTemplate.subject : currentTemplate.subjectEn;
+      const content = currentLang === 'ar' ? currentTemplate.content : currentTemplate.contentEn;
+      const fullText = (subject ? (currentLang === 'ar' ? 'الموضوع: ' : 'Subject: ') + subject + '\n\n' : '') + content;
+      
+      navigator.clipboard.writeText(fullText).then(() => {
+        if (window.toast) toast('✓ تم النسخ');
+      });
+    }
+
+    function downloadTemplate() {
+      if (!currentTemplate) return;
+      const subject = currentLang === 'ar' ? currentTemplate.subject : currentTemplate.subjectEn;
+      const content = currentLang === 'ar' ? currentTemplate.content : currentTemplate.contentEn;
+      const fullText = (subject ? (currentLang === 'ar' ? 'الموضوع: ' : 'Subject: ') + subject + '\n\n' : '') + content;
+      
+      const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${currentTemplate.id}_${currentLang}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // معالجات الأحداث
+    document.getElementById('searchBox').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.querySelectorAll('.category-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCategory = tab.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    // إغلاق Modal بـ Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+    
+    // إغلاق بالنقر على الخلفية
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') closeModal();
+    });
+
+    // أول عرض
+    renderGrid();
+  </script>
+</body>
+</html>

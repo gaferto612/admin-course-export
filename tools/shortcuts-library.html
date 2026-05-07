@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبة الاختصارات — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .shortcuts-toolbar {
+      display: flex; gap: 1em; flex-wrap: wrap; align-items: center; margin-bottom: 1.5em;
+    }
+    .app-filters { display: flex; gap: 0.5em; flex-wrap: wrap; margin-bottom: 1.5em; }
+    .app-chip {
+      padding: 0.6em 1.2em; background: var(--color-paper); border: 2px solid var(--color-line);
+      border-radius: 100px; cursor: pointer; transition: all var(--duration) var(--ease);
+      font-family: var(--font-sans); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5em;
+    }
+    .app-chip:hover { border-color: var(--color-gold); }
+    .app-chip.active { background: var(--color-navy-dark); color: var(--color-gold-light); border-color: var(--color-navy-dark); }
+    
+    .shortcuts-table {
+      background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+      overflow: hidden; margin-bottom: 1em;
+    }
+    .shortcut-row {
+      display: grid; grid-template-columns: 200px 1fr; gap: 1.5em; padding: 1em 1.5em;
+      border-bottom: 1px solid var(--color-line); align-items: center;
+      transition: background var(--duration) var(--ease);
+    }
+    @media (max-width: 768px) {
+      .shortcut-row { grid-template-columns: 1fr; gap: 0.5em; }
+    }
+    .shortcut-row:hover { background: rgba(212, 175, 55, 0.04); }
+    .shortcut-row:last-child { border-bottom: none; }
+    
+    .shortcut-keys {
+      display: flex; gap: 0.3em; flex-wrap: wrap; align-items: center;
+    }
+    .key {
+      background: linear-gradient(180deg, #fff, #e8e0d0);
+      border: 1.5px solid #b8a878;
+      border-bottom-width: 3px;
+      padding: 0.3em 0.7em; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+      color: var(--color-navy-dark); white-space: nowrap;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    }
+    .key-plus { color: var(--color-ink-muted); margin: 0 0.2em; }
+    
+    .shortcut-info { flex: 1; }
+    .shortcut-desc { color: var(--color-ink); font-weight: 500; }
+    .shortcut-tip { font-size: 0.8rem; color: var(--color-gold-dark); margin-top: 0.2em; font-style: italic; }
+    
+    .category-header {
+      background: var(--color-cream-dark); padding: 0.7em 1.5em;
+      font-family: var(--font-sans); font-weight: 600; color: var(--color-navy-dark);
+      font-size: 0.95rem; letter-spacing: 0.02em;
+    }
+    
+    .stats-mini {
+      display: flex; gap: 1.5em; align-items: center;
+      font-family: var(--font-sans); font-size: 0.9rem; color: var(--color-ink-muted);
+    }
+    .stats-mini strong { color: var(--color-navy-dark); }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a> <span>›</span>
+          <a href="../index.html#tools">الأدوات</a> <span>›</span>
+          <span>مكتبة الاختصارات</span>
+        </div>
+        <h1>مكتبة <span class="gold">الاختصارات</span></h1>
+        <p class="page-header-en">Master Office Keyboard Shortcuts</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <div class="box box-gold">
+      <h4>⌨️ لماذا الاختصارات؟</h4>
+      <p>المساعد الإداري المتوسط يستخدم الفأرة في كل شيء — يضيع ٢-٣ ساعات يومياً. المحترف يستخدم الاختصارات ويوفر هذه الساعات. <strong>القاعدة:</strong> احفظ ١٠ اختصارات جديدة كل أسبوع، وطبّق كلاً منها ٢٠ مرة. خلال شهرين، تصبح ضعف سرعتك.</p>
+    </div>
+
+    <div class="shortcuts-toolbar mt-3">
+      <input type="search" id="search-input" placeholder="🔍 ابحث عن اختصار..." style="flex: 1; max-width: 400px;" />
+      <div class="stats-mini">
+        <span>عدد الاختصارات: <strong id="results-count">٠</strong></span>
+      </div>
+    </div>
+
+    <div class="app-filters" id="app-filters"></div>
+    
+    <div id="shortcuts-list"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../data/shortcuts.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    let activeApp = 'all';
+    let searchTerm = '';
+    
+    function buildFilters() {
+      const container = document.getElementById('app-filters');
+      container.innerHTML = Object.entries(SHORTCUT_APPS).map(([key, app]) => {
+        const count = key === 'all' ? SHORTCUTS.length : SHORTCUTS.filter(s => s.app === key).length;
+        return `
+          <button class="app-chip ${key === 'all' ? 'active' : ''}" data-app="${key}">
+            <span>${app.icon}</span>
+            <span>${app.name}</span>
+            <span style="opacity: 0.6;">(${toAr(count)})</span>
+          </button>
+        `;
+      }).join('');
+      
+      container.addEventListener('click', (e) => {
+        const chip = e.target.closest('.app-chip');
+        if (!chip) return;
+        document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeApp = chip.dataset.app;
+        renderShortcuts();
+      });
+    }
+    
+    function renderKey(keyStr) {
+      return keyStr.split('+').map((k, i, arr) => {
+        const trimmed = k.trim();
+        return `<span class="key">${trimmed}</span>${i < arr.length - 1 ? '<span class="key-plus">+</span>' : ''}`;
+      }).join('');
+    }
+    
+    function renderShortcuts() {
+      const filtered = SHORTCUTS.filter(s => {
+        const matchApp = activeApp === 'all' || s.app === activeApp;
+        const matchSearch = !searchTerm || 
+          s.description.toLowerCase().includes(searchTerm) ||
+          s.keys.toLowerCase().includes(searchTerm) ||
+          s.category.toLowerCase().includes(searchTerm);
+        return matchApp && matchSearch;
+      });
+      
+      document.getElementById('results-count').textContent = toAr(filtered.length);
+      
+      // تجميع حسب التطبيق ثم الفئة
+      const grouped = {};
+      filtered.forEach(s => {
+        const appName = SHORTCUT_APPS[s.app].name;
+        if (!grouped[appName]) grouped[appName] = {};
+        if (!grouped[appName][s.category]) grouped[appName][s.category] = [];
+        grouped[appName][s.category].push(s);
+      });
+      
+      const list = document.getElementById('shortcuts-list');
+      
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">🔍</div>
+            <p>لم نجد اختصارات تطابق بحثك</p>
+          </div>
+        `;
+        return;
+      }
+      
+      list.innerHTML = Object.entries(grouped).map(([appName, categories]) => `
+        <div class="shortcuts-table">
+          ${activeApp === 'all' ? `<div style="background: var(--color-navy-dark); color: var(--color-gold); padding: 0.85em 1.5em; font-weight: 700;">${appName}</div>` : ''}
+          ${Object.entries(categories).map(([cat, shortcuts]) => `
+            <div class="category-header">${cat}</div>
+            ${shortcuts.map(s => `
+              <div class="shortcut-row">
+                <div class="shortcut-keys">${renderKey(s.keys)}</div>
+                <div class="shortcut-info">
+                  <div class="shortcut-desc">${s.description}</div>
+                  ${s.tip ? `<div class="shortcut-tip">💡 ${s.tip}</div>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          `).join('')}
+        </div>
+      `).join('');
+    }
+    
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchTerm = e.target.value.toLowerCase().trim();
+      renderShortcuts();
+    });
+    
+    buildFilters();
+    renderShortcuts();
+  </script>
+</body>
+</html>

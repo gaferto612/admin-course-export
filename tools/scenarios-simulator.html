@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محاكي السيناريوهات — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .scenario-progress {
+      display: flex;
+      gap: 0.4em;
+      margin-bottom: 2em;
+      flex-wrap: wrap;
+    }
+    .progress-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--color-cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--color-ink-muted);
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+    }
+    .progress-dot.current {
+      background: var(--color-navy-dark);
+      color: var(--color-gold-light);
+    }
+    .progress-dot.correct { background: #2e7d32; color: white; }
+    .progress-dot.incorrect { background: #c62828; color: white; }
+    
+    .scenario-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 2em;
+      margin-bottom: 2em;
+    }
+    .scenario-meta {
+      display: flex;
+      gap: 0.75em;
+      margin-bottom: 1em;
+      flex-wrap: wrap;
+    }
+    .scenario-situation {
+      background: linear-gradient(to left, rgba(212, 175, 55, 0.08), transparent);
+      border-right: 4px solid var(--color-gold);
+      padding: 1.25em 1.5em;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5em;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .feedback-box {
+      margin-top: 1.5em;
+      padding: 1.25em 1.5em;
+      border-radius: var(--radius-md);
+      animation: slideIn 0.4s var(--ease);
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .feedback-box.correct { background: rgba(46, 125, 50, 0.08); border-right: 4px solid #2e7d32; }
+    .feedback-box.incorrect { background: rgba(198, 40, 40, 0.06); border-right: 4px solid #c62828; }
+    .feedback-title { font-weight: 700; margin-bottom: 0.5em; }
+    .feedback-box.correct .feedback-title { color: #1b5e20; }
+    .feedback-box.incorrect .feedback-title { color: #b71c1c; }
+    .lesson-box {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+      border: 1.5px solid var(--color-gold);
+      padding: 1.25em 1.5em;
+      border-radius: var(--radius-md);
+      margin-top: 1.5em;
+    }
+    .lesson-label {
+      font-family: var(--font-en-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.4em;
+    }
+    .nav-buttons {
+      display: flex;
+      gap: 1em;
+      justify-content: space-between;
+      margin-top: 2em;
+    }
+    .results-screen {
+      text-align: center;
+      padding: 3em 2em;
+    }
+    .results-emoji { font-size: 5rem; margin-bottom: 1em; }
+    .results-score {
+      font-family: var(--font-en-display);
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--color-navy-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">
+          المساعد الإداري المحترف
+          <span>The Professional Administrative Assistant</span>
+        </div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a>
+          <span>›</span>
+          <a href="../index.html#tools">الأدوات</a>
+          <span>›</span>
+          <span>محاكي السيناريوهات</span>
+        </div>
+        <h1>محاكي <span class="gold">السيناريوهات</span></h1>
+        <p class="page-header-en">Real-World Decision Simulator</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em; max-width: 920px;">
+    
+    <div id="intro-screen">
+      <div class="card">
+        <h2 style="margin-top: 0;">١٠ مواقف واقعية — ١٠ قرارات</h2>
+        <p>كل سيناريو موقف حقيقي قد تواجهه في عملك. لكل موقف ٤ خيارات، واحد منها فقط هو الأمثل احترافياً. اختر، تعلّم، طبّق.</p>
+        
+        <div class="box box-tip">
+          <h4>💡 كيف تستفيد من المحاكي؟</h4>
+          <ul style="margin: 0.5em 0;">
+            <li>اقرأ الموقف بتمعّن قبل الإجابة</li>
+            <li>فكّر: "ماذا أفعل فعلاً لو حدث هذا غداً؟"</li>
+            <li>بعد كل إجابة، اقرأ الـ Feedback والدرس المستفاد</li>
+            <li>التقدّم لا يُحفظ — يمكنك إعادتها متى شئت</li>
+          </ul>
+        </div>
+        
+        <button class="btn btn-gold btn-lg" id="start-btn" style="margin-top: 1em;">ابدأ المحاكاة 🎭</button>
+      </div>
+    </div>
+    
+    <div id="quiz-screen" class="hidden">
+      <div class="scenario-progress" id="progress-dots"></div>
+      <div id="scenario-container"></div>
+    </div>
+    
+    <div id="results-screen-container" class="hidden">
+      <div class="card">
+        <div class="results-screen">
+          <div class="results-emoji" id="results-emoji">🎉</div>
+          <h2 id="results-title">رائع!</h2>
+          <div class="results-score"><span id="results-correct">0</span>/<span id="results-total">10</span></div>
+          <p id="results-message" style="font-size: 1.15rem; color: var(--color-ink-soft); max-width: 30em; margin: 1em auto;"></p>
+          <div style="display: flex; gap: 1em; justify-content: center; flex-wrap: wrap; margin-top: 2em;">
+            <button class="btn btn-gold" id="restart-btn">🔄 إعادة المحاكاة</button>
+            <a href="../index.html#tools" class="btn btn-outline">للأدوات الأخرى</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../data/scenarios.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    let currentIndex = 0;
+    let answers = [];
+    let answered = false;
+    
+    function buildProgress() {
+      const dots = document.getElementById('progress-dots');
+      dots.innerHTML = SCENARIOS.map((_, i) => {
+        const status = i < currentIndex ? (answers[i] ? 'correct' : 'incorrect') : (i === currentIndex ? 'current' : '');
+        return `<div class="progress-dot ${status}">${toAr(i + 1)}</div>`;
+      }).join('');
+    }
+    
+    function renderScenario() {
+      const s = SCENARIOS[currentIndex];
+      buildProgress();
+      
+      const optionsHtml = s.options.map((opt, idx) => `
+        <div class="option" data-idx="${idx}">
+          <div class="option-marker">${'أبجد'[idx]}</div>
+          <div>${opt.text}</div>
+        </div>
+      `).join('');
+      
+      document.getElementById('scenario-container').innerHTML = `
+        <div class="scenario-card">
+          <div class="scenario-meta">
+            <span class="badge badge-navy">السيناريو ${toAr(currentIndex + 1)} من ${toAr(SCENARIOS.length)}</span>
+            <span class="badge badge-gold">${SCENARIO_CATEGORIES[s.category].icon} ${SCENARIO_CATEGORIES[s.category].name}</span>
+            <span class="badge badge-soft">صعوبة: ${s.difficulty}</span>
+          </div>
+          <h2 style="margin: 0.5em 0;">${s.title}</h2>
+          <p style="font-family: var(--font-en-display); font-style: italic; color: var(--color-ink-muted); margin-bottom: 1.5em;">${s.titleEn}</p>
+          
+          <div class="scenario-situation">
+            <strong>الموقف:</strong><br>
+            ${s.situation}
+          </div>
+          
+          <h4>ماذا تفعل؟</h4>
+          <div id="options">${optionsHtml}</div>
+          
+          <div id="feedback-area"></div>
+          
+          <div class="nav-buttons">
+            <button class="btn btn-ghost" id="prev-btn" ${currentIndex === 0 ? 'disabled' : ''}>← السابق</button>
+            <button class="btn btn-gold" id="next-btn" ${currentIndex === SCENARIOS.length - 1 ? '' : ''} disabled>التالي →</button>
+          </div>
+        </div>
+      `;
+      
+      // ربط الأحداث
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.addEventListener('click', () => handleAnswer(parseInt(opt.dataset.idx)));
+      });
+      document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentIndex > 0) { currentIndex--; answered = false; renderScenario(); }
+      });
+      document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentIndex < SCENARIOS.length - 1) {
+          currentIndex++;
+          answered = false;
+          renderScenario();
+        } else {
+          showResults();
+        }
+      });
+      
+      answered = false;
+    }
+    
+    function handleAnswer(idx) {
+      if (answered) return;
+      answered = true;
+      
+      const s = SCENARIOS[currentIndex];
+      const opt = s.options[idx];
+      const optionEls = document.querySelectorAll('.option');
+      
+      optionEls.forEach((el, i) => {
+        el.style.pointerEvents = 'none';
+        if (i === idx) {
+          el.classList.add(opt.correct ? 'correct' : 'incorrect');
+        } else if (s.options[i].correct) {
+          el.classList.add('correct');
+        }
+      });
+      
+      answers[currentIndex] = opt.correct;
+      
+      const feedbackHtml = `
+        <div class="feedback-box ${opt.correct ? 'correct' : 'incorrect'}">
+          <div class="feedback-title">${opt.correct ? '✓ إجابة ممتازة' : '✗ إجابة قابلة للتحسين'}</div>
+          <div>${opt.feedback}</div>
+        </div>
+        <div class="lesson-box">
+          <div class="lesson-label">الدرس المستفاد</div>
+          <div>${s.lesson}</div>
+        </div>
+      `;
+      document.getElementById('feedback-area').innerHTML = feedbackHtml;
+      
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.disabled = false;
+      if (currentIndex === SCENARIOS.length - 1) {
+        nextBtn.textContent = 'عرض النتائج 🏆';
+      }
+      
+      buildProgress();
+    }
+    
+    function showResults() {
+      const correct = answers.filter(a => a === true).length;
+      const total = SCENARIOS.length;
+      const pct = Math.round((correct / total) * 100);
+      
+      let emoji = '🎉', title = 'رائع!', message = '';
+      if (pct === 100) { emoji = '🏆'; title = 'مثالي!'; message = 'إجابات ممتازة على كل السيناريوهات. أنت جاهزة لمواقف العمل الحقيقية.'; }
+      else if (pct >= 80) { emoji = '⭐'; title = 'ممتاز!'; message = 'مستوى احترافي عالٍ. راجعي السيناريوهات التي أخطأت فيها.'; }
+      else if (pct >= 60) { emoji = '👍'; title = 'جيد جداً'; message = 'لديك أسس قوية. ركّزي على المواقف التي تحتاج تحسيناً.'; }
+      else if (pct >= 40) { emoji = '📚'; title = 'في طريقك'; message = 'تحتاجين لمراجعة فصول التواصل وإدارة الأزمات. ابدئي من الفصل ٨.'; }
+      else { emoji = '💪'; title = 'البداية مهمة'; message = 'عُد للفصول من ٨ إلى ١٠، ثم أعد المحاكاة. كل خبير كان يوماً مبتدئاً.'; }
+      
+      document.getElementById('results-emoji').textContent = emoji;
+      document.getElementById('results-title').textContent = title;
+      document.getElementById('results-correct').textContent = toAr(correct);
+      document.getElementById('results-total').textContent = toAr(total);
+      document.getElementById('results-message').textContent = message;
+      
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('results-screen-container').classList.remove('hidden');
+    }
+    
+    document.getElementById('start-btn').addEventListener('click', () => {
+      document.getElementById('intro-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      currentIndex = 0;
+      answers = [];
+      renderScenario();
+    });
+    
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      document.getElementById('results-screen-container').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      currentIndex = 0;
+      answers = [];
+      renderScenario();
+    });
+  </script>
+</body>
+</html>

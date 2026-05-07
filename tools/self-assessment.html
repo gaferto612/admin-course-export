@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تقييم الصفات السبع — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .trait-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 1.75em;
+      margin-bottom: 1.25em;
+    }
+    .trait-header {
+      display: flex;
+      gap: 1em;
+      align-items: flex-start;
+      margin-bottom: 1em;
+    }
+    .trait-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--color-cream-dark);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .trait-card h3 { margin: 0 0 0.2em; }
+    .trait-card-en { font-family: var(--font-en-display); font-style: italic; color: var(--color-ink-muted); font-size: 0.95rem; }
+    .trait-card p { color: var(--color-ink-soft); font-size: 0.95rem; line-height: 1.6; }
+    
+    .rating-scale {
+      display: flex;
+      gap: 0.4em;
+      align-items: center;
+      margin-top: 1em;
+      flex-wrap: wrap;
+    }
+    .rating-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--color-line);
+      background: var(--color-paper);
+      cursor: pointer;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+      color: var(--color-ink-muted);
+      transition: all var(--duration) var(--ease);
+    }
+    .rating-btn:hover { border-color: var(--color-gold); transform: scale(1.1); }
+    .rating-btn.selected {
+      background: var(--color-navy-dark);
+      border-color: var(--color-navy-dark);
+      color: var(--color-gold-light);
+    }
+    
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--color-ink-muted);
+      margin-top: 0.5em;
+    }
+    
+    .results-area {
+      background: var(--color-paper);
+      border: 2px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: 2em;
+      margin-top: 2em;
+    }
+    
+    .chart-container {
+      max-width: 500px;
+      margin: 2em auto;
+    }
+    
+    .strengths-weaknesses {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+      margin-top: 2em;
+    }
+    @media (min-width: 768px) {
+      .strengths-weaknesses { grid-template-columns: 1fr 1fr; }
+    }
+    
+    .top-traits, .bottom-traits {
+      padding: 1.5em;
+      border-radius: var(--radius-md);
+    }
+    .top-traits {
+      background: rgba(46, 125, 50, 0.06);
+      border-right: 4px solid #2e7d32;
+    }
+    .bottom-traits {
+      background: rgba(212, 175, 55, 0.06);
+      border-right: 4px solid var(--color-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a>
+          <span>›</span>
+          <a href="../index.html#tools">الأدوات</a>
+          <span>›</span>
+          <span>تقييم الصفات السبع</span>
+        </div>
+        <h1>تقييم <span class="gold">الصفات السبع</span></h1>
+        <p class="page-header-en">The Seven Qualities Self-Assessment</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em; max-width: 920px;">
+    
+    <div class="box box-key">
+      <h4>🎯 كيف تستفيد من التقييم؟</h4>
+      <p>قيّم نفسك بصدق على كل صفة من ١ إلى ١٠. نقاط ضعفك ليست عيوباً — هي خارطة طريقك للتطوير. النتيجة تظهر كرسم رادار يمكنك مقارنته بعد ٣٠ و٩٠ يوماً.</p>
+    </div>
+    
+    <h2 style="margin-top: 2em;">١. قيّم نفسك على الصفات السبع</h2>
+    
+    <div id="traits-container"></div>
+    
+    <div style="text-align: center; margin: 2em 0;">
+      <button class="btn btn-gold btn-lg" id="show-results-btn" disabled>عرض النتائج 📊</button>
+    </div>
+    
+    <div id="results-area" class="hidden">
+      <div class="results-area">
+        <h2 style="margin-top: 0;">📊 ملف صفاتك المهنية</h2>
+        
+        <div class="chart-container">
+          <canvas id="radar-chart"></canvas>
+        </div>
+        
+        <div class="strengths-weaknesses">
+          <div class="top-traits">
+            <h4 style="color: #1b5e20; margin-top: 0;">💪 نقاط قوتك (الأعلى)</h4>
+            <ol id="strengths-list" style="margin: 0.5em 0;"></ol>
+          </div>
+          <div class="bottom-traits">
+            <h4 style="color: var(--color-gold-dark); margin-top: 0;">🎯 محاور للتطوير</h4>
+            <ol id="weaknesses-list" style="margin: 0.5em 0;"></ol>
+          </div>
+        </div>
+        
+        <div class="box box-tip" style="margin-top: 2em;">
+          <h4>الخطوات التالية</h4>
+          <p>ركّز على <strong>الصفتين الأقل</strong> في الـ ٣٠ يوماً القادمة. اختر سلوكاً واحداً محدداً ستغيّره، وقس التحسّن. ثم أعد التقييم.</p>
+          <a href="12-week-tracker.html" class="btn btn-primary mt-2">ابدأ خطة التطوير ←</a>
+        </div>
+        
+        <div style="display: flex; gap: 1em; justify-content: center; flex-wrap: wrap; margin-top: 2em;">
+          <button class="btn btn-outline" id="save-btn">💾 حفظ النتيجة</button>
+          <button class="btn btn-ghost" id="retake-btn">🔄 إعادة التقييم</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    const TRAITS = [
+      {
+        id: 'proactivity',
+        title: 'الاستباقية',
+        titleEn: 'Proactivity',
+        icon: '🚀',
+        description: 'هل ترى المشاكل قبل وقوعها وتتحرك لمنعها؟ هل تقترح حلولاً بدون أن يُطلب منك؟'
+      },
+      {
+        id: 'discretion',
+        title: 'السرّية',
+        titleEn: 'Discretion',
+        icon: '🤐',
+        description: 'هل تحفظ المعلومات الحساسة بإتقان؟ هل تقاوم الفضول أو الضغط لكشف ما يجب إخفاؤه؟'
+      },
+      {
+        id: 'detail',
+        title: 'دقة التفاصيل',
+        titleEn: 'Attention to Detail',
+        icon: '🔍',
+        description: 'هل تنتبه للتفاصيل الصغيرة؟ هل تراجع عملك مرتين قبل التسليم؟'
+      },
+      {
+        id: 'flexibility',
+        title: 'المرونة الذكية',
+        titleEn: 'Smart Flexibility',
+        icon: '🌊',
+        description: 'هل تتأقلم مع التغيير دون شلل؟ هل تعيد ترتيب أولوياتك بسرعة عند الطوارئ؟'
+      },
+      {
+        id: 'eq',
+        title: 'الذكاء العاطفي',
+        titleEn: 'Emotional Intelligence',
+        icon: '💝',
+        description: 'هل تقرأ مشاعر الآخرين؟ هل تعرف متى تتحدث ومتى تصمت؟'
+      },
+      {
+        id: 'communication',
+        title: 'التواصل الواضح',
+        titleEn: 'Clear Communication',
+        icon: '💬',
+        description: 'هل تنقل الأفكار بدقة؟ هل رسائلك تُفهم من المرة الأولى دون استفسارات؟'
+      },
+      {
+        id: 'learning',
+        title: 'التطوير المستمر',
+        titleEn: 'Continuous Learning',
+        icon: '📚',
+        description: 'هل تتعلم مهارة جديدة كل شهر؟ هل تتابع تطورات مجالك ومستجداته؟'
+      }
+    ];
+    
+    let ratings = {};
+    let chart = null;
+    
+    function buildTraits() {
+      const container = document.getElementById('traits-container');
+      
+      // محاولة تحميل تقييم سابق
+      const saved = Storage.get('selfAssessment');
+      if (saved && saved.ratings) ratings = saved.ratings;
+      
+      container.innerHTML = TRAITS.map(trait => `
+        <div class="trait-card" data-trait="${trait.id}">
+          <div class="trait-header">
+            <div class="trait-icon">${trait.icon}</div>
+            <div style="flex: 1;">
+              <h3>${trait.title}</h3>
+              <div class="trait-card-en">${trait.titleEn}</div>
+              <p>${trait.description}</p>
+            </div>
+          </div>
+          <div class="rating-scale" data-trait="${trait.id}">
+            ${[1,2,3,4,5,6,7,8,9,10].map(n => `
+              <button class="rating-btn ${ratings[trait.id] === n ? 'selected' : ''}" data-value="${n}">${n}</button>
+            `).join('')}
+          </div>
+          <div class="scale-labels">
+            <span>١ — ضعيف جداً</span>
+            <span>١٠ — ممتاز</span>
+          </div>
+        </div>
+      `).join('');
+      
+      // ربط الأحداث
+      container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.rating-btn');
+        if (!btn) return;
+        const traitId = btn.parentElement.dataset.trait;
+        const value = parseInt(btn.dataset.value);
+        ratings[traitId] = value;
+        
+        // تحديث UI
+        btn.parentElement.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        
+        // تفعيل الزر إذا اكتمل التقييم
+        if (Object.keys(ratings).length === TRAITS.length) {
+          document.getElementById('show-results-btn').disabled = false;
+        }
+      });
+      
+      if (Object.keys(ratings).length === TRAITS.length) {
+        document.getElementById('show-results-btn').disabled = false;
+      }
+    }
+    
+    function showResults() {
+      document.getElementById('results-area').classList.remove('hidden');
+      document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
+      
+      // الـ Radar
+      const ctx = document.getElementById('radar-chart').getContext('2d');
+      if (chart) chart.destroy();
+      
+      chart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: TRAITS.map(t => t.title),
+          datasets: [{
+            label: 'تقييمك',
+            data: TRAITS.map(t => ratings[t.id]),
+            backgroundColor: 'rgba(212, 175, 55, 0.25)',
+            borderColor: '#d4af37',
+            borderWidth: 2,
+            pointBackgroundColor: '#0a1f44',
+            pointBorderColor: '#d4af37',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 10,
+              ticks: { stepSize: 2, font: { family: 'Tajawal', size: 11 } },
+              pointLabels: { font: { family: 'Tajawal', size: 13, weight: 'bold' }, color: '#0a1f44' },
+              grid: { color: 'rgba(10, 31, 68, 0.1)' },
+              angleLines: { color: 'rgba(10, 31, 68, 0.15)' }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0a1f44',
+              titleFont: { family: 'Tajawal' },
+              bodyFont: { family: 'Tajawal' },
+              padding: 12
+            }
+          }
+        }
+      });
+      
+      // قوائم القوة والضعف
+      const sorted = TRAITS.map(t => ({ ...t, score: ratings[t.id] })).sort((a, b) => b.score - a.score);
+      const top3 = sorted.slice(0, 3);
+      const bottom2 = sorted.slice(-2).reverse();
+      
+      document.getElementById('strengths-list').innerHTML = top3.map(t => 
+        `<li><strong>${t.title}</strong> — ${t.score}/١٠</li>`
+      ).join('');
+      
+      document.getElementById('weaknesses-list').innerHTML = bottom2.map(t => 
+        `<li><strong>${t.title}</strong> — ${t.score}/١٠</li>`
+      ).join('');
+    }
+    
+    document.getElementById('show-results-btn').addEventListener('click', showResults);
+    
+    document.getElementById('save-btn').addEventListener('click', () => {
+      Storage.set('selfAssessment', {
+        ratings,
+        date: new Date().toISOString()
+      });
+      showToast('✓ تم حفظ التقييم — يمكنك المقارنة لاحقاً', 'success');
+    });
+    
+    document.getElementById('retake-btn').addEventListener('click', () => {
+      ratings = {};
+      Storage.set('selfAssessment', null);
+      buildTraits();
+      document.getElementById('results-area').classList.add('hidden');
+      document.getElementById('show-results-btn').disabled = true;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    buildTraits();
+  </script>
+</body>
+</html>

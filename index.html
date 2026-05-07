@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المساعد الإداري المحترف — الدورة التفاعلية</title>
+  <meta name="description" content="دورة تفاعلية شاملة في الإدارة المكتبية الاحترافية، مع أكثر من 15 أداة عملية و 50+ قالباً جاهزاً">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/tools.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- ============= Navigation ============= -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">
+          المساعد الإداري المحترف
+          <span>The Professional Administrative Assistant</span>
+        </div>
+      </a>
+      
+      <ul class="site-nav-links">
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="#chapters">الفصول</a></li>
+        <li><a href="#tools">الأدوات</a></li>
+        <li><a href="pages/12-week-plan.html">خطة ١٢ أسبوع</a></li>
+        <li><a href="pages/about.html">عن الدورة</a></li>
+      </ul>
+      
+      <button class="menu-toggle" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  
+  <!-- ============= Mobile Menu ============= -->
+  <div class="mobile-menu">
+    <a href="index.html">الرئيسية</a>
+    <a href="#chapters">الفصول</a>
+    <a href="#tools">الأدوات</a>
+    <a href="pages/12-week-plan.html">خطة ١٢ أسبوع</a>
+    <a href="pages/about.html">عن الدورة</a>
+  </div>
+
+  <!-- ============= Hero ============= -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="animate-stagger">
+          <span class="hero-eyebrow">A Course in Professional Excellence</span>
+          
+          <h1>
+            من مساعد إداري <br>
+            إلى <span class="accent">شريك استراتيجي</span>
+          </h1>
+          
+          <p class="hero-subtitle">
+            دورة تفاعلية شاملة تحوّل المهارات الإدارية من مفاهيم نظرية إلى ممارسات يومية —
+            بأكثر من ١٥ أداة عملية، ٥٠ قالباً جاهزاً، وخطة تطوير ذاتي على ١٢ أسبوعاً.
+          </p>
+          
+          <div class="hero-actions">
+            <a href="#chapters" class="btn btn-gold btn-lg">
+              ابدأ الدورة الآن
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="transform: scaleX(-1);">
+                <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#tools" class="btn btn-outline btn-lg">استكشف الأدوات</a>
+          </div>
+          
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-num">١٨</div>
+              <div class="stat-label">فصل تفاعلي</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">١٥+</div>
+              <div class="stat-label">أداة عملية</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">٥٠+</div>
+              <div class="stat-label">قالب جاهز</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">٢٠</div>
+              <div class="stat-label">AI Prompt</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Hero Art - الغلاف المصغّر -->
+        <div class="hero-art">
+          <div class="hero-art-eyebrow">First Edition · 2026</div>
+          <div class="hero-art-title">
+            المساعد الإداري
+            <span class="gold">المحترف</span>
+          </div>
+          <div class="hero-art-divider"></div>
+          <div class="hero-art-en">
+            The Professional<br>
+            <strong style="color: var(--color-gold)">Administrative Assistant</strong>
+          </div>
+          <div class="hero-art-divider"></div>
+          <div class="hero-art-en" style="font-size: 0.85rem; opacity: 0.7;">
+            Bilingual · Practical · Modern
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= Progress Banner (للمستخدمين العائدين) ============= -->
+  <section class="container" style="margin-top: -3em; position: relative; z-index: 5;">
+    <div class="card card-elevated" style="background: var(--color-navy-dark); color: var(--color-cream); border: 2px solid var(--color-gold);" id="progress-banner">
+      <div style="display: grid; grid-template-columns: 1fr; gap: 1.5em; align-items: center;" class="progress-banner-grid">
+        <div>
+          <span class="badge badge-gold mb-1">تقدّمك</span>
+          <h3 style="color: var(--color-cream); margin: 0.5em 0;">
+            <span data-progress="overall">0%</span> — رحلتك في الدورة
+          </h3>
+          <div class="progress-bar" style="background: rgba(212, 175, 55, 0.2);">
+            <div class="progress-fill" data-progress="overall"></div>
+          </div>
+          <p style="color: rgba(250, 246, 239, 0.7); font-size: 0.9rem; margin-top: 0.5em;">
+            البيانات محفوظة في متصفحك — لا تحتاج إلى تسجيل دخول
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <a href="pages/dashboard.html" class="btn btn-gold">عرض لوحة التقدم →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= القسم الأول: الفصول ============= -->
+  <section class="section" id="chapters">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Course Curriculum</span>
+        <h2 class="section-title">١٨ فصلاً — رحلة متكاملة للاحتراف</h2>
+        <p class="section-subtitle">
+          من الأساسيات إلى الإتقان، كل فصل يجمع بين المعرفة النظرية والتطبيق العملي بقوالب وأدوات جاهزة.
+        </p>
+      </div>
+      
+      <!-- مقسم لخمسة أقسام -->
+      <div style="margin-bottom: 4em;">
+        <h3 style="text-align: center; color: var(--color-gold-dark); font-family: var(--font-en-display); letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.95rem; font-weight: 500;">
+          القسم الأول · Part One
+        </h3>
+        <h2 style="text-align: center; margin-top: 0.3em;">الأساسيات والدور</h2>
+        
+        <div class="chapters-grid mt-4">
+          <a href="pages/chapter-01.html" class="chapter-card">
+            <span class="chapter-num">Chapter 01</span>
+            <h3>فهم الدور الحقيقي للمساعد الإداري</h3>
+            <p class="chapter-card-en">Understanding the Real Role</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٢ دقيقة قراءة</span>
+              <span>•</span>
+              <span>🛠 تمرين تطبيقي</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-02.html" class="chapter-card">
+            <span class="chapter-num">Chapter 02</span>
+            <h3>المهام اليومية وتنظيم الوقت</h3>
+            <p class="chapter-card-en">Daily Tasks &amp; Time Management</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٥ دقيقة</span>
+              <span>•</span>
+              <span>🛠 مخطط يومي</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-03.html" class="chapter-card">
+            <span class="chapter-num">Chapter 03</span>
+            <h3>المهارات التقنية الأساسية</h3>
+            <p class="chapter-card-en">Essential Technical Skills</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٨ دقيقة</span>
+              <span>•</span>
+              <span>🛠 مكتبة اختصارات</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: 4em;">
+        <h3 style="text-align: center; color: var(--color-gold-dark); font-family: var(--font-en-display); letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.95rem; font-weight: 500;">
+          القسم الثاني · Part Two
+        </h3>
+        <h2 style="text-align: center; margin-top: 0.3em;">المهارات العملية</h2>
+        
+        <div class="chapters-grid mt-4">
+          <a href="pages/chapter-04.html" class="chapter-card">
+            <span class="chapter-num">Chapter 04</span>
+            <h3>إدارة البريد الإلكتروني</h3>
+            <p class="chapter-card-en">Professional Email Management</p>
+            <div class="chapter-card-meta">
+              <span>📖 ٢٠ دقيقة</span>
+              <span>•</span>
+              <span>🛠 ١٠ قوالب</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-05.html" class="chapter-card">
+            <span class="chapter-num">Chapter 05</span>
+            <h3>إدارة الاجتماعات</h3>
+            <p class="chapter-card-en">Meeting Management</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٥ دقيقة</span>
+              <span>•</span>
+              <span>🛠 مولد جدول أعمال</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-06.html" class="chapter-card">
+            <span class="chapter-num">Chapter 06</span>
+            <h3>المراسلات الرسمية</h3>
+            <p class="chapter-card-en">Formal Correspondence</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٨ دقيقة</span>
+              <span>•</span>
+              <span>🛠 ٤ قوالب رسمية</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-07.html" class="chapter-card">
+            <span class="chapter-num">Chapter 07</span>
+            <h3>تنظيم الملفات والأرشفة</h3>
+            <p class="chapter-card-en">File Organization &amp; Archiving</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٢ دقيقة</span>
+              <span>•</span>
+              <span>🛠 منظم PARA</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: 4em;">
+        <h3 style="text-align: center; color: var(--color-gold-dark); font-family: var(--font-en-display); letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.95rem; font-weight: 500;">
+          القسم الثالث · Part Three
+        </h3>
+        <h2 style="text-align: center; margin-top: 0.3em;">التواصل والعلاقات</h2>
+        
+        <div class="chapters-grid mt-4">
+          <a href="pages/chapter-08.html" class="chapter-card">
+            <span class="chapter-num">Chapter 08</span>
+            <h3>التعامل مع المدير والزملاء</h3>
+            <p class="chapter-card-en">Working with Manager &amp; Colleagues</p>
+            <div class="chapter-card-meta">
+              <span>📖 ٢٠ دقيقة</span>
+              <span>•</span>
+              <span>🛠 اختبار نمط المدير</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-09.html" class="chapter-card">
+            <span class="chapter-num">Chapter 09</span>
+            <h3>التواصل المتقدم</h3>
+            <p class="chapter-card-en">Advanced Communication</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٨ دقيقة</span>
+              <span>•</span>
+              <span>🛠 تقنية SPEAK</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-10.html" class="chapter-card">
+            <span class="chapter-num">Chapter 10</span>
+            <h3>إدارة الأزمات</h3>
+            <p class="chapter-card-en">Crisis Management</p>
+            <div class="chapter-card-meta">
+              <span>📖 ٢٢ دقيقة</span>
+              <span>•</span>
+              <span>🛠 محاكي ١٠ مواقف</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: 4em;">
+        <h3 style="text-align: center; color: var(--color-gold-dark); font-family: var(--font-en-display); letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.95rem; font-weight: 500;">
+          القسم الرابع · Part Four
+        </h3>
+        <h2 style="text-align: center; margin-top: 0.3em;">الأدوات الحديثة</h2>
+        
+        <div class="chapters-grid mt-4">
+          <a href="pages/chapter-11.html" class="chapter-card">
+            <span class="chapter-num">Chapter 11</span>
+            <h3>الأدوات الرقمية الحديثة</h3>
+            <p class="chapter-card-en">Modern Digital Tools</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٥ دقيقة</span>
+              <span>•</span>
+              <span>🛠 مقارنة ١٠ أدوات</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-12.html" class="chapter-card highlight">
+            <span class="chapter-num">★ Chapter 12 — Featured</span>
+            <h3>الذكاء الاصطناعي للمساعد</h3>
+            <p class="chapter-card-en">AI for Administrative Assistants</p>
+            <div class="chapter-card-meta">
+              <span>📖 ٣٠ دقيقة</span>
+              <span>•</span>
+              <span>🛠 ٢٠ Prompt جاهز</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-13.html" class="chapter-card">
+            <span class="chapter-num">Chapter 13</span>
+            <h3>كتابة التقارير الاحترافية</h3>
+            <p class="chapter-card-en">Professional Report Writing</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٨ دقيقة</span>
+              <span>•</span>
+              <span>🛠 ٣ قوالب تقارير</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 style="text-align: center; color: var(--color-gold-dark); font-family: var(--font-en-display); letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.95rem; font-weight: 500;">
+          القسم الخامس · Part Five
+        </h3>
+        <h2 style="text-align: center; margin-top: 0.3em;">التطور المهني</h2>
+        
+        <div class="chapters-grid mt-4">
+          <a href="pages/chapter-14.html" class="chapter-card">
+            <span class="chapter-num">Chapter 14</span>
+            <h3>أخلاقيات العمل الإداري</h3>
+            <p class="chapter-card-en">Administrative Ethics</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٥ دقيقة</span>
+              <span>•</span>
+              <span>🛠 ٦ معضلات</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-15.html" class="chapter-card">
+            <span class="chapter-num">Chapter 15</span>
+            <h3>مهارات السكرتاريا التنفيذية</h3>
+            <p class="chapter-card-en">Executive Assistant Skills</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٢ دقيقة</span>
+              <span>•</span>
+              <span>🛠 روتين يومي</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-16.html" class="chapter-card">
+            <span class="chapter-num">Chapter 16</span>
+            <h3>إدارة المكاتب الحديثة</h3>
+            <p class="chapter-card-en">Modern Office Management</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٤ دقيقة</span>
+              <span>•</span>
+              <span>🛠 قائمة سفر دولي</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-17.html" class="chapter-card highlight">
+            <span class="chapter-num">★ Chapter 17 — Featured</span>
+            <h3>خطة التطوير الذاتي</h3>
+            <p class="chapter-card-en">12-Week Self-Development Plan</p>
+            <div class="chapter-card-meta">
+              <span>📖 ٢٥ دقيقة</span>
+              <span>•</span>
+              <span>🛠 متتبع تفاعلي</span>
+            </div>
+          </a>
+          
+          <a href="pages/chapter-18.html" class="chapter-card">
+            <span class="chapter-num">Chapter 18</span>
+            <h3>الخاتمة والنصائح الذهبية</h3>
+            <p class="chapter-card-en">Conclusion &amp; Golden Tips</p>
+            <div class="chapter-card-meta">
+              <span>📖 ١٠ دقائق</span>
+              <span>•</span>
+              <span>🛠 ٢٠ نصيحة</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= القسم الثاني: الأدوات ============= -->
+  <section class="section" id="tools" style="background: var(--color-paper); border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Interactive Tools</span>
+        <h2 class="section-title">١٥+ أداة لتطبيق فوري</h2>
+        <p class="section-subtitle">
+          ما يميّز هذه الدورة عن أي كتاب: أدوات تشتغل فعلياً وتحفظ تقدمك معك.
+          استخدمها في عملك اليوم.
+        </p>
+      </div>
+      
+      <div class="tools-grid">
+        <a href="tools/email-generator.html" class="tool-card">
+          <div class="tool-icon">📧</div>
+          <h3>مولّد قوالب البريد</h3>
+          <p>أنشئ بريداً احترافياً جاهزاً للإرسال بإدخالات بسيطة</p>
+        </a>
+        
+        <a href="tools/daily-planner.html" class="tool-card">
+          <div class="tool-icon">📅</div>
+          <h3>المخطط اليومي 2-2-2</h3>
+          <p>نظّم يومك بمنهجية الكتاب — بمخرجات قابلة للقياس</p>
+        </a>
+        
+        <a href="tools/12-week-tracker.html" class="tool-card">
+          <div class="tool-icon">🎯</div>
+          <h3>متتبع خطة ١٢ أسبوع</h3>
+          <p>تابع رحلة تطويرك الذاتي مع مهام أسبوعية محددة</p>
+        </a>
+        
+        <a href="tools/prompts-library.html" class="tool-card">
+          <div class="tool-icon">🤖</div>
+          <h3>مكتبة AI Prompts</h3>
+          <p>٢٠+ Prompt احترافي جاهز للنسخ والاستخدام مع ChatGPT/Claude</p>
+        </a>
+        
+        <a href="tools/scenarios-simulator.html" class="tool-card">
+          <div class="tool-icon">🎭</div>
+          <h3>محاكي السيناريوهات</h3>
+          <p>اختبر قراراتك في ١٠+ موقف واقعي مع تحليل لكل خيار</p>
+        </a>
+        
+        <a href="tools/meeting-agenda.html" class="tool-card">
+          <div class="tool-icon">📋</div>
+          <h3>مولّد جدول الأعمال</h3>
+          <p>أنشئ Agenda احترافي لاجتماعاتك بثوانٍ</p>
+        </a>
+        
+        <a href="tools/self-assessment.html" class="tool-card">
+          <div class="tool-icon">📊</div>
+          <h3>تقييم الصفات السبع</h3>
+          <p>اعرف نقاط قوتك ومحاور تطويرك</p>
+        </a>
+        
+        <a href="tools/manager-quiz.html" class="tool-card">
+          <div class="tool-icon">👔</div>
+          <h3>اختبار نمط مديرك</h3>
+          <p>حدد نمط شخصية مديرك وكيف تتعامل معه</p>
+        </a>
+        
+        <a href="tools/shortcuts-library.html" class="tool-card">
+          <div class="tool-icon">⌨️</div>
+          <h3>مكتبة الاختصارات</h3>
+          <p>اختصارات Word/Excel/Outlook قابلة للبحث</p>
+        </a>
+        
+        <a href="tools/para-organizer.html" class="tool-card">
+          <div class="tool-icon">📂</div>
+          <h3>منظّم PARA</h3>
+          <p>صنّف ملفاتك بنظام احترافي مجرّب</p>
+        </a>
+        
+        <a href="tools/inbox-zero.html" class="tool-card">
+          <div class="tool-icon">📥</div>
+          <h3>متتبع Inbox Zero</h3>
+          <p>تابع رحلتك في إفراغ صندوق الوارد يومياً</p>
+        </a>
+        
+        <a href="tools/time-audit.html" class="tool-card">
+          <div class="tool-icon">⏱️</div>
+          <h3>محاسبة الوقت</h3>
+          <p>اعرف أين يذهب وقتك فعلياً مع رسوم بيانية</p>
+        </a>
+        
+        <a href="tools/templates-library.html" class="tool-card">
+          <div class="tool-icon">📝</div>
+          <h3>مكتبة القوالب الكاملة</h3>
+          <p>٢٥+ قالباً للبريد، الاجتماعات، التقارير، والمراسلات</p>
+        </a>
+        
+        <a href="tools/checklist-builder.html" class="tool-card">
+          <div class="tool-icon">✅</div>
+          <h3>منشئ القوائم المرجعية</h3>
+          <p>أنشئ قوائم مرجعية مخصصة لمهامك المتكررة</p>
+        </a>
+        
+        <a href="tools/glossary.html" class="tool-card">
+          <div class="tool-icon">📚</div>
+          <h3>القاموس الإداري</h3>
+          <p>قاموس مصطلحات إدارية عربي/إنجليزي</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= Why This Course ============= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">What Makes This Different</span>
+        <h2 class="section-title">لماذا هذه الدورة مختلفة؟</h2>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 1fr; gap: 2em; max-width: 980px; margin: 0 auto;">
+        <div class="card animate-stagger" data-animate>
+          <div style="display: flex; gap: 1.5em; align-items: flex-start;">
+            <div style="font-size: 2.5rem; line-height: 1;">🎯</div>
+            <div>
+              <h3 style="margin-top: 0;">عملية، ليست نظرية</h3>
+              <p>كل فصل ينتهي بأداة تفاعلية أو تمرين تطبيقي. لا تكتفي بالقراءة — تطبّق فعلياً وتحفظ تقدمك.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card" data-animate>
+          <div style="display: flex; gap: 1.5em; align-items: flex-start;">
+            <div style="font-size: 2.5rem; line-height: 1;">🤖</div>
+            <div>
+              <h3 style="margin-top: 0;">مواكبة لـ ٢٠٢٦</h3>
+              <p>فصل كامل عن الذكاء الاصطناعي للمساعد الإداري — مع ٢٠ Prompt جاهز للاستخدام مع ChatGPT و Claude و Copilot.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card" data-animate>
+          <div style="display: flex; gap: 1.5em; align-items: flex-start;">
+            <div style="font-size: 2.5rem; line-height: 1;">🌍</div>
+            <div>
+              <h3 style="margin-top: 0;">ثنائية اللغة بشكل حقيقي</h3>
+              <p>محتوى مصمّم بعناية بالعربية والإنجليزية — للسوق العربي ولبيئات العمل الدولية. كل قالب وكل تمرين باللغتين.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card" data-animate>
+          <div style="display: flex; gap: 1.5em; align-items: flex-start;">
+            <div style="font-size: 2.5rem; line-height: 1;">🔓</div>
+            <div>
+              <h3 style="margin-top: 0;">مجانية ومفتوحة المصدر</h3>
+              <p>كامل الدورة على GitHub. لا اشتراكات، لا تسجيل دخول. تقدمك يُحفظ في متصفحك الخاص.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= CTA Section ============= -->
+  <section class="section" style="background: var(--color-navy-dark); color: var(--color-cream); position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15), transparent 60%);"></div>
+    <div class="container" style="position: relative; text-align: center;">
+      <span class="section-eyebrow" style="color: var(--color-gold);">Begin Your Journey</span>
+      <h2 style="color: var(--color-cream); font-size: clamp(2rem, 5vw, 3rem);">
+        كل رحلة احتراف تبدأ بفصل واحد.
+      </h2>
+      <p style="font-family: var(--font-en-display); font-style: italic; font-size: 1.2rem; color: rgba(250, 246, 239, 0.8); max-width: 30em; margin: 1em auto 2em;">
+        Begin with the first chapter. Apply one tool tomorrow. Track your progress for 90 days.
+      </p>
+      <a href="pages/chapter-01.html" class="btn btn-gold btn-lg">
+        ابدأ الفصل الأول الآن
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="transform: scaleX(-1);">
+          <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============= Footer ============= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>المساعد الإداري المحترف</h3>
+          <p>دورة تفاعلية شاملة مبنية على الكتاب الأصلي، تحوّل المعرفة الإدارية إلى ممارسات يومية. للمساعدين الإداريين والسكرتارية التنفيذية في العالم العربي.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>الدورة</h4>
+          <ul>
+            <li><a href="#chapters">الفصول الـ ١٨</a></li>
+            <li><a href="#tools">الأدوات التفاعلية</a></li>
+            <li><a href="pages/12-week-plan.html">خطة ١٢ أسبوع</a></li>
+            <li><a href="pages/dashboard.html">لوحة التقدم</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>المصادر</h4>
+          <ul>
+            <li><a href="pages/about.html">عن الدورة</a></li>
+            <li><a href="tools/glossary.html">القاموس الإداري</a></li>
+            <li><a href="tools/templates-library.html">مكتبة القوالب</a></li>
+            <li><a href="https://github.com" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>
+          مبني على كتاب "المساعد الإداري المحترف" © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas
+          <br>
+          المنصة التفاعلية مرخصة تحت MIT License
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

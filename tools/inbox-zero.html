@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متتبع Inbox Zero — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <style>
+    .tracker-grid { display: grid; grid-template-columns: 1fr; gap: 1.5em; }
+    @media (min-width: 1024px) { .tracker-grid { grid-template-columns: 1fr 1.5fr; } }
+    .day-log {
+      background: var(--color-paper); border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg); padding: 1.5em;
+    }
+    .log-row {
+      display: grid; grid-template-columns: 100px 1fr 1fr; gap: 0.75em;
+      padding: 0.75em 0; border-bottom: 1px solid var(--color-line);
+      align-items: center;
+    }
+    .log-row:last-child { border-bottom: none; }
+    .log-date { font-family: var(--font-en-display); font-weight: 700; color: var(--color-navy-dark); }
+    .log-status {
+      padding: 0.3em 0.7em; border-radius: 100px; text-align: center;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .log-status.zero { background: #2e7d32; color: white; }
+    .log-status.close { background: #f9a825; color: #5d4037; }
+    .log-status.far { background: #c62828; color: white; }
+    .badge-streak {
+      display: inline-flex; align-items: center; gap: 0.5em;
+      padding: 0.5em 1em; background: linear-gradient(135deg, #ff9800, #ffc107);
+      color: #5d4037; border-radius: 100px; font-weight: 700;
+      font-family: var(--font-sans);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a> <span>›</span>
+          <a href="../index.html#tools">الأدوات</a> <span>›</span>
+          <span>متتبع Inbox Zero</span>
+        </div>
+        <h1>متتبع <span class="gold">Inbox Zero</span></h1>
+        <p class="page-header-en">Track Your Daily Email Discipline</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <div class="box box-key">
+      <h4>📥 ما هو Inbox Zero؟</h4>
+      <p>هدف يومي: <strong>صندوق الوارد فارغ</strong> في نهاية كل يوم. هذا لا يعني أنك ردّيت على كل بريد، بل أنك اتّخذت <strong>قراراً</strong> بشأن كل بريد (رد/تأجيل/أرشفة/حذف). هذه الأداة تساعدك تتبع رحلتك.</p>
+    </div>
+    
+    <div class="tracker-grid mt-3">
+      <!-- نموذج إدخال اليوم -->
+      <div class="day-log">
+        <h2 style="margin-top: 0;">سجّل يومك</h2>
+        
+        <div class="form-group">
+          <label>التاريخ</label>
+          <input type="date" id="log-date" />
+        </div>
+        
+        <div class="form-group">
+          <label>عدد الرسائل في الصباح</label>
+          <input type="number" id="morning-count" min="0" placeholder="مثال: 47" />
+        </div>
+        
+        <div class="form-group">
+          <label>عدد الرسائل في نهاية اليوم</label>
+          <input type="number" id="evening-count" min="0" placeholder="مثال: 0 لتحقيق Inbox Zero" />
+        </div>
+        
+        <div class="form-group">
+          <label>ملاحظات اليوم (اختياري)</label>
+          <textarea id="notes" placeholder="ما الذي ساعدك أو عرقلك اليوم؟"></textarea>
+        </div>
+        
+        <button class="btn btn-gold" id="save-btn" style="width: 100%;">حفظ سجل اليوم</button>
+        
+        <div class="box box-tip" style="margin-top: 1.5em;">
+          <h4>💡 نظام المجلدات الأربعة</h4>
+          <p style="font-size: 0.9rem; margin: 0;">
+            ١. <strong>Inbox</strong> — لم تقرّر بعد<br>
+            ٢. <strong>Action</strong> — يحتاج رد +٢ دقيقة<br>
+            ٣. <strong>Waiting</strong> — أرسلت وتنتظر<br>
+            ٤. <strong>Reference</strong> — للاحتفاظ
+          </p>
+        </div>
+      </div>
+      
+      <!-- لوحة الإحصائيات والرسم -->
+      <div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1em; margin-bottom: 1.5em;">
+          <div class="stat-card">
+            <div class="stat-card-num" id="streak-count">٠</div>
+            <div class="stat-card-label">يوم متتالي عند Zero</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num" id="total-days">٠</div>
+            <div class="stat-card-label">إجمالي الأيام المسجّلة</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num" id="zero-days">٠</div>
+            <div class="stat-card-label">أيام Inbox Zero</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num" id="avg-emails">٠</div>
+            <div class="stat-card-label">متوسط الرسائل اليومي</div>
+          </div>
+        </div>
+        
+        <div class="day-log">
+          <h3 style="margin-top: 0;">📈 آخر ١٤ يوم</h3>
+          <div style="height: 250px;">
+            <canvas id="trend-chart"></canvas>
+          </div>
+        </div>
+        
+        <div class="day-log mt-3">
+          <h3 style="margin-top: 0;">📋 سجل الأيام</h3>
+          <div id="logs-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    let chart = null;
+    
+    function getLogs() { return Storage.get('inboxZeroLog') || {}; }
+    function saveLogs(logs) { Storage.set('inboxZeroLog', logs); }
+    
+    function calculateStreak() {
+      const logs = getLogs();
+      const dates = Object.keys(logs).sort().reverse();
+      let streak = 0;
+      const today = new Date();
+      
+      for (let i = 0; i < 30; i++) {
+        const checkDate = new Date(today);
+        checkDate.setDate(today.getDate() - i);
+        const dateStr = checkDate.toISOString().split('T')[0];
+        const log = logs[dateStr];
+        
+        if (log && log.evening === 0) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+      }
+      return streak;
+    }
+    
+    function updateStats() {
+      const logs = getLogs();
+      const dates = Object.keys(logs).sort();
+      const totalDays = dates.length;
+      const zeroDays = dates.filter(d => logs[d].evening === 0).length;
+      const totalEmails = dates.reduce((sum, d) => sum + (logs[d].morning || 0), 0);
+      const avgEmails = totalDays ? Math.round(totalEmails / totalDays) : 0;
+      
+      document.getElementById('streak-count').textContent = toAr(calculateStreak());
+      document.getElementById('total-days').textContent = toAr(totalDays);
+      document.getElementById('zero-days').textContent = toAr(zeroDays);
+      document.getElementById('avg-emails').textContent = toAr(avgEmails);
+      
+      renderLogs();
+      renderChart();
+    }
+    
+    function renderLogs() {
+      const logs = getLogs();
+      const dates = Object.keys(logs).sort().reverse().slice(0, 10);
+      
+      if (dates.length === 0) {
+        document.getElementById('logs-list').innerHTML = `
+          <div class="empty-state" style="padding: 2em;">
+            <div class="icon">📭</div>
+            <p>لا يوجد سجلات بعد. ابدأ بإدخال يومك الأول!</p>
+          </div>
+        `;
+        return;
+      }
+      
+      document.getElementById('logs-list').innerHTML = dates.map(date => {
+        const log = logs[date];
+        const status = log.evening === 0 ? 'zero' : log.evening <= 5 ? 'close' : 'far';
+        const statusText = log.evening === 0 ? '✓ Zero' : log.evening <= 5 ? `قريب (${toAr(log.evening)})` : `بعيد (${toAr(log.evening)})`;
+        return `
+          <div class="log-row">
+            <div class="log-date">${date}</div>
+            <div style="font-size: 0.9rem;">${toAr(log.morning)} → ${toAr(log.evening)} رسالة</div>
+            <div class="log-status ${status}">${statusText}</div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderChart() {
+      const logs = getLogs();
+      const today = new Date();
+      const days = [];
+      const morningData = [];
+      const eveningData = [];
+      
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const dStr = d.toISOString().split('T')[0];
+        const dayLabel = d.getDate();
+        days.push(dayLabel);
+        morningData.push(logs[dStr] ? logs[dStr].morning : null);
+        eveningData.push(logs[dStr] ? logs[dStr].evening : null);
+      }
+      
+      const ctx = document.getElementById('trend-chart').getContext('2d');
+      if (chart) chart.destroy();
+      
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: days,
+          datasets: [
+            {
+              label: 'صباحاً',
+              data: morningData,
+              borderColor: '#1a4480',
+              backgroundColor: 'rgba(26, 68, 128, 0.1)',
+              tension: 0.3,
+              spanGaps: true
+            },
+            {
+              label: 'مساءً',
+              data: eveningData,
+              borderColor: '#d4af37',
+              backgroundColor: 'rgba(212, 175, 55, 0.1)',
+              tension: 0.3,
+              spanGaps: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { font: { family: 'Tajawal', size: 12 } }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { font: { family: 'Tajawal' } }
+            },
+            x: {
+              ticks: { font: { family: 'Tajawal' } }
+            }
+          }
+        }
+      });
+    }
+    
+    document.getElementById('save-btn').addEventListener('click', () => {
+      const date = document.getElementById('log-date').value;
+      const morning = parseInt(document.getElementById('morning-count').value);
+      const evening = parseInt(document.getElementById('evening-count').value);
+      const notes = document.getElementById('notes').value;
+      
+      if (!date || isNaN(morning) || isNaN(evening)) {
+        showToast('يرجى ملء كل الحقول المطلوبة', 'error');
+        return;
+      }
+      
+      const logs = getLogs();
+      logs[date] = { morning, evening, notes };
+      saveLogs(logs);
+      
+      if (evening === 0) {
+        showToast('🎉 Inbox Zero! إنجاز رائع', 'success');
+      } else {
+        showToast('✓ تم الحفظ', 'success');
+      }
+      
+      // مسح الحقول
+      document.getElementById('morning-count').value = '';
+      document.getElementById('evening-count').value = '';
+      document.getElementById('notes').value = '';
+      
+      updateStats();
+    });
+    
+    document.getElementById('log-date').value = new Date().toISOString().split('T')[0];
+    updateStats();
+  </script>
+</body>
+</html>

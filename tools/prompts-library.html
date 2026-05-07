@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبة AI Prompts — المساعد الإداري المحترف</title>
+  
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .prompts-toolbar {
+      display: flex;
+      gap: 1em;
+      margin-bottom: 2em;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .search-input {
+      flex: 1;
+      min-width: 250px;
+      max-width: 400px;
+    }
+    
+    .category-filters {
+      display: flex;
+      gap: 0.5em;
+      flex-wrap: wrap;
+      margin-bottom: 2em;
+    }
+    
+    .filter-chip {
+      padding: 0.5em 1.2em;
+      background: var(--color-paper);
+      border: 1.5px solid var(--color-line);
+      border-radius: 100px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+      color: var(--color-ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+    
+    .filter-chip:hover {
+      border-color: var(--color-gold);
+      color: var(--color-navy-dark);
+    }
+    
+    .filter-chip.active {
+      background: var(--color-navy-dark);
+      color: var(--color-gold-light);
+      border-color: var(--color-navy-dark);
+    }
+    
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+    }
+    
+    @media (min-width: 768px) {
+      .prompts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    .prompt-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--duration) var(--ease);
+    }
+    
+    .prompt-card:hover {
+      border-color: var(--color-gold);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .prompt-card-header {
+      padding: 1.5em;
+      border-bottom: 1px solid var(--color-line);
+    }
+    
+    .prompt-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75em;
+      margin-bottom: 0.75em;
+    }
+    
+    .prompt-card-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-cream-dark);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    
+    .prompt-card h3 {
+      font-size: 1.1rem;
+      margin: 0;
+      color: var(--color-navy-dark);
+    }
+    
+    .prompt-card-en-title {
+      font-family: var(--font-en-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--color-ink-muted);
+    }
+    
+    .prompt-card-desc {
+      color: var(--color-ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    .prompt-card-body {
+      padding: 1.5em;
+    }
+    
+    .prompt-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 1em;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: fit-content;
+    }
+    
+    .prompt-tabs button {
+      padding: 0.4em 1em;
+      background: var(--color-paper);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--color-ink-muted);
+      transition: all var(--duration) var(--ease);
+    }
+    
+    .prompt-tabs button.active {
+      background: var(--color-navy-dark);
+      color: var(--color-gold-light);
+    }
+    
+    .prompt-content {
+      background: var(--color-navy-darkest);
+      color: var(--color-cream-dark);
+      padding: 1.25em;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+      direction: rtl;
+      text-align: right;
+    }
+    
+    .prompt-content.en {
+      direction: ltr;
+      text-align: left;
+    }
+    
+    .prompt-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .prompt-content::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
+    }
+    
+    .prompt-content::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.3);
+      border-radius: 4px;
+    }
+    
+    .prompt-card-footer {
+      display: flex;
+      gap: 0.75em;
+      padding: 0 1.5em 1.5em;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .prompt-actions {
+      display: flex;
+      gap: 0.5em;
+    }
+    
+    .prompt-tools-launch {
+      display: flex;
+      gap: 0.5em;
+    }
+    
+    .prompt-tools-launch a {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color-cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--duration) var(--ease);
+      text-decoration: none;
+    }
+    
+    .prompt-tools-launch a:hover {
+      background: var(--color-navy-dark);
+      transform: scale(1.1);
+    }
+    
+    .prompts-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1em;
+      margin-bottom: 2em;
+    }
+    
+    @media (min-width: 768px) {
+      .prompts-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 4em 2em;
+      color: var(--color-ink-muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">
+          المساعد الإداري المحترف
+          <span>The Professional Administrative Assistant</span>
+        </div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools" class="active">الأدوات</a></li>
+        <li><a href="../pages/12-week-plan.html">خطة ١٢ أسبوع</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#chapters">الفصول</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a>
+          <span>›</span>
+          <a href="../index.html#tools">الأدوات</a>
+          <span>›</span>
+          <span>مكتبة AI Prompts</span>
+        </div>
+        <h1>مكتبة <span class="gold">AI Prompts</span></h1>
+        <p class="page-header-en">A Curated Library of Professional AI Prompts</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <!-- Stats -->
+    <div class="prompts-stats">
+      <div class="stat-card">
+        <div class="stat-card-num" id="total-prompts">22</div>
+        <div class="stat-card-label">Prompt احترافي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num">٧</div>
+        <div class="stat-card-label">فئة متخصصة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num">٢</div>
+        <div class="stat-card-label">لغتين (عربي/إنجليزي)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num">∞</div>
+        <div class="stat-card-label">قابل للنسخ</div>
+      </div>
+    </div>
+
+    <div class="box box-ai">
+      <h4>🤖 كيف تستخدم هذه المكتبة؟</h4>
+      <p style="margin: 0.5em 0;">١. اختر Prompt يناسب احتياجك. ٢. اضغط نسخ. ٣. الصقه في ChatGPT أو Claude أو Microsoft Copilot أو Gemini. ٤. استبدل النصوص بين [الأقواس] بمعلوماتك الفعلية. ٥. احصل على نتيجة احترافية في ثوانٍ.</p>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="prompts-toolbar mt-4">
+      <input type="search" id="search-input" class="search-input" placeholder="🔍 ابحث في الـ Prompts..." />
+      <div style="display: flex; gap: 0.5em; align-items: center;">
+        <span style="font-size: 0.9rem; color: var(--color-ink-muted);">النتائج:</span>
+        <span id="results-count" style="font-weight: 700; color: var(--color-navy-dark);">22</span>
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="category-filters" id="filters">
+      <!-- يتم بناؤها بالـ JS -->
+    </div>
+
+    <!-- Prompts Grid -->
+    <div id="prompts-grid" class="prompts-grid">
+      <!-- يتم بناؤها بالـ JS -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>
+          مبني على كتاب "المساعد الإداري المحترف" © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas
+          · المنصة التفاعلية مرخصة تحت MIT License
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../data/prompts.js"></script>
+  <script>
+    // ============= Logic للمكتبة =============
+    let activeCategory = 'all';
+    let searchTerm = '';
+    
+    // بناء الفلاتر
+    function buildFilters() {
+      const container = document.getElementById('filters');
+      const cats = Object.entries(PROMPT_CATEGORIES);
+      container.innerHTML = cats.map(([key, cat]) => `
+        <button class="filter-chip ${key === 'all' ? 'active' : ''}" data-category="${key}">
+          <span>${cat.icon}</span>
+          <span>${cat.name}</span>
+        </button>
+      `).join('');
+      
+      container.addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.category;
+        renderPrompts();
+      });
+    }
+    
+    // فلترة وبناء البطاقات
+    function renderPrompts() {
+      const grid = document.getElementById('prompts-grid');
+      const count = document.getElementById('results-count');
+      
+      const filtered = AI_PROMPTS.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchSearch = !searchTerm || 
+          p.title.toLowerCase().includes(searchTerm) ||
+          p.titleEn.toLowerCase().includes(searchTerm) ||
+          p.description.toLowerCase().includes(searchTerm) ||
+          p.prompt.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+      
+      count.textContent = filtered.length;
+      
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="no-results">
+            <div style="font-size: 3rem; margin-bottom: 0.5em;">🔍</div>
+            <h3>لم نجد نتائج تطابق بحثك</h3>
+            <p>حاول كلمات أخرى أو غيّر الفئة</p>
+          </div>
+        `;
+        return;
+      }
+      
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article class="prompt-card" data-prompt-id="${p.id}">
+          <div class="prompt-card-header">
+            <div class="prompt-card-meta">
+              <div class="prompt-card-icon">${p.icon}</div>
+              <div style="flex: 1;">
+                <h3>${p.title}</h3>
+                <div class="prompt-card-en-title">${p.titleEn}</div>
+              </div>
+              <span class="badge badge-soft">#${p.id}</span>
+            </div>
+            <p class="prompt-card-desc">${p.description}</p>
+          </div>
+          
+          <div class="prompt-card-body">
+            <div class="prompt-tabs">
+              <button class="active" data-lang="ar" data-card="${p.id}">عربي</button>
+              <button data-lang="en" data-card="${p.id}">English</button>
+            </div>
+            <div class="prompt-content" id="prompt-content-${p.id}" data-lang="ar">${escapeHtml(p.prompt)}</div>
+          </div>
+          
+          <div class="prompt-card-footer">
+            <div class="prompt-actions">
+              <button class="btn btn-primary btn-sm copy-prompt-btn" data-id="${p.id}">
+                📋 نسخ
+              </button>
+            </div>
+            <div class="prompt-tools-launch">
+              <a href="https://chat.openai.com" target="_blank" title="فتح في ChatGPT">
+                💬
+              </a>
+              <a href="https://claude.ai" target="_blank" title="فتح في Claude">
+                🧠
+              </a>
+              <a href="https://gemini.google.com" target="_blank" title="فتح في Gemini">
+                ✨
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      
+      // ربط الأحداث
+      attachCardEvents();
+    }
+    
+    function attachCardEvents() {
+      // تبديل اللغة
+      document.querySelectorAll('.prompt-tabs button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.card);
+          const lang = btn.dataset.lang;
+          const prompt = AI_PROMPTS.find(p => p.id === id);
+          if (!prompt) return;
+          
+          // تبديل التاب النشط
+          btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          // تحديث المحتوى
+          const content = document.getElementById(`prompt-content-${id}`);
+          content.textContent = lang === 'ar' ? prompt.prompt : prompt.promptEn;
+          content.dataset.lang = lang;
+          if (lang === 'en') {
+            content.classList.add('en');
+          } else {
+            content.classList.remove('en');
+          }
+        });
+      });
+      
+      // نسخ
+      document.querySelectorAll('.copy-prompt-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = parseInt(btn.dataset.id);
+          const content = document.getElementById(`prompt-content-${id}`);
+          const text = content.textContent;
+          
+          try {
+            await navigator.clipboard.writeText(text);
+            const original = btn.innerHTML;
+            btn.innerHTML = '✓ تم النسخ';
+            btn.style.background = '#1b5e20';
+            btn.style.borderColor = '#1b5e20';
+            setTimeout(() => {
+              btn.innerHTML = original;
+              btn.style.background = '';
+              btn.style.borderColor = '';
+            }, 2000);
+            showToast('تم نسخ الـ Prompt بنجاح', 'success');
+          } catch (e) {
+            showToast('فشل النسخ', 'error');
+          }
+        });
+      });
+    }
+    
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    // البحث
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchTerm = e.target.value.toLowerCase().trim();
+      renderPrompts();
+    });
+    
+    // تشغيل
+    document.getElementById('total-prompts').textContent = AI_PROMPTS.length;
+    buildFilters();
+    renderPrompts();
+  </script>
+</body>
+</html>

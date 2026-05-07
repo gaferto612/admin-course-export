@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قاموس المصطلحات — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <style>
+    .glossary-search-box {
+      width: 100%;
+      padding: 0.85em 1.2em;
+      border: 2px solid var(--color-line);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-sm);
+      background: white;
+    }
+    .glossary-search-box:focus { outline: none; border-color: var(--color-gold); }
+    
+    .filter-chips {
+      display: flex; gap: 0.5em; flex-wrap: wrap; margin: 1em 0 2em 0;
+    }
+    .chip {
+      background: var(--color-paper); border: 1px solid var(--color-line);
+      border-radius: 100px; padding: 0.4em 1em; cursor: pointer;
+      font-family: inherit; font-size: 0.85rem; color: var(--color-ink-soft);
+      transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--color-gold); }
+    .chip.active {
+      background: var(--color-navy-dark); color: var(--color-gold-light);
+      border-color: var(--color-navy-dark);
+    }
+    
+    .terms-grid { display: grid; gap: 0.9em; }
+    .term-card {
+      background: var(--color-paper); border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg); padding: 1.2em 1.4em; transition: all 0.2s;
+    }
+    .term-card:hover { border-color: var(--color-gold); box-shadow: var(--shadow-sm); }
+    
+    .term-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1em; flex-wrap: wrap; margin-bottom: 0.4em;
+    }
+    .term-ar {
+      font-size: 1.2rem; font-weight: 700; color: var(--color-navy-dark);
+    }
+    .term-en {
+      font-family: var(--font-en-display); font-size: 1rem;
+      color: var(--color-gold-dark); font-style: italic; direction: ltr;
+    }
+    .term-cat {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.05em;
+      text-transform: uppercase; background: var(--color-cream-dark);
+      color: var(--color-ink-soft); padding: 0.2em 0.6em; border-radius: 4px;
+      margin-bottom: 0.5em;
+    }
+    .term-def { color: var(--color-ink); line-height: 1.7; font-size: 0.95rem; }
+    
+    .stats-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7em 1em; background: var(--color-cream-dark); border-radius: var(--radius-sm);
+      margin-bottom: 1em; font-size: 0.88rem; color: var(--color-ink-soft);
+    }
+    
+    .empty-state {
+      text-align: center; padding: 3em 1em; color: var(--color-ink-muted);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools" class="active">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#chapters">الفصول</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>/</span>
+        <a href="../index.html#tools">الأدوات</a>
+        <span>/</span>
+        <span>قاموس المصطلحات</span>
+      </nav>
+      <h1>قاموس المصطلحات الإدارية</h1>
+      <p class="page-header-en">Bilingual Administrative Glossary — Arabic / English</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2em 0 5em 0;">
+
+    <div style="background: linear-gradient(135deg, #fff8e1 0%, #fffbf0 100%); border-right: 4px solid var(--color-gold); padding: 1em 1.2em; border-radius: var(--radius-md); margin-bottom: 1.5em;">
+      <strong>📖 ٧٠+ مصطلحاً</strong> أساسياً في الإدارة المكتبية مع المرادف الإنجليزي وتعريف موجز. مرتّبة حسب الفئة، قابلة للبحث.
+    </div>
+
+    <input type="text" class="glossary-search-box" id="searchBox" placeholder="🔍 ابحث بالعربية أو الإنجليزية...">
+
+    <div class="filter-chips" id="filterBar">
+      <button class="chip active" data-cat="all">جميع الفئات</button>
+      <button class="chip" data-cat="general">إدارة عامة</button>
+      <button class="chip" data-cat="meetings">اجتماعات</button>
+      <button class="chip" data-cat="communication">تواصل</button>
+      <button class="chip" data-cat="documents">وثائق</button>
+      <button class="chip" data-cat="time">إدارة وقت</button>
+      <button class="chip" data-cat="ai">ذكاء اصطناعي</button>
+      <button class="chip" data-cat="hr">موارد بشرية</button>
+    </div>
+
+    <div class="stats-bar">
+      <span>المعروض: <strong id="visibleCount">0</strong> من <strong id="totalCount">0</strong></span>
+    </div>
+
+    <div class="terms-grid" id="termsGrid"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 المساعد الإداري المحترف — Eng. Kaasem Mohammad Al-Daaas</p>
+    </div>
+  </footer>
+
+  <script>
+    const GLOSSARY = [
+      // إدارة عامة
+      {ar:'المساعد الإداري', en:'Administrative Assistant', cat:'general', def:'الموظف الذي يقدّم الدعم الإداري للمدير أو الفريق ويؤدي مهام التنظيم والتنسيق.'},
+      {ar:'السكرتير التنفيذي', en:'Executive Assistant', cat:'general', def:'المستوى المتقدم من المساعد الإداري، يدعم القيادة العليا ويتعامل مع معلومات استراتيجية.'},
+      {ar:'مدير المكتب', en:'Office Manager', cat:'general', def:'المسؤول عن تشغيل المكتب يومياً، يشمل الإمدادات والمعدات والتنسيق العام.'},
+      {ar:'الإحاطة', en:'Briefing', cat:'general', def:'ملخص مكثّف يُقدّم للمدير قبل اجتماع أو حدث لتحضيره بسرعة.'},
+      {ar:'مُيسِّر', en:'Facilitator', cat:'general', def:'الشخص الذي يُسهّل سير الاجتماعات أو العمل بين الأطراف بدون أن يكون طرفاً في القرار.'},
+      {ar:'تفويض', en:'Delegation', cat:'general', def:'إسناد مهمة إلى شخص آخر مع إعطائه الصلاحيات والمسؤولية المطلوبة.'},
+      {ar:'مذكرة داخلية', en:'Internal Memo', cat:'general', def:'وثيقة تواصل قصيرة بين موظفين أو أقسام داخل المؤسسة.'},
+      {ar:'البروتوكول', en:'Protocol', cat:'general', def:'مجموعة القواعد الرسمية المتّبعة في المراسم والمناسبات الرسمية.'},
+      {ar:'الاتيكيت المهني', en:'Professional Etiquette', cat:'general', def:'قواعد السلوك المتعارف عليها في بيئة العمل.'},
+      
+      // اجتماعات
+      {ar:'جدول الأعمال', en:'Agenda', cat:'meetings', def:'قائمة بنود الاجتماع وتوقيت كل بند، تُرسَل قبل الاجتماع للحاضرين.'},
+      {ar:'محضر الاجتماع', en:'Meeting Minutes', cat:'meetings', def:'وثيقة رسمية تسجّل ما حدث في الاجتماع: القرارات، المهام، النقاط المعلّقة.'},
+      {ar:'الحاضرون', en:'Attendees', cat:'meetings', def:'الأشخاص الذين شاركوا فعلياً في الاجتماع.'},
+      {ar:'الغائبون', en:'Apologies', cat:'meetings', def:'الأشخاص المدعوون الذين لم يحضروا، مع اعتذار رسمي.'},
+      {ar:'النصاب القانوني', en:'Quorum', cat:'meetings', def:'العدد الأدنى من الحاضرين المطلوب لتكون قرارات الاجتماع نافذة.'},
+      {ar:'بنود متابعة', en:'Action Items', cat:'meetings', def:'المهام التي قُرّرت في الاجتماع مع المسؤول وتاريخ التسليم.'},
+      {ar:'نقاط معلّقة', en:'Open Items', cat:'meetings', def:'النقاط التي لم تُحَل في الاجتماع وتنتقل للاجتماع التالي.'},
+      {ar:'اجتماع متابعة', en:'Follow-up Meeting', cat:'meetings', def:'اجتماع لاحق لمراجعة تنفيذ ما اتفق عليه في اجتماع سابق.'},
+      {ar:'العصف الذهني', en:'Brainstorming', cat:'meetings', def:'جلسة تحفيز توليد الأفكار بحرية بدون نقد فوري.'},
+      {ar:'محرّك الاجتماع', en:'Meeting Chair', cat:'meetings', def:'رئيس الاجتماع المسؤول عن إدارة سير الجلسة وضمان الالتزام بجدول الأعمال.'},
+      
+      // تواصل
+      {ar:'متابعة', en:'Follow-up', cat:'communication', def:'رسالة أو إجراء بعد محادثة سابقة لتذكير أو الحصول على رد.'},
+      {ar:'تنسيق', en:'Coordination', cat:'communication', def:'تنظيم جهود أكثر من طرف لتحقيق هدف مشترك.'},
+      {ar:'الإصغاء النشط', en:'Active Listening', cat:'communication', def:'الاستماع بهدف الفهم العميق لا فقط للرد، يشمل إعادة الصياغة وطرح أسئلة توضيحية.'},
+      {ar:'الذكاء العاطفي', en:'Emotional Intelligence', cat:'communication', def:'القدرة على فهم وإدارة المشاعر الذاتية وقراءة مشاعر الآخرين.'},
+      {ar:'محادثة صعبة', en:'Difficult Conversation', cat:'communication', def:'محادثة تتطلب توصيل خبر سيء أو مواجهة موقف حساس.'},
+      {ar:'دبلوماسية', en:'Diplomacy', cat:'communication', def:'فن إيصال الرسائل الصعبة بأسلوب يحفظ العلاقات.'},
+      {ar:'تواصل غير لفظي', en:'Non-verbal Communication', cat:'communication', def:'الرسائل المنقولة عبر لغة الجسد، تعابير الوجه، نبرة الصوت.'},
+      {ar:'النبرة', en:'Tone', cat:'communication', def:'الطريقة التي تُقال بها الرسالة والإحساس الذي تحمله.'},
+      {ar:'لغة الجسد', en:'Body Language', cat:'communication', def:'الإشارات غير اللفظية التي ينقلها الجسم: الوضعية، التواصل البصري، الإيماءات.'},
+      {ar:'الحضور المهني', en:'Executive Presence', cat:'communication', def:'الانطباع الذي تتركه عبر الثقة والوضوح والاحترافية.'},
+      
+      // وثائق
+      {ar:'أرشفة', en:'Archiving', cat:'documents', def:'تخزين منظّم للوثائق بحيث يمكن استرجاعها بسهولة لاحقاً.'},
+      {ar:'ترويسة', en:'Letterhead', cat:'documents', def:'الجزء العلوي من الوثيقة الرسمية ويحتوي شعار وعنوان الشركة.'},
+      {ar:'سرّية', en:'Confidentiality', cat:'documents', def:'الالتزام بعدم إفشاء معلومات حساسة لأطراف غير مصرّح لها.'},
+      {ar:'النسخة الأصلية', en:'Original Copy', cat:'documents', def:'الوثيقة الأولية التي تحمل التواقيع والأختام الرسمية.'},
+      {ar:'نسخة مصدّقة', en:'Certified Copy', cat:'documents', def:'نسخة من الأصل عليها ختم يؤكد مطابقتها للأصل.'},
+      {ar:'شهادة خبرة', en:'Experience Certificate', cat:'documents', def:'وثيقة رسمية تُثبت أن شخصاً عمل في مؤسسة لفترة محددة.'},
+      {ar:'خطاب توصية', en:'Letter of Recommendation', cat:'documents', def:'خطاب يكتبه شخص لتوصية شخص آخر لوظيفة أو فرصة.'},
+      {ar:'العقد', en:'Contract', cat:'documents', def:'وثيقة قانونية تنظّم العلاقة بين طرفين أو أكثر بشروط محددة.'},
+      {ar:'مذكرة تفاهم', en:'Memorandum of Understanding', cat:'documents', def:'وثيقة تُسجّل اتفاق مبدئي بين أطراف قبل العقد الرسمي.'},
+      {ar:'تقرير الحالة', en:'Status Report', cat:'documents', def:'تقرير دوري يلخّص ما تم إنجازه وما هو قيد العمل.'},
+      {ar:'الفاتورة', en:'Invoice', cat:'documents', def:'وثيقة تطلب الدفع مقابل خدمة أو منتج.'},
+      
+      // إدارة وقت
+      {ar:'إدارة الوقت', en:'Time Management', cat:'time', def:'تنظيم استخدام الوقت لإنجاز المهام الأهم بكفاءة.'},
+      {ar:'الأولوية', en:'Priority', cat:'time', def:'ما يجب إنجازه قبل غيره بناءً على الأهمية والإلحاح.'},
+      {ar:'مصفوفة آيزنهاور', en:'Eisenhower Matrix', cat:'time', def:'أداة لتصنيف المهام حسب الأهمية والإلحاح.'},
+      {ar:'الموعد النهائي', en:'Deadline', cat:'time', def:'آخر وقت ممكن لإنجاز مهمة معينة.'},
+      {ar:'ساعات الذروة', en:'Peak Hours', cat:'time', def:'الأوقات التي يكون فيها التركيز والطاقة في أعلى مستوى.'},
+      {ar:'تقنية البومودورو', en:'Pomodoro Technique', cat:'time', def:'العمل في فترات ٢٥ دقيقة مع راحة ٥ دقائق بينها.'},
+      {ar:'حجب الوقت', en:'Time Blocking', cat:'time', def:'تخصيص فترات زمنية محددة لمهام محددة في التقويم.'},
+      {ar:'حدود الوقت', en:'Time Boxing', cat:'time', def:'تحديد حد أعلى من الوقت لمهمة لمنع تمدّدها.'},
+      {ar:'الاستباقية', en:'Proactivity', cat:'time', def:'التحرّك قبل أن يُطلب منك أو قبل تفاقم المشكلة.'},
+      {ar:'التأجيل', en:'Procrastination', cat:'time', def:'تأخير المهام رغم معرفة أهميتها — عدو الإنتاجية.'},
+      {ar:'مقاطعة', en:'Interruption', cat:'time', def:'كل ما يقطع تركيزك على المهمة الأساسية.'},
+      {ar:'تركيز عميق', en:'Deep Work', cat:'time', def:'فترة عمل بدون مقاطعات لمهام تحتاج تركيزاً عالياً.'},
+      
+      // ذكاء اصطناعي
+      {ar:'الذكاء الاصطناعي', en:'Artificial Intelligence (AI)', cat:'ai', def:'أنظمة حاسوبية تحاكي بعض جوانب الذكاء البشري.'},
+      {ar:'النموذج اللغوي', en:'Large Language Model', cat:'ai', def:'نظام AI متخصص في فهم وتوليد النصوص بلغات بشرية.'},
+      {ar:'تعليمة', en:'Prompt', cat:'ai', def:'الطلب أو السؤال الذي تكتبه لأداة AI للحصول على جواب.'},
+      {ar:'هندسة التعليمات', en:'Prompt Engineering', cat:'ai', def:'فن صياغة التعليمات لأدوات AI للحصول على أفضل نتائج.'},
+      {ar:'سياق', en:'Context', cat:'ai', def:'المعلومات الإضافية التي تُعطيها للـ AI ليفهم طلبك بدقة.'},
+      {ar:'هلوسة', en:'Hallucination', cat:'ai', def:'عندما يُنتج AI معلومات تبدو صحيحة لكنها غير حقيقية.'},
+      {ar:'تفريغ نصي', en:'Transcription', cat:'ai', def:'تحويل الكلام المسموع إلى نص مكتوب — تستخدمه أدوات مثل Otter.ai.'},
+      {ar:'تلخيص آلي', en:'Automated Summarization', cat:'ai', def:'استخدام AI لاستخراج النقاط الأساسية من نص طويل.'},
+      {ar:'مساعد افتراضي', en:'Virtual Assistant', cat:'ai', def:'أداة AI تساعد في مهام مثل ChatGPT و Claude و Gemini.'},
+      
+      // موارد بشرية
+      {ar:'استقطاب', en:'Recruitment', cat:'hr', def:'عملية البحث عن واختيار موظفين جدد للمؤسسة.'},
+      {ar:'استبقاء الموظفين', en:'Employee Retention', cat:'hr', def:'الجهد للحفاظ على الموظفين الجيدين ومنع تسرّبهم.'},
+      {ar:'فترة تجربة', en:'Probation Period', cat:'hr', def:'فترة في بداية التوظيف يُقيَّم فيها أداء الموظف الجديد.'},
+      {ar:'تقييم الأداء', en:'Performance Review', cat:'hr', def:'تقييم دوري لأداء الموظف، عادة سنوي أو نصف سنوي.'},
+      {ar:'تطوير ذاتي', en:'Self-development', cat:'hr', def:'الجهد المتواصل لتحسين المهارات والمعرفة الشخصية.'},
+      {ar:'توجيه', en:'Mentorship', cat:'hr', def:'علاقة بين شخص ذي خبرة وآخر مبتدئ لتطويره مهنياً.'},
+      {ar:'يوم تعارفي', en:'Onboarding', cat:'hr', def:'برنامج لاستقبال وتوجيه الموظف الجديد في أيامه الأولى.'},
+      {ar:'إجازة', en:'Leave', cat:'hr', def:'فترة غياب رسمية معتمدة من العمل.'},
+      {ar:'إجازة سنوية', en:'Annual Leave', cat:'hr', def:'الإجازة المدفوعة المستحقة سنوياً للموظف.'},
+      {ar:'استقالة', en:'Resignation', cat:'hr', def:'القرار الطوعي للموظف بترك عمله.'},
+      {ar:'إنهاء خدمة', en:'Termination', cat:'hr', def:'إنهاء عقد العمل من قِبل صاحب العمل.'},
+      {ar:'مخالصة', en:'Final Settlement', cat:'hr', def:'تسوية مالية شاملة عند نهاية الخدمة.'},
+      {ar:'مكافأة نهاية الخدمة', en:'End-of-service Benefit', cat:'hr', def:'مبلغ مالي يُستحق عند انتهاء الخدمة وفق نظام العمل.'}
+    ];
+
+    const CAT_LABELS = {
+      general: 'إدارة عامة', meetings: 'اجتماعات', communication: 'تواصل',
+      documents: 'وثائق', time: 'إدارة وقت', ai: 'ذكاء اصطناعي', hr: 'موارد بشرية'
+    };
+
+    let activeCat = 'all';
+    let searchQuery = '';
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function render() {
+      let filtered = GLOSSARY;
+      if (activeCat !== 'all') filtered = filtered.filter(t => t.cat === activeCat);
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(t => 
+          t.ar.toLowerCase().includes(q) ||
+          t.en.toLowerCase().includes(q) ||
+          t.def.toLowerCase().includes(q)
+        );
+      }
+
+      const grid = document.getElementById('termsGrid');
+      document.getElementById('totalCount').textContent = GLOSSARY.length;
+      document.getElementById('visibleCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">لا توجد مصطلحات تطابق بحثك</div>';
+        return;
+      }
+
+      // ترتيب حسب الفئة ثم الأبجدية
+      filtered.sort((a, b) => {
+        if (a.cat !== b.cat) return a.cat.localeCompare(b.cat);
+        return a.ar.localeCompare(b.ar, 'ar');
+      });
+
+      grid.innerHTML = filtered.map(t => `
+        <div class="term-card">
+          <span class="term-cat">${CAT_LABELS[t.cat] || t.cat}</span>
+          <div class="term-header">
+            <div class="term-ar">${escapeHtml(t.ar)}</div>
+            <div class="term-en">${escapeHtml(t.en)}</div>
+          </div>
+          <div class="term-def">${escapeHtml(t.def)}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('searchBox').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      render();
+    });
+    document.querySelectorAll('.chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        activeCat = c.dataset.cat;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

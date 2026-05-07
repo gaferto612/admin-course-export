@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التقدم — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+      margin: 1em 0;
+    }
+    @media (min-width: 900px) {
+      .dash-grid { grid-template-columns: 1fr 1fr; }
+    }
+    
+    .dash-hero {
+      background: linear-gradient(135deg, var(--color-navy-dark) 0%, var(--color-navy) 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 2.5em;
+      text-align: center;
+      margin-bottom: 2em;
+      position: relative;
+      overflow: hidden;
+    }
+    .dash-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light), var(--color-gold));
+    }
+    .dash-progress-circle {
+      width: 180px;
+      height: 180px;
+      margin: 1em auto;
+      position: relative;
+    }
+    .dash-progress-circle svg {
+      transform: rotate(-90deg);
+    }
+    .dash-progress-circle-bg {
+      fill: none;
+      stroke: rgba(255,255,255,0.15);
+      stroke-width: 12;
+    }
+    .dash-progress-circle-fill {
+      fill: none;
+      stroke: var(--color-gold);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s ease;
+    }
+    .dash-progress-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--color-gold-light);
+    }
+    
+    .stat-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 1.5em;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card h3 {
+      margin-top: 0;
+      color: var(--color-navy-dark);
+      padding-bottom: 0.6em;
+      border-bottom: 2px solid var(--color-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .progress-bar-large {
+      width: 100%;
+      height: 32px;
+      background: var(--color-cream-dark);
+      border-radius: 100px;
+      overflow: hidden;
+      margin: 1em 0;
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+      border-radius: 100px;
+      transition: width 1s ease;
+      position: relative;
+    }
+    .progress-bar-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+      color: var(--color-navy-dark);
+      font-size: 0.95rem;
+    }
+    
+    .section-progress {
+      margin-bottom: 1em;
+    }
+    .section-progress-name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4em;
+      font-weight: 600;
+      color: var(--color-navy-dark);
+    }
+    .section-progress-bar {
+      height: 10px;
+      background: var(--color-line);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .section-progress-bar-fill {
+      height: 100%;
+      background: var(--color-gold);
+      transition: width 0.5s;
+    }
+    
+    .chapters-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 0.5em;
+      margin-top: 1em;
+    }
+    .chapter-dot {
+      aspect-ratio: 1;
+      background: var(--color-cream-dark);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+      color: var(--color-ink-muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .chapter-dot:hover {
+      border-color: var(--color-gold);
+      transform: translateY(-2px);
+    }
+    .chapter-dot.completed {
+      background: #2e7d32;
+      color: white;
+    }
+    .chapter-dot.completed:hover {
+      background: #1b5e20;
+    }
+    
+    .activity-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .activity-item {
+      display: flex;
+      gap: 0.7em;
+      padding: 0.6em 0;
+      border-bottom: 1px solid var(--color-line);
+      align-items: flex-start;
+      font-size: 0.92rem;
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--color-cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .danger-zone {
+      background: #fff5f5;
+      border: 1px dashed #c62828;
+      border-radius: var(--radius-md);
+      padding: 1em 1.2em;
+      margin-top: 2em;
+    }
+    .danger-zone h4 {
+      color: #c62828;
+      margin-top: 0;
+    }
+    .btn-danger {
+      background: #c62828;
+      color: white;
+      padding: 0.6em 1.2em;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-danger:hover { background: #8e1818; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+        <li><a href="dashboard.html" class="active">لوحة التقدم</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#chapters">الفصول</a>
+    <a href="../index.html#tools">الأدوات</a>
+    <a href="dashboard.html">لوحة التقدم</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>/</span>
+        <span>لوحة التقدم</span>
+      </nav>
+      <h1>لوحة التقدم الشخصية</h1>
+      <p class="page-header-en">Your Personal Progress Dashboard</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2em 0 5em 0;">
+    
+    <div class="dash-hero">
+      <div style="font-family: var(--font-en); font-style: italic; color: var(--color-gold-light); margin-bottom: 0.5em; letter-spacing: 0.1em;">YOUR JOURNEY</div>
+      <h2 style="color: white; margin: 0; font-size: 1.6rem;">رحلتك في الكورس</h2>
+      
+      <div class="dash-progress-circle">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle class="dash-progress-circle-bg" cx="90" cy="90" r="78"></circle>
+          <circle class="dash-progress-circle-fill" cx="90" cy="90" r="78" 
+                  stroke-dasharray="490" stroke-dashoffset="490" id="progCircle"></circle>
+        </svg>
+        <div class="dash-progress-num" id="progPercentBig">0%</div>
+      </div>
+      
+      <p id="progMessage" style="color: rgba(255,255,255,0.85); margin: 0;">
+        ابدأ من الفصل الأول لتظهر بياناتك هنا
+      </p>
+    </div>
+
+    <div class="dash-grid">
+
+      <!-- إحصائيات الفصول -->
+      <div class="stat-card">
+        <h3><span>📚 الفصول الـ ١٨</span><span id="chaptersFraction" style="font-size: 0.9rem; color: var(--color-ink-soft);">٠ / ١٨</span></h3>
+        
+        <div class="progress-bar-large">
+          <div class="progress-bar-fill" id="chaptersBar" style="width: 0%;"></div>
+          <div class="progress-bar-num" id="chaptersBarNum">0%</div>
+        </div>
+        
+        <h4 style="margin-top: 1.5em; margin-bottom: 0.5em; font-size: 0.95rem;">حسب القسم</h4>
+        <div id="sectionProgress"></div>
+        
+        <h4 style="margin-top: 1.5em; margin-bottom: 0.5em; font-size: 0.95rem;">خريطة الفصول</h4>
+        <div class="chapters-mini-grid" id="chaptersMiniGrid"></div>
+      </div>
+
+      <!-- نشاط الأدوات -->
+      <div class="stat-card">
+        <h3>🛠️ نشاط الأدوات</h3>
+        
+        <ul class="activity-list" id="activityList">
+          <li class="activity-item" style="color: var(--color-ink-muted); justify-content: center;">
+            لم تستخدم أي أداة بعد
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- خطة الـ ١٢ أسبوع -->
+    <div class="stat-card" style="margin-top: 1.5em;">
+      <h3><span>📅 خطة الـ ١٢ أسبوع</span><span id="weeksFraction" style="font-size: 0.9rem; color: var(--color-ink-soft);">٠ / ١٢ أسبوع نشط</span></h3>
+      
+      <div class="progress-bar-large">
+        <div class="progress-bar-fill" id="weeklyBar" style="width: 0%;"></div>
+        <div class="progress-bar-num" id="weeklyBarNum">0%</div>
+      </div>
+      
+      <p id="weeklyHint" style="color: var(--color-ink-soft); font-size: 0.9rem; margin-top: 1em;">
+        ابدأ خطة التطوير الذاتي مع <a href="../tools/12-week-tracker.html">متتبع الـ ١٢ أسبوع</a>
+      </p>
+    </div>
+
+    <div class="danger-zone">
+      <h4>منطقة الحذف</h4>
+      <p style="font-size: 0.9rem; color: var(--color-ink-soft); margin-bottom: 1em;">
+        لإعادة تعيين كل بياناتك (الفصول المكتملة، الأدوات، الخطط)، انقر الزر التالي. هذا الإجراء لا يمكن التراجع عنه.
+      </p>
+      <button class="btn-danger" onclick="resetAll()">🗑️ مسح كل البيانات</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 المساعد الإداري المحترف — Eng. Kaasem Mohammad Al-Daaas</p>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // معلومات الفصول والأقسام
+    const SECTIONS = {
+      'الأساسيات': [1, 2, 3],
+      'المهارات العملية': [4, 5, 6, 7],
+      'التواصل والعلاقات': [8, 9, 10],
+      'الأدوات الحديثة': [11, 12, 13],
+      'التطور المهني': [14, 15, 16, 17, 18]
+    };
+    
+    function arNum(n) { return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    function update() {
+      const data = Storage.getAll ? Storage.getAll() : (Storage.data || {});
+      const completed = data.completedChapters || [];
+      const total = 18;
+      const pct = Math.round((completed.length / total) * 100);
+      
+      // الدائرة
+      const circumference = 2 * Math.PI * 78; // ~490
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById('progCircle').style.strokeDashoffset = offset;
+      document.getElementById('progPercentBig').textContent = arNum(pct) + '%';
+      
+      // رسالة
+      let msg = '';
+      if (pct === 0) msg = 'ابدأ من الفصل الأول لتظهر بياناتك هنا';
+      else if (pct < 25) msg = '✨ بداية ممتازة — استمر!';
+      else if (pct < 50) msg = '🚀 ربع المسافة — تقدّم رائع';
+      else if (pct < 75) msg = '🎯 منتصف الطريق — أنت في القمة';
+      else if (pct < 100) msg = '🏆 أوشكت على إنهاء الكورس!';
+      else msg = '🎉 مبروك! أنهيت الكورس كاملاً';
+      document.getElementById('progMessage').textContent = msg;
+      
+      // إحصائيات الفصول
+      document.getElementById('chaptersFraction').textContent = arNum(completed.length) + ' / ' + arNum(total);
+      document.getElementById('chaptersBar').style.width = pct + '%';
+      document.getElementById('chaptersBarNum').textContent = arNum(pct) + '%';
+      
+      // التقدم حسب القسم
+      const sectionEl = document.getElementById('sectionProgress');
+      sectionEl.innerHTML = '';
+      Object.entries(SECTIONS).forEach(([name, nums]) => {
+        const done = nums.filter(n => completed.includes(n)).length;
+        const sectionPct = Math.round((done / nums.length) * 100);
+        sectionEl.innerHTML += `
+          <div class="section-progress">
+            <div class="section-progress-name">
+              <span>${name}</span>
+              <span style="font-family: var(--font-en-display);">${arNum(done)}/${arNum(nums.length)}</span>
+            </div>
+            <div class="section-progress-bar">
+              <div class="section-progress-bar-fill" style="width: ${sectionPct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+      
+      // خريطة الفصول
+      const grid = document.getElementById('chaptersMiniGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 18; i++) {
+        const isDone = completed.includes(i);
+        const filename = `chapter-${String(i).padStart(2,'0')}.html`;
+        grid.innerHTML += `
+          <a href="${filename}" class="chapter-dot ${isDone ? 'completed' : ''}" title="الفصل ${arNum(i)}">
+            ${isDone ? '✓' : arNum(i)}
+          </a>
+        `;
+      }
+      
+      // النشاط
+      const activities = [];
+      if (data.weeklyTasks && Object.keys(data.weeklyTasks).length > 0) {
+        const weeks = Object.keys(data.weeklyTasks).length;
+        activities.push({ icon: '📅', text: `بدأت خطة الـ ١٢ أسبوع — ${arNum(weeks)} أسبوع نشط` });
+      }
+      if (data.selfAssessment) {
+        activities.push({ icon: '📊', text: 'أكملت التقييم الذاتي للصفات السبع' });
+      }
+      if (data.managerType) {
+        const types = {
+          dominant: 'القائد المسيطر',
+          analyst: 'المحلل الدقيق',
+          friendly: 'الودود التعاوني',
+          creative: 'المُلهِم الإبداعي'
+        };
+        activities.push({ icon: '🤝', text: `حدّدت نمط مديرك: ${types[data.managerType] || data.managerType}` });
+      }
+      if (data.savedEmails && data.savedEmails.length > 0) {
+        activities.push({ icon: '📧', text: `حفظت ${arNum(data.savedEmails.length)} بريد إلكتروني` });
+      }
+      if (data.paraFiles) {
+        const total = (data.paraFiles.projects?.length || 0) + 
+                      (data.paraFiles.areas?.length || 0) + 
+                      (data.paraFiles.resources?.length || 0) + 
+                      (data.paraFiles.archive?.length || 0);
+        if (total > 0) activities.push({ icon: '📂', text: `نظّمت ${arNum(total)} ملف في PARA` });
+      }
+      if (data.checklists && Object.keys(data.checklists).length > 0) {
+        activities.push({ icon: '✅', text: `أنشأت ${arNum(Object.keys(data.checklists).length)} قائمة مرجعية` });
+      }
+      if (data.inboxZeroLog && Object.keys(data.inboxZeroLog).length > 0) {
+        activities.push({ icon: '📬', text: `سجّلت ${arNum(Object.keys(data.inboxZeroLog).length)} يوم في Inbox Zero` });
+      }
+      
+      const actEl = document.getElementById('activityList');
+      if (activities.length === 0) {
+        actEl.innerHTML = '<li class="activity-item" style="color: var(--color-ink-muted); justify-content: center;">لم تستخدم أي أداة بعد</li>';
+      } else {
+        actEl.innerHTML = activities.map(a => `
+          <li class="activity-item">
+            <div class="activity-icon">${a.icon}</div>
+            <div>${a.text}</div>
+          </li>
+        `).join('');
+      }
+      
+      // الـ ١٢ أسبوع
+      const weekTasks = data.weeklyTasks || {};
+      let totalCompleted = 0;
+      let totalTasks = 12 * 5; // 12 أسبوع × 5 مهام
+      Object.values(weekTasks).forEach(week => {
+        Object.values(week).forEach(done => { if (done) totalCompleted++; });
+      });
+      const weekPct = Math.round((totalCompleted / totalTasks) * 100);
+      document.getElementById('weeksFraction').textContent = arNum(Object.keys(weekTasks).length) + ' / ١٢ أسبوع نشط';
+      document.getElementById('weeklyBar').style.width = weekPct + '%';
+      document.getElementById('weeklyBarNum').textContent = arNum(weekPct) + '%';
+    }
+    
+    function resetAll() {
+      if (!confirm('هل أنت متأكد؟ سيتم مسح كل بياناتك نهائياً.')) return;
+      if (!confirm('تأكيد ثاني: هل تريد فعلاً مسح كل التقدم؟')) return;
+      Storage.reset();
+      update();
+      alert('تم مسح كل البيانات.');
+    }
+    
+    // التحديث الأولي
+    update();
+  </script>
+</body>
+</html>

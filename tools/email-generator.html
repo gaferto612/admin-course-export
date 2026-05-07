@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مولّد قوالب البريد — المساعد الإداري المحترف</title>
+  
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .template-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.75em;
+      margin-bottom: 2em;
+    }
+    
+    .template-btn {
+      padding: 1em 0.75em;
+      background: var(--color-paper);
+      border: 2px solid var(--color-line);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--color-ink-soft);
+    }
+    
+    .template-btn:hover {
+      border-color: var(--color-gold);
+      transform: translateY(-2px);
+    }
+    
+    .template-btn.active {
+      background: var(--color-navy-dark);
+      color: var(--color-cream);
+      border-color: var(--color-navy-dark);
+    }
+    
+    .template-btn-icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 0.3em;
+    }
+    
+    .email-preview {
+      background: white;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-md);
+      padding: 2em;
+      font-family: var(--font-arabic-body);
+      line-height: 1.7;
+      max-height: 600px;
+      overflow-y: auto;
+      direction: rtl;
+    }
+    
+    .email-preview.en {
+      direction: ltr;
+      font-family: var(--font-en-body);
+      text-align: left;
+    }
+    
+    .email-preview .email-subject {
+      font-weight: 700;
+      color: var(--color-navy-dark);
+      padding-bottom: 0.5em;
+      border-bottom: 1px solid var(--color-line);
+      margin-bottom: 1em;
+      font-size: 1.05rem;
+    }
+    
+    .email-preview .email-body {
+      white-space: pre-wrap;
+      color: var(--color-ink);
+    }
+    
+    .lang-toggle {
+      display: inline-flex;
+      border: 1.5px solid var(--color-line);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    
+    .lang-toggle button {
+      padding: 0.5em 1.2em;
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--color-ink-muted);
+      transition: all var(--duration) var(--ease);
+    }
+    
+    .lang-toggle button.active {
+      background: var(--color-navy-dark);
+      color: var(--color-gold-light);
+    }
+    
+    .preview-actions {
+      display: flex;
+      gap: 0.75em;
+      margin-top: 1em;
+      flex-wrap: wrap;
+    }
+    
+    .field-required::after {
+      content: ' *';
+      color: #c62828;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">
+          المساعد الإداري المحترف
+          <span>The Professional Administrative Assistant</span>
+        </div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools" class="active">الأدوات</a></li>
+        <li><a href="../pages/12-week-plan.html">خطة ١٢ أسبوع</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#chapters">الفصول</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a>
+          <span>›</span>
+          <a href="../index.html#tools">الأدوات</a>
+          <span>›</span>
+          <span>مولّد البريد</span>
+        </div>
+        <h1>مولّد <span class="gold">قوالب البريد</span></h1>
+        <p class="page-header-en">Generate Professional Emails in Seconds</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <!-- اختيار القالب -->
+    <h3 style="margin-top: 0;">١. اختر نوع البريد</h3>
+    <div class="template-selector" id="template-selector"></div>
+
+    <!-- منطقة التعديل والمعاينة -->
+    <div class="tool-layout">
+      <!-- Input Panel -->
+      <div class="tool-input-panel">
+        <h3 style="margin-top: 0;">٢. املأ التفاصيل</h3>
+        <p style="font-size: 0.9rem; color: var(--color-ink-muted);">الحقول التي عليها * مطلوبة</p>
+        <div id="form-fields"></div>
+      </div>
+      
+      <!-- Preview Panel -->
+      <div class="tool-output-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1em; margin-bottom: 1em;">
+          <h3 style="margin: 0;">٣. معاينة البريد</h3>
+          <div class="lang-toggle">
+            <button class="active" data-lang="ar">عربي</button>
+            <button data-lang="en">English</button>
+          </div>
+        </div>
+        
+        <div id="email-preview" class="email-preview">
+          <div class="empty-state">
+            <div class="icon">📧</div>
+            <p>اختر قالب البريد، املأ الحقول، وستظهر المعاينة هنا.</p>
+          </div>
+        </div>
+        
+        <div class="preview-actions">
+          <button class="btn btn-gold" id="copy-btn" disabled>📋 نسخ البريد</button>
+          <button class="btn btn-outline" id="copy-subject-btn" disabled>نسخ العنوان فقط</button>
+          <button class="btn btn-ghost" id="reset-btn">🔄 إعادة تعيين</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../data/templates.js"></script>
+  <script>
+    let currentTemplate = null;
+    let currentLang = 'ar';
+    let formData = {};
+    
+    function buildTemplateSelector() {
+      const sel = document.getElementById('template-selector');
+      const templates = Object.values(EMAIL_TEMPLATES);
+      sel.innerHTML = templates.map(t => `
+        <button class="template-btn" data-template="${t.id}">
+          <span class="template-btn-icon">${t.icon}</span>
+          <span>${t.title}</span>
+        </button>
+      `).join('');
+      
+      sel.addEventListener('click', (e) => {
+        const btn = e.target.closest('.template-btn');
+        if (!btn) return;
+        document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadTemplate(btn.dataset.template);
+      });
+    }
+    
+    function loadTemplate(id) {
+      currentTemplate = EMAIL_TEMPLATES[id];
+      formData = {};
+      buildFormFields();
+      updatePreview();
+    }
+    
+    function buildFormFields() {
+      const container = document.getElementById('form-fields');
+      if (!currentTemplate) return;
+      
+      container.innerHTML = currentTemplate.fields.map(field => `
+        <div class="form-group">
+          <label class="${field.required ? 'field-required' : ''}" for="field-${field.id}">${field.label}</label>
+          <input 
+            type="text" 
+            id="field-${field.id}" 
+            data-field="${field.id}" 
+            placeholder="${field.placeholder || ''}"
+            value="${field.defaultValue || ''}"
+          />
+        </div>
+      `).join('');
+      
+      // ربط الأحداث
+      container.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          formData[e.target.dataset.field] = e.target.value;
+          updatePreview();
+        });
+      });
+      
+      // الحقول الافتراضية
+      currentTemplate.fields.forEach(f => {
+        if (f.defaultValue) formData[f.id] = f.defaultValue;
+      });
+    }
+    
+    function updatePreview() {
+      const preview = document.getElementById('email-preview');
+      const copyBtn = document.getElementById('copy-btn');
+      const copySubjectBtn = document.getElementById('copy-subject-btn');
+      
+      if (!currentTemplate) return;
+      
+      // تحقق من الحقول المطلوبة
+      const requiredFields = currentTemplate.fields.filter(f => f.required);
+      const missingFields = requiredFields.filter(f => !formData[f.id] || !formData[f.id].trim());
+      
+      if (missingFields.length > 0) {
+        preview.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">📝</div>
+            <p>أكمل الحقول المطلوبة:</p>
+            <ul style="text-align: right; max-width: 300px; margin: 1em auto; color: var(--color-ink-muted);">
+              ${missingFields.map(f => `<li>${f.label}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+        copyBtn.disabled = true;
+        copySubjectBtn.disabled = true;
+        return;
+      }
+      
+      const result = currentTemplate.generate(formData);
+      const subject = currentLang === 'ar' ? result.subject : result.subjectEn;
+      const body = currentLang === 'ar' ? result.body : result.bodyEn;
+      
+      preview.className = 'email-preview' + (currentLang === 'en' ? ' en' : '');
+      preview.innerHTML = `
+        <div class="email-subject">
+          <strong>${currentLang === 'ar' ? 'الموضوع:' : 'Subject:'}</strong> ${subject}
+        </div>
+        <div class="email-body">${body}</div>
+      `;
+      
+      copyBtn.disabled = false;
+      copySubjectBtn.disabled = false;
+      
+      copyBtn.onclick = async () => {
+        const fullEmail = `${currentLang === 'ar' ? 'الموضوع:' : 'Subject:'} ${subject}\n\n${body}`;
+        await copyToClipboard(fullEmail, copyBtn);
+      };
+      
+      copySubjectBtn.onclick = async () => {
+        await copyToClipboard(subject, copySubjectBtn);
+      };
+    }
+    
+    // تبديل اللغة
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLang = btn.dataset.lang;
+        updatePreview();
+      });
+    });
+    
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      if (currentTemplate) {
+        formData = {};
+        buildFormFields();
+        updatePreview();
+      }
+    });
+    
+    // تحميل أول قالب افتراضياً
+    buildTemplateSelector();
+    document.querySelector('.template-btn').click();
+  </script>
+</body>
+</html>

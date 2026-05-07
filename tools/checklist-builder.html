@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منشئ القوائم المرجعية — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+  <style>
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+    }
+    @media (min-width: 992px) {
+      .builder-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .builder-panel {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 1.5em;
+    }
+    .builder-panel h3 {
+      margin-top: 0;
+      padding-bottom: 0.5em;
+      border-bottom: 2px solid var(--color-gold);
+      color: var(--color-navy-dark);
+    }
+
+    .saved-list {
+      margin-bottom: 1.5em;
+    }
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75em 1em;
+      background: var(--color-cream);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.5em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .saved-item:hover {
+      border-color: var(--color-gold);
+      background: var(--color-cream-dark);
+    }
+    .saved-item-actions {
+      display: flex;
+      gap: 0.4em;
+    }
+    .saved-item-btn {
+      background: transparent;
+      border: 1px solid var(--color-line);
+      border-radius: 4px;
+      padding: 0.2em 0.5em;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .saved-item-btn.delete:hover {
+      background: #ffebee;
+      border-color: #c62828;
+      color: #c62828;
+    }
+
+    .item-row {
+      display: flex;
+      gap: 0.5em;
+      align-items: center;
+      margin-bottom: 0.5em;
+    }
+    .item-row input {
+      flex: 1;
+      padding: 0.6em 0.8em;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .item-row input:focus {
+      outline: none;
+      border-color: var(--color-gold);
+    }
+    .item-row button {
+      background: transparent;
+      border: 1px solid var(--color-line);
+      border-radius: 4px;
+      padding: 0.4em 0.6em;
+      cursor: pointer;
+      color: var(--color-ink-soft);
+    }
+    .item-row button:hover {
+      background: #ffebee;
+      border-color: #c62828;
+      color: #c62828;
+    }
+
+    .preset-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5em;
+      margin-bottom: 1em;
+    }
+    .preset-btn {
+      background: var(--color-cream);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-sm);
+      padding: 0.6em;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .preset-btn:hover {
+      background: var(--color-cream-dark);
+      border-color: var(--color-gold);
+    }
+
+    .preview-list {
+      list-style: none;
+      padding: 0;
+    }
+    .preview-list li {
+      padding: 0.6em 0;
+      border-bottom: 1px solid var(--color-line);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7em;
+    }
+    .preview-list li:last-child {
+      border-bottom: none;
+    }
+    .preview-checkbox {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .preview-text {
+      flex: 1;
+      line-height: 1.6;
+    }
+    .preview-text.checked {
+      text-decoration: line-through;
+      color: var(--color-ink-muted);
+    }
+
+    .checklist-meta {
+      display: flex;
+      gap: 1em;
+      margin-bottom: 1em;
+      font-size: 0.85rem;
+      color: var(--color-ink-soft);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      background: var(--color-navy-dark);
+      color: var(--color-gold-light);
+      padding: 0.25em 0.75em;
+      border-radius: 100px;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 0.5em;
+      flex-wrap: wrap;
+      margin-top: 1em;
+      padding-top: 1em;
+      border-top: 1px solid var(--color-line);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools" class="active">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#chapters">الفصول</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>/</span>
+        <a href="../index.html#tools">الأدوات</a>
+        <span>/</span>
+        <span>منشئ القوائم المرجعية</span>
+      </nav>
+      <h1>منشئ القوائم المرجعية المخصصة</h1>
+      <p class="page-header-en">Custom Checklist Builder</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2em 0 5em 0;">
+
+    <div style="background: linear-gradient(135deg, #fff8e1 0%, #fffbf0 100%); border-right: 4px solid var(--color-gold); padding: 1em 1.2em; border-radius: var(--radius-md); margin-bottom: 2em;">
+      <strong>✅ القائمة المرجعية = ذاكرة لا تخطئ.</strong> أنشئ قوائم مخصصة لمهامك المتكررة (تنظيم اجتماع، استقبال موظف جديد، تنسيق سفر) واحتفظ بها للاستخدام كل مرة. القوائم المحفوظة هنا تبقى متوفرة في كل مرة تفتح هذه الصفحة.
+    </div>
+
+    <!-- قوائم محفوظة -->
+    <div class="builder-panel" style="margin-bottom: 1.5em;">
+      <h3>📋 قوائمي المحفوظة</h3>
+      <div class="saved-list" id="savedList">
+        <p style="color: var(--color-ink-muted); text-align: center; padding: 1em;">لا توجد قوائم محفوظة بعد</p>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+
+      <!-- لوحة الإنشاء -->
+      <div class="builder-panel">
+        <h3>إنشاء/تعديل قائمة</h3>
+
+        <div style="margin-bottom: 1em;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3em; color: var(--color-navy-dark);">عنوان القائمة</label>
+          <input type="text" id="listTitle" placeholder="مثال: تنظيم اجتماع أسبوعي" 
+            style="width: 100%; padding: 0.7em 1em; border: 1px solid var(--color-line); border-radius: var(--radius-sm); font-family: inherit; font-size: 1rem;">
+        </div>
+
+        <div style="margin-bottom: 1em;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.5em; color: var(--color-navy-dark);">قوالب جاهزة (للبدء):</label>
+          <div class="preset-buttons">
+            <button class="preset-btn" onclick="loadPreset('meeting')">📋 تنظيم اجتماع</button>
+            <button class="preset-btn" onclick="loadPreset('newhire')">👋 استقبال موظف جديد</button>
+            <button class="preset-btn" onclick="loadPreset('travel')">✈️ تنسيق سفر</button>
+            <button class="preset-btn" onclick="loadPreset('event')">🎉 تنظيم فعالية</button>
+            <button class="preset-btn" onclick="loadPreset('contract')">📜 توقيع عقد</button>
+            <button class="preset-btn" onclick="loadPreset('blank')">🆕 قائمة فارغة</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="display: block; font-weight: 600; margin-bottom: 0.5em; color: var(--color-navy-dark);">عناصر القائمة:</label>
+          <div id="itemsContainer">
+            <!-- سيتم ملؤها ديناميكياً -->
+          </div>
+          <button class="btn btn-ghost" onclick="addItem()" style="width: 100%; margin-top: 0.5em;">
+            ➕ إضافة عنصر جديد
+          </button>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" onclick="saveCurrentList()">💾 حفظ القائمة</button>
+          <button class="btn btn-ghost" onclick="newList()">🗒️ قائمة جديدة</button>
+        </div>
+      </div>
+
+      <!-- لوحة المعاينة -->
+      <div class="builder-panel">
+        <h3>المعاينة الحية</h3>
+
+        <div class="checklist-meta">
+          <span id="previewItemCount">0 عنصر</span>
+          <span class="progress-pill" id="previewProgress">٠٪</span>
+        </div>
+
+        <h4 id="previewTitle" style="margin: 0.5em 0; color: var(--color-navy-dark);">عنوان القائمة</h4>
+        
+        <ul class="preview-list" id="previewList">
+          <li style="text-align: center; color: var(--color-ink-muted); padding: 2em;">
+            لا توجد عناصر بعد. أضف عناصر من اللوحة اليسرى.
+          </li>
+        </ul>
+
+        <div class="actions-row">
+          <button class="btn btn-ghost" onclick="resetCheckboxes()">🔄 إعادة تعيين العلامات</button>
+          <button class="btn btn-ghost" onclick="exportAsText()">📄 تصدير كنص</button>
+          <button class="btn btn-ghost" onclick="printPreview()">🖨️ طباعة</button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 المساعد الإداري المحترف — Eng. Kaasem Mohammad Al-Daaas</p>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // قوالب جاهزة
+    const PRESETS = {
+      meeting: {
+        title: 'تنظيم اجتماع أسبوعي',
+        items: [
+          'تأكيد الهدف الواحد للاجتماع',
+          'إعداد جدول الأعمال (Agenda) محدد بأوقات',
+          'دعوة المشاركين وتأكيد توفّرهم',
+          'حجز القاعة / إنشاء رابط افتراضي',
+          'تجهيز المواد والوثائق المطلوبة',
+          'إرسال المواد قبل ٢٤ ساعة',
+          'إرسال تذكير في يوم الاجتماع',
+          'التحقّق من التقنية قبل الاجتماع بساعة',
+          'كتابة المحضر أثناء الاجتماع',
+          'إرسال المحضر خلال ٢٤ ساعة بعد الاجتماع',
+          'متابعة المهام المُسنَدة'
+        ]
+      },
+      newhire: {
+        title: 'استقبال موظف جديد',
+        items: [
+          'تجهيز المكتب والكرسي والحاسوب',
+          'إنشاء البريد الإلكتروني والصلاحيات',
+          'إعداد دليل الموظف',
+          'تجهيز بطاقة الدخول والوصول للمبنى',
+          'تنسيق جلسة تعريف (Orientation)',
+          'تعريفه على الفريق المباشر',
+          'إعداد جدول لقاءات أسبوع التعارف',
+          'تخصيص "صديق" (Buddy) للأسبوع الأول',
+          'تسليم وثائق العقد والمستندات الرسمية',
+          'متابعة بعد ٣٠ يوم — كيف يسير؟',
+          'تقييم بعد ٩٠ يوم — مراجعة رسمية'
+        ]
+      },
+      travel: {
+        title: 'تنسيق سفر دولي',
+        items: [
+          'التأكد من صلاحية جواز السفر (٦+ أشهر)',
+          'بدء إجراءات التأشيرة',
+          'حجز الرحلات بمرونة ٢٤ ساعة',
+          'حجز الفنادق قرب الاجتماعات',
+          'تحديث تأمين السفر',
+          'تأكيد جدول الاجتماعات في الوجهة',
+          'تحضير وثائق الاجتماعات',
+          'حجز سيارات/سائقين',
+          'شراء عملة محلية',
+          'تأكيد كل الحجوزات قبل ٧ أيام',
+          'طباعة الوثائق + نسخ احتياطية رقمية',
+          'إعلام البنك بالسفر',
+          'تجهيز قائمة طوارئ مع أرقام محلية',
+          'يوم السفر: تأكيد الرحلة قبل ٣ ساعات'
+        ]
+      },
+      event: {
+        title: 'تنظيم فعالية / مؤتمر',
+        items: [
+          'تحديد الهدف والميزانية',
+          'اختيار التاريخ والمكان',
+          'حجز القاعة والمعدات التقنية',
+          'إعداد قائمة المدعوين',
+          'تصميم الدعوات وإرسالها',
+          'متابعة تأكيدات الحضور (RSVP)',
+          'تنسيق الضيافة والوجبات',
+          'تحضير الشهادات/الهدايا',
+          'إعداد جدول الأعمال التفصيلي',
+          'تنسيق المتحدثين والعروض',
+          'تجهيز اللوحات والإرشادات',
+          'يوم الفعالية: التحقق من كل التفاصيل',
+          'بعد الفعالية: شكر الحضور والمتحدثين',
+          'تقييم الفعالية والدروس المستفادة'
+        ]
+      },
+      contract: {
+        title: 'توقيع عقد جديد',
+        items: [
+          'الحصول على المسوّدة الأولية',
+          'مراجعة قانونية',
+          'مراجعة مالية (أرقام، شروط دفع)',
+          'تحديد البنود الحرجة (غرامات، حصرية، إنهاء)',
+          'تنسيق اجتماع لمراجعة العقد',
+          'إجراء التعديلات النهائية',
+          'الحصول على موافقات داخلية',
+          'تنسيق موعد التوقيع',
+          'تجهيز نسخ ورقية بأعداد كافية',
+          'حضور التوقيع والتأكد من كل الأختام',
+          'حفظ النسخ الأصلية بأرشيف آمن',
+          'إرسال نسخ رقمية لجميع الأطراف',
+          'تسجيل العقد في نظام إدارة العقود',
+          'وضع تاريخ التجديد في التقويم'
+        ]
+      },
+      blank: {
+        title: '',
+        items: ['']
+      }
+    };
+
+    // الحالة
+    let currentItems = [];
+    let currentTitle = '';
+    let currentEditingId = null;
+    let checkedItems = {};
+
+    // تحميل/حفظ القوائم
+    function loadAllLists() {
+      const lists = Storage.get('checklists') || {};
+      // قد يكون لدينا قوائم قديمة بصيغة array نحوّلها لكائن
+      if (Array.isArray(lists)) return {};
+      return lists;
+    }
+
+    function saveAllLists(lists) {
+      Storage.set('checklists', lists);
+    }
+
+    // Render
+    function renderItemsForm() {
+      const container = document.getElementById('itemsContainer');
+      container.innerHTML = currentItems.map((item, idx) => `
+        <div class="item-row">
+          <input type="text" value="${escapeAttr(item)}" 
+            oninput="updateItem(${idx}, this.value)"
+            placeholder="عنصر القائمة...">
+          <button onclick="removeItem(${idx})" title="حذف">✕</button>
+        </div>
+      `).join('');
+      
+      updatePreview();
+    }
+
+    function updatePreview() {
+      document.getElementById('previewTitle').textContent = currentTitle || 'عنوان القائمة';
+      const validItems = currentItems.filter(i => i.trim());
+      document.getElementById('previewItemCount').textContent = `${validItems.length} عنصر`;
+      
+      const checkedCount = validItems.filter((_, idx) => checkedItems[idx]).length;
+      const pct = validItems.length > 0 ? Math.round((checkedCount/validItems.length)*100) : 0;
+      document.getElementById('previewProgress').textContent = pct + '٪';
+      
+      const list = document.getElementById('previewList');
+      if (validItems.length === 0) {
+        list.innerHTML = '<li style="text-align: center; color: var(--color-ink-muted); padding: 2em;">لا توجد عناصر بعد. أضف عناصر من اللوحة اليمنى.</li>';
+        return;
+      }
+      
+      list.innerHTML = validItems.map((item, idx) => `
+        <li>
+          <input type="checkbox" class="preview-checkbox" 
+            ${checkedItems[idx] ? 'checked' : ''} 
+            onchange="toggleCheck(${idx})">
+          <span class="preview-text ${checkedItems[idx] ? 'checked' : ''}">${escapeHtml(item)}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderSavedList() {
+      const lists = loadAllLists();
+      const container = document.getElementById('savedList');
+      const ids = Object.keys(lists);
+      
+      if (ids.length === 0) {
+        container.innerHTML = '<p style="color: var(--color-ink-muted); text-align: center; padding: 1em;">لا توجد قوائم محفوظة بعد. أنشئ قائمة من اللوحة أدناه.</p>';
+        return;
+      }
+      
+      container.innerHTML = ids.map(id => {
+        const list = lists[id];
+        const itemCount = list.items.filter(i => i.trim()).length;
+        return `
+          <div class="saved-item" onclick="loadList('${id}')">
+            <div>
+              <strong>${escapeHtml(list.title || 'قائمة بلا عنوان')}</strong>
+              <div style="font-size: 0.85rem; color: var(--color-ink-muted);">
+                ${itemCount} عنصر · حُفظت ${formatDate(list.savedAt)}
+              </div>
+            </div>
+            <div class="saved-item-actions">
+              <button class="saved-item-btn" onclick="event.stopPropagation(); loadList('${id}')">📝 تحرير</button>
+              <button class="saved-item-btn delete" onclick="event.stopPropagation(); deleteList('${id}')">🗑️ حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(s) {
+      const div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return d.toLocaleDateString('ar', { day:'numeric', month:'short' });
+    }
+
+    // Actions
+    function addItem() {
+      currentItems.push('');
+      renderItemsForm();
+      // ركّز على آخر مدخل
+      setTimeout(() => {
+        const inputs = document.querySelectorAll('#itemsContainer input');
+        if (inputs.length) inputs[inputs.length-1].focus();
+      }, 50);
+    }
+
+    function updateItem(idx, value) {
+      currentItems[idx] = value;
+      updatePreview();
+    }
+
+    function removeItem(idx) {
+      currentItems.splice(idx, 1);
+      delete checkedItems[idx];
+      // أعد ترتيب checked
+      const newChecked = {};
+      Object.keys(checkedItems).forEach(k => {
+        const ki = parseInt(k);
+        if (ki < idx) newChecked[ki] = checkedItems[k];
+        else if (ki > idx) newChecked[ki-1] = checkedItems[k];
+      });
+      checkedItems = newChecked;
+      renderItemsForm();
+    }
+
+    function toggleCheck(idx) {
+      checkedItems[idx] = !checkedItems[idx];
+      updatePreview();
+    }
+
+    function loadPreset(key) {
+      const preset = PRESETS[key];
+      if (!preset) return;
+      if (currentItems.some(i => i.trim()) && !confirm('سيتم استبدال العناصر الحالية. متابعة؟')) return;
+      currentTitle = preset.title;
+      currentItems = [...preset.items];
+      checkedItems = {};
+      currentEditingId = null;
+      document.getElementById('listTitle').value = currentTitle;
+      renderItemsForm();
+    }
+
+    function saveCurrentList() {
+      currentTitle = document.getElementById('listTitle').value.trim();
+      if (!currentTitle) {
+        alert('الرجاء إعطاء القائمة عنواناً');
+        return;
+      }
+      if (currentItems.filter(i => i.trim()).length === 0) {
+        alert('الرجاء إضافة عنصر واحد على الأقل');
+        return;
+      }
+      
+      const lists = loadAllLists();
+      const id = currentEditingId || 'cl_' + Date.now();
+      lists[id] = {
+        title: currentTitle,
+        items: currentItems.filter(i => i.trim()),
+        savedAt: new Date().toISOString()
+      };
+      saveAllLists(lists);
+      currentEditingId = id;
+      renderSavedList();
+      
+      if (window.toast) toast('✓ تم الحفظ');
+    }
+
+    function loadList(id) {
+      const lists = loadAllLists();
+      const list = lists[id];
+      if (!list) return;
+      currentTitle = list.title;
+      currentItems = [...list.items];
+      currentEditingId = id;
+      checkedItems = {};
+      document.getElementById('listTitle').value = currentTitle;
+      renderItemsForm();
+    }
+
+    function deleteList(id) {
+      if (!confirm('حذف هذه القائمة نهائياً؟')) return;
+      const lists = loadAllLists();
+      delete lists[id];
+      saveAllLists(lists);
+      if (currentEditingId === id) {
+        newList();
+      }
+      renderSavedList();
+    }
+
+    function newList() {
+      if (currentItems.some(i => i.trim()) && !confirm('سيتم مسح العمل الحالي. متابعة؟')) return;
+      currentTitle = '';
+      currentItems = [''];
+      checkedItems = {};
+      currentEditingId = null;
+      document.getElementById('listTitle').value = '';
+      renderItemsForm();
+    }
+
+    function resetCheckboxes() {
+      checkedItems = {};
+      updatePreview();
+    }
+
+    function exportAsText() {
+      const validItems = currentItems.filter(i => i.trim());
+      if (validItems.length === 0) {
+        alert('لا توجد عناصر للتصدير');
+        return;
+      }
+      let txt = (currentTitle || 'قائمة مرجعية') + '\n';
+      txt += '='.repeat(40) + '\n\n';
+      validItems.forEach(item => {
+        txt += `☐ ${item}\n`;
+      });
+      txt += '\n— تم إنشاؤها بواسطة منشئ القوائم المرجعية\n';
+      txt += `   ${new Date().toLocaleString('ar')}\n`;
+      
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (currentTitle || 'checklist') + '.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function printPreview() {
+      const validItems = currentItems.filter(i => i.trim());
+      if (validItems.length === 0) {
+        alert('لا توجد عناصر للطباعة');
+        return;
+      }
+      const printWindow = window.open('', '_blank');
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8">
+          <title>${currentTitle || 'قائمة مرجعية'}</title>
+          <style>
+            body { font-family: 'Tajawal', Arial, sans-serif; padding: 2em; max-width: 600px; margin: 0 auto; }
+            h1 { color: #0a1f44; border-bottom: 3px solid #d4af37; padding-bottom: 0.4em; }
+            ul { list-style: none; padding: 0; }
+            li { padding: 0.6em 0; border-bottom: 1px solid #eee; }
+            .check { display: inline-block; width: 20px; height: 20px; border: 2px solid #0a1f44; margin-left: 0.5em; vertical-align: middle; }
+            .footer { margin-top: 3em; text-align: center; color: #888; font-size: 0.85rem; }
+          </style>
+        </head>
+        <body>
+          <h1>${escapeHtml(currentTitle || 'قائمة مرجعية')}</h1>
+          <ul>
+            ${validItems.map(item => `<li><span class="check"></span> ${escapeHtml(item)}</li>`).join('')}
+          </ul>
+          <div class="footer">المساعد الإداري المحترف — Eng. Kaasem Mohammad Al-Daaas</div>
+          <script>window.print();<\/script>
+        </body>
+        </html>
+      `);
+    }
+
+    // أول تحميل
+    currentItems = [''];
+    renderItemsForm();
+    renderSavedList();
+
+    // معالج العنوان
+    document.getElementById('listTitle').addEventListener('input', (e) => {
+      currentTitle = e.target.value;
+      updatePreview();
+    });
+  </script>
+</body>
+</html>

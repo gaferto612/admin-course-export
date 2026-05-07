@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منظم PARA — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <style>
+    .para-grid { display: grid; grid-template-columns: 1fr; gap: 1.25em; }
+    @media (min-width: 768px) { .para-grid { grid-template-columns: 1fr 1fr; } }
+    
+    .para-zone {
+      background: var(--color-paper); border: 2px solid var(--color-line);
+      border-radius: var(--radius-lg); padding: 1.5em; min-height: 280px;
+      transition: all var(--duration) var(--ease);
+    }
+    .para-zone.drag-over { border-color: var(--color-gold); background: rgba(212, 175, 55, 0.05); }
+    .zone-projects { border-top: 5px solid #1976d2; }
+    .zone-areas { border-top: 5px solid #2e7d32; }
+    .zone-resources { border-top: 5px solid #d4af37; }
+    .zone-archive { border-top: 5px solid #757575; }
+    
+    .zone-header { display: flex; align-items: center; gap: 0.75em; margin-bottom: 0.75em; }
+    .zone-letter {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en-display); font-weight: 700; font-size: 1.3rem;
+      color: white;
+    }
+    .zone-projects .zone-letter { background: #1976d2; }
+    .zone-areas .zone-letter { background: #2e7d32; }
+    .zone-resources .zone-letter { background: #d4af37; }
+    .zone-archive .zone-letter { background: #757575; }
+    
+    .zone-title { margin: 0; font-size: 1.1rem; }
+    .zone-en { font-family: var(--font-en-display); font-style: italic; font-size: 0.85rem; color: var(--color-ink-muted); }
+    .zone-desc { font-size: 0.85rem; color: var(--color-ink-muted); margin-bottom: 1em; line-height: 1.5; }
+    
+    .file-input-area {
+      display: flex; gap: 0.5em; margin-bottom: 1em;
+    }
+    .file-input-area input { flex: 1; }
+    
+    .file-item {
+      display: flex; align-items: center; gap: 0.5em;
+      background: rgba(245, 240, 225, 0.5);
+      padding: 0.6em 0.8em; border-radius: var(--radius-sm);
+      margin-bottom: 0.4em; cursor: move;
+      transition: all var(--duration) var(--ease);
+      border: 1px solid transparent;
+    }
+    .file-item:hover { border-color: var(--color-gold); }
+    .file-item.dragging { opacity: 0.5; }
+    .file-icon { color: var(--color-navy); }
+    .file-name { flex: 1; font-size: 0.95rem; }
+    .file-actions { display: flex; gap: 0.3em; opacity: 0; transition: opacity var(--duration); }
+    .file-item:hover .file-actions { opacity: 1; }
+    .file-action {
+      background: transparent; border: none; cursor: pointer;
+      padding: 0.2em 0.4em; border-radius: 3px; font-size: 0.85rem;
+    }
+    .file-action:hover { background: var(--color-cream-dark); }
+    
+    .empty-zone { text-align: center; color: var(--color-ink-muted); padding: 1em 0; font-size: 0.9rem; }
+    .file-count { background: var(--color-cream-dark); padding: 0.2em 0.6em; border-radius: 100px; font-size: 0.75rem; color: var(--color-ink-soft); }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a> <span>›</span>
+          <a href="../index.html#tools">الأدوات</a> <span>›</span>
+          <span>منظم PARA</span>
+        </div>
+        <h1>منظم <span class="gold">PARA</span></h1>
+        <p class="page-header-en">Organize Your Files Like a Pro</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <div class="box box-key">
+      <h4>📂 ما هو نظام PARA؟</h4>
+      <p>هو أفضل نظام أرشفة عام مبتكر من <strong>Tiago Forte</strong>. يصنّف كل وثيقة ضمن ٤ فئات. استخدم هذه الأداة لتمرين فهمك للنظام: اكتب اسم ملف، فكّر في تصنيفه الصحيح، ثم اسحبه للمنطقة المناسبة.</p>
+    </div>
+    
+    <div class="form-row mt-3" style="grid-template-columns: 1fr auto; gap: 0.75em; align-items: end;">
+      <div class="form-group" style="margin: 0;">
+        <label>أضف ملف افتراضي للتصنيف</label>
+        <input type="text" id="new-file-input" placeholder="مثال: تقرير المبيعات Q3, دليل الموردين, خطة الافتتاح..." />
+      </div>
+      <button class="btn btn-gold" id="add-file-btn">إضافة</button>
+    </div>
+    <p style="font-size: 0.85rem; color: var(--color-ink-muted); margin-top: 0.5em;">
+      💡 الملف الجديد سيظهر في "Projects". اسحبه للمنطقة الصحيحة، أو ارفعه/أنزله بأزرار التحكم.
+    </p>
+    
+    <div class="para-grid mt-3">
+      <div class="para-zone zone-projects" data-zone="projects">
+        <div class="zone-header">
+          <div class="zone-letter">P</div>
+          <div>
+            <h3 class="zone-title">المشاريع</h3>
+            <div class="zone-en">Projects</div>
+          </div>
+          <span class="file-count" id="count-projects">٠</span>
+        </div>
+        <p class="zone-desc">ما تعمل عليه حالياً وله <strong>موعد نهائي</strong>. مثل: "تقرير Q4 2025"، "حدث افتتاح الفرع الجديد"</p>
+        <div class="files-list" data-files="projects"></div>
+      </div>
+      
+      <div class="para-zone zone-areas" data-zone="areas">
+        <div class="zone-header">
+          <div class="zone-letter">A</div>
+          <div>
+            <h3 class="zone-title">المجالات</h3>
+            <div class="zone-en">Areas</div>
+          </div>
+          <span class="file-count" id="count-areas">٠</span>
+        </div>
+        <p class="zone-desc">مسؤوليات <strong>مستمرة</strong> بلا نهاية. مثل: "إدارة الاجتماعات"، "تنسيق سفريات المدير"، "ميزانية المكتب"</p>
+        <div class="files-list" data-files="areas"></div>
+      </div>
+      
+      <div class="para-zone zone-resources" data-zone="resources">
+        <div class="zone-header">
+          <div class="zone-letter">R</div>
+          <div>
+            <h3 class="zone-title">الموارد</h3>
+            <div class="zone-en">Resources</div>
+          </div>
+          <span class="file-count" id="count-resources">٠</span>
+        </div>
+        <p class="zone-desc">معلومات <strong>مرجعية</strong> للمستقبل. مثل: "قوالب الخطابات"، "أدلة الموردين"، "نماذج العقود"</p>
+        <div class="files-list" data-files="resources"></div>
+      </div>
+      
+      <div class="para-zone zone-archive" data-zone="archive">
+        <div class="zone-header">
+          <div class="zone-letter">A</div>
+          <div>
+            <h3 class="zone-title">الأرشيف</h3>
+            <div class="zone-en">Archive</div>
+          </div>
+          <span class="file-count" id="count-archive">٠</span>
+        </div>
+        <p class="zone-desc"><strong>أي شيء انتهى</strong>. مشروع مكتمل، مجال لم تعد مسؤولاً عنه، مورد قديم.</p>
+        <div class="files-list" data-files="archive"></div>
+      </div>
+    </div>
+    
+    <div class="box box-tip mt-4">
+      <h4>💡 نصيحة الخبير</h4>
+      <p>عندما تكون في شك بين <strong>Projects</strong> و <strong>Areas</strong>: اسأل "هل لها موعد نهائي؟" — إذا نعم، فهو Project. بين <strong>Resources</strong> و <strong>Archive</strong>: اسأل "هل ما زلت أحتاجه؟" — إذا نعم، Resources؛ إذا لا، Archive.</p>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2em;">
+      <button class="btn btn-outline" id="reset-btn">🔄 مسح كل الملفات</button>
+      <button class="btn btn-ghost" id="example-btn">📝 تحميل أمثلة</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    function getFiles() {
+      return Storage.get('paraFiles') || { projects: [], areas: [], resources: [], archive: [] };
+    }
+    function saveFiles(files) { Storage.set('paraFiles', files); }
+    
+    function render() {
+      const files = getFiles();
+      ['projects', 'areas', 'resources', 'archive'].forEach(zone => {
+        const container = document.querySelector(`[data-files="${zone}"]`);
+        const count = files[zone] ? files[zone].length : 0;
+        document.getElementById(`count-${zone}`).textContent = toAr(count);
+        
+        if (count === 0) {
+          container.innerHTML = '<div class="empty-zone">لا توجد ملفات هنا بعد</div>';
+          return;
+        }
+        
+        container.innerHTML = files[zone].map((file, idx) => `
+          <div class="file-item" draggable="true" data-zone="${zone}" data-idx="${idx}">
+            <span class="file-icon">📄</span>
+            <span class="file-name">${file}</span>
+            <div class="file-actions">
+              <button class="file-action" data-action="move-up" title="نقل للأعلى">↑</button>
+              <button class="file-action" data-action="move-down" title="نقل للأسفل">↓</button>
+              <button class="file-action" data-action="delete" title="حذف" style="color: #c62828;">×</button>
+            </div>
+          </div>
+        `).join('');
+      });
+      
+      attachDragHandlers();
+      attachActionHandlers();
+    }
+    
+    function attachDragHandlers() {
+      document.querySelectorAll('.file-item').forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+          item.classList.add('dragging');
+          e.dataTransfer.setData('text/plain', JSON.stringify({
+            zone: item.dataset.zone,
+            idx: parseInt(item.dataset.idx)
+          }));
+        });
+        item.addEventListener('dragend', () => item.classList.remove('dragging'));
+      });
+      
+      document.querySelectorAll('.para-zone').forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+          const targetZone = zone.dataset.zone;
+          if (data.zone === targetZone) return;
+          
+          const files = getFiles();
+          const file = files[data.zone].splice(data.idx, 1)[0];
+          files[targetZone].push(file);
+          saveFiles(files);
+          render();
+          showToast('تم نقل الملف', 'success');
+        });
+      });
+    }
+    
+    function attachActionHandlers() {
+      document.querySelectorAll('.file-action').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const item = btn.closest('.file-item');
+          const zone = item.dataset.zone;
+          const idx = parseInt(item.dataset.idx);
+          const files = getFiles();
+          const action = btn.dataset.action;
+          
+          if (action === 'delete') {
+            files[zone].splice(idx, 1);
+          } else if (action === 'move-up' && idx > 0) {
+            [files[zone][idx], files[zone][idx-1]] = [files[zone][idx-1], files[zone][idx]];
+          } else if (action === 'move-down' && idx < files[zone].length - 1) {
+            [files[zone][idx], files[zone][idx+1]] = [files[zone][idx+1], files[zone][idx]];
+          }
+          
+          saveFiles(files);
+          render();
+        });
+      });
+    }
+    
+    document.getElementById('add-file-btn').addEventListener('click', () => {
+      const input = document.getElementById('new-file-input');
+      const value = input.value.trim();
+      if (!value) return;
+      
+      const files = getFiles();
+      files.projects.push(value);
+      saveFiles(files);
+      input.value = '';
+      render();
+      showToast('تمت إضافة الملف في Projects — اسحبه للمنطقة الصحيحة', 'success');
+    });
+    
+    document.getElementById('new-file-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('add-file-btn').click();
+    });
+    
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      if (confirm('مسح كل الملفات؟')) {
+        saveFiles({ projects: [], areas: [], resources: [], archive: [] });
+        render();
+        showToast('تم المسح', 'success');
+      }
+    });
+    
+    document.getElementById('example-btn').addEventListener('click', () => {
+      saveFiles({
+        projects: ['تقرير Q4 2026', 'حدث افتتاح الفرع', 'مؤتمر العملاء السنوي'],
+        areas: ['إدارة بريد المدير', 'تنسيق الاجتماعات الأسبوعية', 'ميزانية القرطاسية'],
+        resources: ['قوالب البريد', 'دليل الموردين', 'قائمة جهات الإعلام', 'سياسات الموارد البشرية'],
+        archive: ['تقرير 2024 السنوي', 'مؤتمر 2024 المنتهي', 'موظفون سابقون']
+      });
+      render();
+      showToast('تم تحميل أمثلة جاهزة', 'success');
+    });
+    
+    render();
+  </script>
+</body>
+</html>

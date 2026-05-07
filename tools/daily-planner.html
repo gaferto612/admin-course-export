@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المخطط اليومي 2-2-2 — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .planner-grid { display: grid; grid-template-columns: 1fr; gap: 1.5em; }
+    @media (min-width: 1024px) { .planner-grid { grid-template-columns: 1fr 1fr; } }
+    
+    .day-section {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 1.75em;
+    }
+    
+    .one-goal {
+      background: linear-gradient(135deg, #0a1f44, #1a4480);
+      color: white;
+      padding: 1.5em;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5em;
+      border: 2px solid var(--color-gold);
+    }
+    .one-goal h3 { color: var(--color-gold-light); margin: 0 0 0.5em; }
+    .one-goal input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: white;
+      font-size: 1.05rem;
+    }
+    .one-goal input::placeholder { color: rgba(255,255,255,0.5); }
+    .one-goal input:focus {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--color-gold);
+    }
+    
+    .task-block {
+      background: var(--color-cream);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-md);
+      padding: 1em 1.25em;
+      margin-bottom: 1em;
+    }
+    .task-block.large { border-right: 4px solid #c62828; }
+    .task-block.medium { border-right: 4px solid var(--color-gold); }
+    .task-block.quick { border-right: 4px solid #2e7d32; }
+    
+    .task-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      margin-bottom: 0.5em;
+    }
+    .task-num {
+      background: var(--color-navy-dark);
+      color: var(--color-gold);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .task-meta { display: flex; gap: 0.5em; align-items: center; flex-wrap: wrap; }
+    
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75em;
+      padding: 0.6em 0.75em;
+      border-radius: var(--radius-sm);
+    }
+    
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75em;
+      margin-bottom: 1.5em;
+    }
+    @media (min-width: 768px) {
+      .summary-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    
+    .summary-stat {
+      background: var(--color-cream);
+      padding: 1em;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .summary-stat-num {
+      font-family: var(--font-en-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-navy-dark);
+      line-height: 1;
+    }
+    .summary-stat-label {
+      font-size: 0.75rem;
+      color: var(--color-ink-muted);
+      margin-top: 0.3em;
+    }
+    
+    .date-input { max-width: 200px; }
+    .reflection { min-height: 100px; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a>
+          <span>›</span>
+          <a href="../index.html#tools">الأدوات</a>
+          <span>›</span>
+          <span>المخطط اليومي</span>
+        </div>
+        <h1>المخطط <span class="gold">اليومي 2-2-2</span></h1>
+        <p class="page-header-en">Daily Planner Based on the 2-2-2 Method</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <div class="box box-key">
+      <h4>📅 منهجية الـ 2-2-2</h4>
+      <p>كل يوم تنجز فيه: <strong>٢ مهام كبيرة</strong> (تحتاج ساعة+) + <strong>٢ مهام متوسطة</strong> (٣٠-٦٠د) + <strong>٢ مهام سريعة</strong> (أقل من ١٥د). هذا يمنع الإرهاق ويضمن إنجاز ما يهم فعلاً.</p>
+    </div>
+    
+    <div class="form-group" style="display: flex; align-items: center; gap: 1em; margin-top: 2em;">
+      <label for="plan-date" style="margin: 0;">تاريخ اليوم:</label>
+      <input type="date" id="plan-date" class="date-input" />
+      <button class="btn btn-ghost btn-sm" id="today-btn">اليوم</button>
+    </div>
+    
+    <div class="planner-grid mt-3">
+      
+      <!-- العمود الأيمن: التخطيط -->
+      <div class="day-section">
+        <h2 style="margin-top: 0;">📋 خطة اليوم</h2>
+        
+        <div class="one-goal">
+          <h3>🎯 الهدف الواحد</h3>
+          <p style="font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.75em;">إذا أنجزت هذا فقط، يكون اليوم ناجحاً</p>
+          <input type="text" id="one-goal" placeholder="ما الهدف الذي يصنع نجاح يومك؟" />
+        </div>
+        
+        <h3>المهام الكبيرة <span class="badge badge-soft">ساعة+ — استخدم الساعات الذهبية</span></h3>
+        <div class="task-block large">
+          <div class="task-header">
+            <div class="task-num">١</div>
+            <div style="flex: 1;"><input type="text" data-field="large-1-task" placeholder="المهمة الكبيرة الأولى" /></div>
+          </div>
+          <div class="task-meta">
+            <input type="text" data-field="large-1-time" placeholder="الوقت التقديري" style="max-width: 130px;" />
+            <input type="text" data-field="large-1-deadline" placeholder="الموعد النهائي" style="max-width: 130px;" />
+          </div>
+        </div>
+        <div class="task-block large">
+          <div class="task-header">
+            <div class="task-num">٢</div>
+            <div style="flex: 1;"><input type="text" data-field="large-2-task" placeholder="المهمة الكبيرة الثانية" /></div>
+          </div>
+          <div class="task-meta">
+            <input type="text" data-field="large-2-time" placeholder="الوقت التقديري" style="max-width: 130px;" />
+            <input type="text" data-field="large-2-deadline" placeholder="الموعد النهائي" style="max-width: 130px;" />
+          </div>
+        </div>
+        
+        <h3 style="margin-top: 1.5em;">المهام المتوسطة <span class="badge badge-soft">٣٠-٦٠ دقيقة</span></h3>
+        <div class="task-block medium">
+          <div class="task-header">
+            <div class="task-num">١</div>
+            <div style="flex: 1;"><input type="text" data-field="medium-1-task" placeholder="المهمة المتوسطة الأولى" /></div>
+          </div>
+        </div>
+        <div class="task-block medium">
+          <div class="task-header">
+            <div class="task-num">٢</div>
+            <div style="flex: 1;"><input type="text" data-field="medium-2-task" placeholder="المهمة المتوسطة الثانية" /></div>
+          </div>
+        </div>
+        
+        <h3 style="margin-top: 1.5em;">المهام السريعة <span class="badge badge-soft">أقل من ١٥ دقيقة</span></h3>
+        <div class="task-block quick">
+          <div class="task-header">
+            <div class="task-num">١</div>
+            <div style="flex: 1;"><input type="text" data-field="quick-1-task" placeholder="المهمة السريعة الأولى" /></div>
+          </div>
+        </div>
+        <div class="task-block quick">
+          <div class="task-header">
+            <div class="task-num">٢</div>
+            <div style="flex: 1;"><input type="text" data-field="quick-2-task" placeholder="المهمة السريعة الثانية" /></div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- العمود الأيسر: متابعة الإنجاز -->
+      <div class="day-section">
+        <h2 style="margin-top: 0;">✅ متابعة الإنجاز</h2>
+        
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <div class="summary-stat-num" id="stat-completed">٠</div>
+            <div class="summary-stat-label">مكتملة</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-num" id="stat-total">٠</div>
+            <div class="summary-stat-label">إجمالي</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-num" id="stat-pct">٠٪</div>
+            <div class="summary-stat-label">نسبة الإنجاز</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-num" id="stat-streak">٠</div>
+            <div class="summary-stat-label">أيام متتالية</div>
+          </div>
+        </div>
+        
+        <div class="progress-bar"><div class="progress-fill" id="day-progress"></div></div>
+        
+        <h3 style="margin-top: 1.5em;">قائمة الإنجاز</h3>
+        <div id="completion-list" style="background: var(--color-cream); padding: 1em; border-radius: var(--radius-md);"></div>
+        
+        <h3 style="margin-top: 1.5em;">📝 سؤال نهاية اليوم</h3>
+        <p style="color: var(--color-ink-muted); font-size: 0.9rem;">ما الذي تعلّمته اليوم يمكنني تطبيقه غداً؟</p>
+        <textarea class="reflection" id="reflection" placeholder="اكتب تأمّلك هنا..."></textarea>
+        
+        <h3 style="margin-top: 1.5em;">⚠️ عوائق محتملة</h3>
+        <textarea id="obstacles" placeholder="ما العوائق التي قد تواجهك اليوم؟ كيف ستتعامل معها؟" style="min-height: 80px;"></textarea>
+        
+        <div style="display: flex; gap: 1em; margin-top: 2em; flex-wrap: wrap;">
+          <button class="btn btn-gold" id="save-btn">💾 حفظ الخطة</button>
+          <button class="btn btn-outline" id="print-btn">🖨️ طباعة</button>
+          <button class="btn btn-ghost" id="reset-day-btn">🔄 يوم جديد</button>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function toAr(num) { return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+    
+    function getCurrentDate() {
+      return document.getElementById('plan-date').value || new Date().toISOString().split('T')[0];
+    }
+    
+    function getDayData(date) {
+      const all = Storage.get('dailyPlanner') || {};
+      return all[date] || { fields: {}, completed: {}, reflection: '', obstacles: '', goal: '' };
+    }
+    
+    function saveDayData(date, data) {
+      const all = Storage.get('dailyPlanner') || {};
+      all[date] = data;
+      Storage.set('dailyPlanner', all);
+    }
+    
+    function loadDay() {
+      const date = getCurrentDate();
+      const data = getDayData(date);
+      
+      document.getElementById('one-goal').value = data.goal || '';
+      document.getElementById('reflection').value = data.reflection || '';
+      document.getElementById('obstacles').value = data.obstacles || '';
+      
+      document.querySelectorAll('[data-field]').forEach(input => {
+        const field = input.dataset.field;
+        input.value = data.fields[field] || '';
+      });
+      
+      buildCompletionList();
+      updateStats();
+    }
+    
+    function buildCompletionList() {
+      const date = getCurrentDate();
+      const data = getDayData(date);
+      const tasks = [
+        { key: 'large-1', label: 'المهمة الكبيرة ١', type: 'large' },
+        { key: 'large-2', label: 'المهمة الكبيرة ٢', type: 'large' },
+        { key: 'medium-1', label: 'المهمة المتوسطة ١', type: 'medium' },
+        { key: 'medium-2', label: 'المهمة المتوسطة ٢', type: 'medium' },
+        { key: 'quick-1', label: 'المهمة السريعة ١', type: 'quick' },
+        { key: 'quick-2', label: 'المهمة السريعة ٢', type: 'quick' }
+      ];
+      
+      const html = tasks.map(t => {
+        const taskText = data.fields[`${t.key}-task`] || t.label;
+        const isCompleted = data.completed[t.key] || false;
+        return `
+          <div class="checkbox-item" data-task-key="${t.key}">
+            <input type="checkbox" id="check-${t.key}" ${isCompleted ? 'checked' : ''} />
+            <label for="check-${t.key}">${taskText}</label>
+          </div>
+        `;
+      }).join('');
+      
+      document.getElementById('completion-list').innerHTML = html;
+      
+      document.querySelectorAll('[data-task-key] input').forEach(checkbox => {
+        checkbox.addEventListener('change', (e) => {
+          const key = e.target.closest('[data-task-key]').dataset.taskKey;
+          const date = getCurrentDate();
+          const d = getDayData(date);
+          d.completed[key] = e.target.checked;
+          saveDayData(date, d);
+          updateStats();
+        });
+      });
+    }
+    
+    function updateStats() {
+      const date = getCurrentDate();
+      const data = getDayData(date);
+      
+      const completed = Object.values(data.completed).filter(v => v === true).length;
+      const total = 6;
+      const pct = Math.round((completed / total) * 100);
+      
+      document.getElementById('stat-completed').textContent = toAr(completed);
+      document.getElementById('stat-total').textContent = toAr(total);
+      document.getElementById('stat-pct').textContent = `${toAr(pct)}٪`;
+      document.getElementById('day-progress').style.width = `${pct}%`;
+      
+      // streak
+      const all = Storage.get('dailyPlanner') || {};
+      const dates = Object.keys(all).sort().reverse();
+      let streak = 0;
+      const today = new Date().toISOString().split('T')[0];
+      let checkDate = new Date();
+      
+      for (let i = 0; i < 30; i++) {
+        const dStr = checkDate.toISOString().split('T')[0];
+        if (all[dStr] && Object.values(all[dStr].completed || {}).filter(v => v === true).length >= 4) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+        checkDate.setDate(checkDate.getDate() - 1);
+      }
+      document.getElementById('stat-streak').textContent = toAr(streak);
+    }
+    
+    document.querySelectorAll('[data-field]').forEach(input => {
+      input.addEventListener('input', () => {
+        const date = getCurrentDate();
+        const data = getDayData(date);
+        data.fields[input.dataset.field] = input.value;
+        saveDayData(date, data);
+        if (input.dataset.field.endsWith('-task')) buildCompletionList();
+      });
+    });
+    
+    document.getElementById('one-goal').addEventListener('input', (e) => {
+      const date = getCurrentDate();
+      const data = getDayData(date);
+      data.goal = e.target.value;
+      saveDayData(date, data);
+    });
+    
+    document.getElementById('reflection').addEventListener('input', (e) => {
+      const date = getCurrentDate();
+      const data = getDayData(date);
+      data.reflection = e.target.value;
+      saveDayData(date, data);
+    });
+    
+    document.getElementById('obstacles').addEventListener('input', (e) => {
+      const date = getCurrentDate();
+      const data = getDayData(date);
+      data.obstacles = e.target.value;
+      saveDayData(date, data);
+    });
+    
+    document.getElementById('plan-date').addEventListener('change', loadDay);
+    
+    document.getElementById('today-btn').addEventListener('click', () => {
+      document.getElementById('plan-date').value = new Date().toISOString().split('T')[0];
+      loadDay();
+    });
+    
+    document.getElementById('save-btn').addEventListener('click', () => {
+      showToast('✓ تم الحفظ تلقائياً — كل تغيير محفوظ', 'success');
+    });
+    
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+    
+    document.getElementById('reset-day-btn').addEventListener('click', () => {
+      if (confirm('مسح بيانات هذا اليوم؟')) {
+        const date = getCurrentDate();
+        const all = Storage.get('dailyPlanner') || {};
+        delete all[date];
+        Storage.set('dailyPlanner', all);
+        loadDay();
+        showToast('تم مسح بيانات اليوم', 'success');
+      }
+    });
+    
+    // تهيئة
+    document.getElementById('plan-date').value = new Date().toISOString().split('T')[0];
+    loadDay();
+  </script>
+</body>
+</html>

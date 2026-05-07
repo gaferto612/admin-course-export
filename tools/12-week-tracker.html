@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متتبع خطة ١٢ أسبوع — المساعد الإداري المحترف</title>
+  
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .phases-overview {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1em;
+      margin-bottom: 3em;
+    }
+    @media (min-width: 768px) {
+      .phases-overview { grid-template-columns: repeat(3, 1fr); }
+    }
+    
+    .phase-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 1.5em;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .phase-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--phase-color, var(--color-navy));
+    }
+    
+    .phase-card.month-1 { --phase-color: #1a4480; }
+    .phase-card.month-2 { --phase-color: #d4af37; }
+    .phase-card.month-3 { --phase-color: #0a1f44; }
+    
+    .phase-num {
+      font-family: var(--font-en-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--phase-color);
+      font-weight: 600;
+    }
+    
+    .phase-card h3 {
+      margin: 0.4em 0 0.8em;
+      color: var(--color-navy-dark);
+    }
+    
+    .phase-progress {
+      margin-top: 1em;
+    }
+    
+    .weeks-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+    }
+    
+    .week-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--duration) var(--ease);
+    }
+    
+    .week-card.complete {
+      border-color: #2e7d32;
+      background: linear-gradient(to left, rgba(46, 125, 50, 0.04), var(--color-paper));
+    }
+    
+    .week-header {
+      padding: 1.5em 1.75em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1em;
+      border-bottom: 1px solid transparent;
+      transition: all var(--duration) var(--ease);
+    }
+    
+    .week-card.expanded .week-header {
+      border-bottom-color: var(--color-line);
+    }
+    
+    .week-header:hover {
+      background: rgba(212, 175, 55, 0.04);
+    }
+    
+    .week-num {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--week-color, var(--color-navy));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+    
+    .week-card.complete .week-num::after {
+      content: '✓';
+      position: absolute;
+      bottom: -4px;
+      left: -4px;
+      width: 24px;
+      height: 24px;
+      background: #2e7d32;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      border: 2px solid var(--color-paper);
+    }
+    
+    .week-info {
+      flex: 1;
+    }
+    
+    .week-info h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--color-navy-dark);
+    }
+    
+    .week-info-en {
+      font-family: var(--font-en-display);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--color-ink-muted);
+    }
+    
+    .week-progress-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.75em;
+      flex-shrink: 0;
+    }
+    
+    .week-progress-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: conic-gradient(var(--color-gold) var(--p, 0%), var(--color-cream-dark) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-navy-dark);
+      position: relative;
+    }
+    
+    .week-progress-circle::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: var(--color-paper);
+      border-radius: 50%;
+    }
+    
+    .week-progress-circle span {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .toggle-icon {
+      width: 32px;
+      height: 32px;
+      transition: transform var(--duration) var(--ease);
+      color: var(--color-ink-muted);
+    }
+    
+    .week-card.expanded .toggle-icon {
+      transform: rotate(180deg);
+    }
+    
+    .week-body {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--duration) var(--ease), padding var(--duration) var(--ease);
+    }
+    
+    .week-card.expanded .week-body {
+      padding: 1.5em 1.75em;
+      max-height: 1500px;
+    }
+    
+    .week-output {
+      background: rgba(212, 175, 55, 0.08);
+      border-right: 3px solid var(--color-gold);
+      padding: 1em 1.25em;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25em;
+    }
+    
+    .week-output-label {
+      font-family: var(--font-en-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.3em;
+    }
+    
+    .week-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+    }
+    
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85em;
+      padding: 0.75em 1em;
+      background: rgba(245, 240, 225, 0.4);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+      border: 1.5px solid transparent;
+    }
+    
+    .task-item:hover {
+      background: rgba(212, 175, 55, 0.06);
+      border-color: var(--color-line);
+    }
+    
+    .task-checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--color-ink-muted);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all var(--duration) var(--ease);
+      margin-top: 2px;
+    }
+    
+    .task-item.checked .task-checkbox {
+      background: #2e7d32;
+      border-color: #2e7d32;
+      color: white;
+    }
+    
+    .task-item.checked .task-text {
+      text-decoration: line-through;
+      color: var(--color-ink-muted);
+    }
+    
+    .task-text {
+      flex: 1;
+      line-height: 1.6;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1em;
+      margin-bottom: 2em;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    
+    .reset-section {
+      text-align: center;
+      padding: 2em;
+      margin-top: 3em;
+      background: var(--color-paper);
+      border: 1px dashed var(--color-line);
+      border-radius: var(--radius-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">
+          المساعد الإداري المحترف
+          <span>The Professional Administrative Assistant</span>
+        </div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#tools">الأدوات</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="../index.html">الرئيسية</a>
+          <span>›</span>
+          <a href="../index.html#tools">الأدوات</a>
+          <span>›</span>
+          <span>متتبع ١٢ أسبوع</span>
+        </div>
+        <h1>خطة <span class="gold">١٢ أسبوعاً</span> للتطوير الذاتي</h1>
+        <p class="page-header-en">Your 90-Day Transformation Roadmap</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3em; padding-bottom: 4em;">
+    
+    <!-- إحصائيات عامة -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-num" id="overall-pct">0%</div>
+        <div class="stat-card-label">التقدم العام</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num" id="completed-tasks">0</div>
+        <div class="stat-card-label">مهام مكتملة من ٦٠</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num" id="completed-weeks">0</div>
+        <div class="stat-card-label">أسابيع مكتملة من ١٢</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num" id="streak">٠</div>
+        <div class="stat-card-label">الأسبوع الحالي</div>
+      </div>
+    </div>
+
+    <div class="box box-gold">
+      <h4>💡 كيف تستفيد من هذه الخطة؟</h4>
+      <p>هذه ليست "أمنيات" — هي خارطة طريق أسبوعية بمهام محددة. اختر <strong>أسبوعك الحالي</strong>، اقرأ المهام، طبّق ما تستطيع. كل مهمة تنجزها تُحفظ تلقائياً. لا حاجة للتسجيل، ولا حساب، فقط طبّق.</p>
+    </div>
+
+    <!-- نظرة عامة على المراحل الثلاث -->
+    <h2 style="text-align: center; margin-top: 3em;">رحلة الـ٩٠ يوماً</h2>
+    <div class="phases-overview">
+      <div class="phase-card month-1">
+        <div class="phase-num">Month 01 · أسابيع ١-٤</div>
+        <h3>الأساسيات</h3>
+        <p style="color: var(--color-ink-soft); font-size: 0.95rem;">
+          بناء الأنظمة الشخصية: إدارة الوقت، البريد، الملفات، والاختصارات.
+        </p>
+        <div class="phase-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="month-1-fill"></div>
+          </div>
+          <div class="progress-stats" style="margin-top: 0.5em;">
+            <span id="month-1-stats">٠ من ٢٠ مهمة</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phase-card month-2">
+        <div class="phase-num">Month 02 · أسابيع ٥-٨</div>
+        <h3>التواصل والعلاقات</h3>
+        <p style="color: var(--color-ink-soft); font-size: 0.95rem;">
+          بناء العلاقات المهنية: الاجتماعات، التواصل المتقدم، المدير، الزملاء.
+        </p>
+        <div class="phase-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="month-2-fill"></div>
+          </div>
+          <div class="progress-stats" style="margin-top: 0.5em;">
+            <span id="month-2-stats">٠ من ٢٠ مهمة</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phase-card month-3">
+        <div class="phase-num">Month 03 · أسابيع ٩-١٢</div>
+        <h3>التميز الاستراتيجي</h3>
+        <p style="color: var(--color-ink-soft); font-size: 0.95rem;">
+          الانتقال للاحتراف: الذكاء الاصطناعي، تحسين العمليات، التطوير الاستراتيجي.
+        </p>
+        <div class="phase-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="month-3-fill"></div>
+          </div>
+          <div class="progress-stats" style="margin-top: 0.5em;">
+            <span id="month-3-stats">٠ من ٢٠ مهمة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 3em;">الأسابيع الـ١٢</h2>
+    <p style="color: var(--color-ink-soft); margin-bottom: 2em;">اضغط على أي أسبوع لعرض مهامه. تقدّمك يُحفظ تلقائياً.</p>
+    
+    <div id="weeks-container" class="weeks-container"></div>
+    
+    <div class="reset-section">
+      <h3 style="margin-top: 0;">إعادة تعيين الخطة</h3>
+      <p style="color: var(--color-ink-muted);">إذا أردت البدء من جديد، يمكنك مسح كل تقدّمك (لا يمكن التراجع عن هذا).</p>
+      <button class="btn btn-outline" id="reset-progress-btn">🔄 إعادة التعيين</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>المنصة التفاعلية مرخصة تحت MIT License — © ٢٠٢٦ Eng. Kaasem Mohammad Al-Daaas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../data/weekly-plan.js"></script>
+  <script>
+    function toAr(num) {
+      return String(num).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+    
+    function buildWeeks() {
+      const container = document.getElementById('weeks-container');
+      
+      container.innerHTML = WEEKLY_PLAN.map(week => {
+        const tasks = week.tasks.map(task => {
+          const checked = Storage.getWeeklyTask(week.week, task.id);
+          return `
+            <div class="task-item ${checked ? 'checked' : ''}" data-week="${week.week}" data-task="${task.id}">
+              <div class="task-checkbox">${checked ? '✓' : ''}</div>
+              <div class="task-text">${task.text}</div>
+            </div>
+          `;
+        }).join('');
+        
+        const completedCount = week.tasks.filter(t => Storage.getWeeklyTask(week.week, t.id)).length;
+        const totalCount = week.tasks.length;
+        const pct = Math.round((completedCount / totalCount) * 100);
+        const isComplete = completedCount === totalCount;
+        
+        return `
+          <article class="week-card ${isComplete ? 'complete' : ''}" data-week-card="${week.week}">
+            <div class="week-header" data-toggle="${week.week}">
+              <div class="week-num" style="--week-color: ${week.color}">${toAr(week.week)}</div>
+              <div class="week-info">
+                <div style="font-family: var(--font-en-display); font-size: 0.8rem; color: var(--color-ink-muted); letter-spacing: 0.15em; text-transform: uppercase;">
+                  Week ${String(week.week).padStart(2, '0')} · ${week.phase}
+                </div>
+                <h3>${week.title}</h3>
+                <div class="week-info-en">${week.titleEn}</div>
+              </div>
+              <div class="week-progress-mini">
+                <div class="week-progress-circle" style="--p: ${pct}%">
+                  <span>${toAr(completedCount)}/${toAr(totalCount)}</span>
+                </div>
+                <svg class="toggle-icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="week-body">
+              <div class="week-output">
+                <div class="week-output-label">المخرَج المتوقع</div>
+                <div>${week.output}</div>
+              </div>
+              <h4 style="margin: 0 0 0.75em;">المهام (${toAr(totalCount)})</h4>
+              <div class="week-tasks">${tasks}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      
+      // ربط أحداث التوسع
+      container.addEventListener('click', (e) => {
+        const header = e.target.closest('.week-header');
+        if (header && !e.target.closest('.task-item')) {
+          const card = header.closest('.week-card');
+          card.classList.toggle('expanded');
+        }
+        
+        const taskEl = e.target.closest('.task-item');
+        if (taskEl) {
+          const week = parseInt(taskEl.dataset.week);
+          const taskId = taskEl.dataset.task;
+          const isChecked = taskEl.classList.toggle('checked');
+          taskEl.querySelector('.task-checkbox').textContent = isChecked ? '✓' : '';
+          
+          Storage.toggleWeeklyTask(week, taskId, isChecked);
+          
+          if (isChecked) {
+            showToast('🎉 مهمة مكتملة! استمر', 'success');
+          }
+          
+          // تحديث الـ UI
+          updateWeekCard(week);
+          updateOverallStats();
+        }
+      });
+    }
+    
+    function updateWeekCard(weekNum) {
+      const week = WEEKLY_PLAN.find(w => w.week === weekNum);
+      const card = document.querySelector(`[data-week-card="${weekNum}"]`);
+      if (!card) return;
+      
+      const completed = week.tasks.filter(t => Storage.getWeeklyTask(weekNum, t.id)).length;
+      const total = week.tasks.length;
+      const pct = Math.round((completed / total) * 100);
+      
+      const circle = card.querySelector('.week-progress-circle');
+      circle.style.setProperty('--p', `${pct}%`);
+      circle.querySelector('span').textContent = `${toAr(completed)}/${toAr(total)}`;
+      
+      if (completed === total) {
+        card.classList.add('complete');
+        if (!card.dataset.celebrated) {
+          showToast(`🏆 أكملت الأسبوع ${toAr(weekNum)}! إنجاز رائع`, 'success');
+          card.dataset.celebrated = 'true';
+        }
+      } else {
+        card.classList.remove('complete');
+      }
+    }
+    
+    function updateOverallStats() {
+      let totalCompleted = 0;
+      let totalTasks = 0;
+      let weeksComplete = 0;
+      let phaseStats = { 1: { completed: 0, total: 0 }, 2: { completed: 0, total: 0 }, 3: { completed: 0, total: 0 } };
+      
+      WEEKLY_PLAN.forEach(week => {
+        const completed = week.tasks.filter(t => Storage.getWeeklyTask(week.week, t.id)).length;
+        totalCompleted += completed;
+        totalTasks += week.tasks.length;
+        if (completed === week.tasks.length) weeksComplete++;
+        
+        const month = week.week <= 4 ? 1 : week.week <= 8 ? 2 : 3;
+        phaseStats[month].completed += completed;
+        phaseStats[month].total += week.tasks.length;
+      });
+      
+      const overallPct = Math.round((totalCompleted / totalTasks) * 100);
+      
+      document.getElementById('overall-pct').textContent = `${toAr(overallPct)}%`;
+      document.getElementById('completed-tasks').textContent = toAr(totalCompleted);
+      document.getElementById('completed-weeks').textContent = toAr(weeksComplete);
+      
+      // تحديد الأسبوع الحالي (أول أسبوع غير مكتمل)
+      const currentWeek = WEEKLY_PLAN.find(w => 
+        w.tasks.filter(t => Storage.getWeeklyTask(w.week, t.id)).length < w.tasks.length
+      );
+      document.getElementById('streak').textContent = currentWeek ? toAr(currentWeek.week) : 'تم!';
+      
+      // تحديث المراحل
+      [1, 2, 3].forEach(m => {
+        const pct = phaseStats[m].total ? Math.round((phaseStats[m].completed / phaseStats[m].total) * 100) : 0;
+        document.getElementById(`month-${m}-fill`).style.width = `${pct}%`;
+        document.getElementById(`month-${m}-stats`).textContent = 
+          `${toAr(phaseStats[m].completed)} من ${toAr(phaseStats[m].total)} مهمة`;
+      });
+    }
+    
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      if (confirm('هل أنت متأكد؟ سيتم مسح كل تقدّمك في خطة الـ١٢ أسبوع. لا يمكن التراجع.')) {
+        Storage.set('weeklyTasks', {});
+        buildWeeks();
+        updateOverallStats();
+        showToast('تم إعادة التعيين', 'success');
+      }
+    });
+    
+    // فتح الأسبوع الحالي تلقائياً
+    function expandCurrentWeek() {
+      const data = Storage.get('weeklyTasks') || {};
+      let currentWeek = 1;
+      
+      for (const week of WEEKLY_PLAN) {
+        const completed = week.tasks.filter(t => Storage.getWeeklyTask(week.week, t.id)).length;
+        if (completed < week.tasks.length) {
+          currentWeek = week.week;
+          break;
+        }
+        currentWeek = week.week;
+      }
+      
+      const card = document.querySelector(`[data-week-card="${currentWeek}"]`);
+      if (card) card.classList.add('expanded');
+    }
+    
+    buildWeeks();
+    updateOverallStats();
+    expandCurrentWeek();
+  </script>
+</body>
+</html>

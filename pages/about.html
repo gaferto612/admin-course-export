@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عن الكورس — المساعد الإداري المحترف</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1f44' rx='12'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-weight='900' font-size='60' fill='%23d4af37' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .about-section {
+      background: var(--color-paper);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: 2em;
+      margin-bottom: 1.5em;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 768px) {
+      .about-section { padding: 2.5em 3em; }
+    }
+    .about-section h2 {
+      color: var(--color-navy-dark);
+      margin-top: 0;
+      padding-bottom: 0.5em;
+      border-bottom: 2px solid var(--color-gold);
+    }
+    .about-section h3 {
+      color: var(--color-navy);
+      margin-top: 1.5em;
+    }
+    
+    .author-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2em;
+      align-items: center;
+      background: linear-gradient(135deg, var(--color-navy-dark) 0%, var(--color-navy) 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 2.5em;
+      margin-bottom: 1.5em;
+    }
+    @media (max-width: 700px) {
+      .author-card { grid-template-columns: 1fr; text-align: center; }
+    }
+    
+    .author-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-display);
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--color-navy-dark);
+      flex-shrink: 0;
+      border: 4px solid var(--color-gold);
+    }
+    .author-card h2 {
+      color: var(--color-gold-light);
+      border: none;
+      margin: 0 0 0.2em 0;
+      padding: 0;
+    }
+    .author-card p {
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 0.6em;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1em;
+      margin: 1.5em 0;
+    }
+    @media (min-width: 700px) {
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .feature-item {
+      display: flex;
+      gap: 0.8em;
+      align-items: flex-start;
+      padding: 1em;
+      background: var(--color-cream);
+      border-radius: var(--radius-md);
+    }
+    .feature-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: var(--color-navy-dark);
+      color: var(--color-gold-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .feature-content h4 {
+      margin: 0 0 0.3em 0;
+      color: var(--color-navy-dark);
+    }
+    .feature-content p {
+      margin: 0;
+      color: var(--color-ink-soft);
+      font-size: 0.92rem;
+    }
+    
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1em;
+      margin: 1.5em 0;
+    }
+    @media (min-width: 600px) {
+      .stat-row { grid-template-columns: repeat(4, 1fr); }
+    }
+    .big-stat {
+      text-align: center;
+      padding: 1.5em;
+      background: var(--color-cream);
+      border-radius: var(--radius-md);
+      border-top: 4px solid var(--color-gold);
+    }
+    .big-stat-num {
+      font-family: var(--font-en-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--color-navy-dark);
+      line-height: 1;
+    }
+    .big-stat-label {
+      font-size: 0.85rem;
+      color: var(--color-ink-soft);
+      margin-top: 0.4em;
+    }
+    
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 1.5em 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--color-gold);
+    }
+    .timeline li {
+      position: relative;
+      padding-right: 3em;
+      margin-bottom: 1.2em;
+    }
+    .timeline li::before {
+      content: '';
+      position: absolute;
+      right: 7px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      background: var(--color-gold);
+      border-radius: 50%;
+      border: 3px solid var(--color-paper);
+    }
+    .timeline li strong {
+      display: block;
+      color: var(--color-navy-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="site-logo">
+        <div class="site-logo-mark">K</div>
+        <div class="site-logo-text">المساعد الإداري المحترف<span>The Professional Administrative Assistant</span></div>
+      </a>
+      <ul class="site-nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#chapters">الفصول</a></li>
+        <li><a href="../index.html#tools">الأدوات</a></li>
+        <li><a href="about.html" class="active">عن الكورس</a></li>
+      </ul>
+      <button class="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html#chapters">الفصول</a>
+    <a href="../index.html#tools">الأدوات</a>
+    <a href="about.html">عن الكورس</a>
+  </div>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>/</span>
+        <span>عن الكورس</span>
+      </nav>
+      <h1>عن الكورس والمؤلف</h1>
+      <p class="page-header-en">About the Course and Author</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2em 0 5em 0;">
+    
+    <div class="author-card">
+      <div class="author-avatar">K</div>
+      <div>
+        <div style="color: var(--color-gold-light); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 0.5em;">AUTHOR · المؤلف</div>
+        <h2>Eng. Kaasem Mohammad Al-Daaas</h2>
+        <p>المهندس قاسم محمد الدعّاس — مؤلف "المساعد الإداري المحترف"</p>
+        <p>دليل عملي شامل لكل من يسعى لتحويل دوره في المكتب من تنفيذي إلى استراتيجي، يجمع بين الخبرة العملية في الإدارة المكتبية والاطلاع على أحدث الأدوات والتقنيات.</p>
+      </div>
+    </div>
+
+    <section class="about-section">
+      <h2>لماذا هذا الكورس؟</h2>
+      <p>المساعد الإداري ليس مجرد "موظف ينفّذ المهام"—هو <strong>العمود الفقري للمؤسسة</strong>. لكن معظم الكتب والدورات في هذا المجال تتعامل مع الموضوع نظرياً، وتترك القارئ يبحث بنفسه عن القوالب والأدوات والتطبيقات.</p>
+      <p>هذا الكورس مختلف. بُني ليكون <strong>تفاعلياً وعملياً</strong> من البداية: ١٨ فصلاً متعمّقاً، أكثر من ١٥ أداة تشتغل فعلاً (مولّد بريد، متتبع تقدم، مكتبة AI...)، وخطة تطوير ذاتي على ١٢ أسبوعاً يمكنك تتبعها داخل الموقع.</p>
+      
+      <div class="stat-row">
+        <div class="big-stat">
+          <div class="big-stat-num">١٨</div>
+          <div class="big-stat-label">فصل تفاعلي</div>
+        </div>
+        <div class="big-stat">
+          <div class="big-stat-num">١٥+</div>
+          <div class="big-stat-label">أداة عملية</div>
+        </div>
+        <div class="big-stat">
+          <div class="big-stat-num">٥٠+</div>
+          <div class="big-stat-label">قالب جاهز</div>
+        </div>
+        <div class="big-stat">
+          <div class="big-stat-num">٢٢</div>
+          <div class="big-stat-label">AI Prompt</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>لمن هذا الكورس؟</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="feature-icon">👤</div>
+          <div class="feature-content">
+            <h4>المساعد الإداري الحالي</h4>
+            <p>الذي يريد ترقية مهاراته من تنفيذية إلى استراتيجية</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌟</div>
+          <div class="feature-content">
+            <h4>الباحث عن وظيفة</h4>
+            <p>الذي يستعد لمقابلات في وظائف إدارية</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👔</div>
+          <div class="feature-content">
+            <h4>السكرتير التنفيذي</h4>
+            <p>الذي يريد تحديث أدواته بأحدث التقنيات (AI)</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🏢</div>
+          <div class="feature-content">
+            <h4>مدير المكتب</h4>
+            <p>الذي يريد بناء أنظمة محترفة لفريقه</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>كيف يعمل الكورس</h2>
+      <ul class="timeline">
+        <li>
+          <strong>اقرأ الفصول بترتيبك</strong>
+          <p style="margin: 0.3em 0; color: var(--color-ink-soft);">كل فصل ١٥-٣٥ دقيقة. ابدأ من الأول أو اقفز لما يهمك. التقدم يُحفظ تلقائياً.</p>
+        </li>
+        <li>
+          <strong>طبّق بالأدوات التفاعلية</strong>
+          <p style="margin: 0.3em 0; color: var(--color-ink-soft);">كل فصل يربطك بأداة عملية. لا تكتفِ بالقراءة—جرّب فوراً.</p>
+        </li>
+        <li>
+          <strong>تابع تقدمك في لوحة التقدم</strong>
+          <p style="margin: 0.3em 0; color: var(--color-ink-soft);">رؤية تقدمك بصرياً تحفّزك للاستمرار.</p>
+        </li>
+        <li>
+          <strong>اتّبع خطة الـ ١٢ أسبوع</strong>
+          <p style="margin: 0.3em 0; color: var(--color-ink-soft);">٦٠ مهمة موزّعة على ١٢ أسبوعاً تحوّلك من العادي إلى الاستثنائي.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>تقنياً: كيف بُني هذا الكورس؟</h2>
+      <p>الكورس بُني كموقع <strong>ثابت (Static Site)</strong> لا يحتاج خادم خلفي. كل بياناتك (التقدم، الأدوات، الخطط) تُحفظ في متصفحك بـ <code>localStorage</code>—لا تذهب لأي خادم خارجي.</p>
+      
+      <h3>المميزات التقنية</h3>
+      <ul>
+        <li><strong>HTML/CSS/JavaScript نقي</strong> — لا فريم وورك ضخم، تحميل سريع</li>
+        <li><strong>دعم RTL كامل</strong> للعربية مع خطوط Tajawal و Amiri</li>
+        <li><strong>متجاوب مع الجوال</strong> — يشتغل على الموبايل والديسكتوب</li>
+        <li><strong>يعمل أوفلاين</strong> بعد تحميل الموقع — فقط الذكاء الاصطناعي يحتاج إنترنت</li>
+        <li><strong>مفتوح المصدر</strong> — متاح على GitHub لمن يريد التعديل أو التطوير</li>
+        <li><strong>خصوصية كاملة</strong> — لا تتبّع، لا حسابات، لا إعلانات</li>
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>كيف تنشره على GitHub Pages؟</h2>
+      <ol>
+        <li>أنشئ مستودع جديد على GitHub</li>
+        <li>ارفع كل ملفات هذا المشروع للمستودع</li>
+        <li>اذهب إلى <strong>Settings → Pages</strong></li>
+        <li>اختر "Deploy from a branch" واختر <code>main</code></li>
+        <li>انتظر دقيقتين، ستحصل على رابط مثل: <code>username.github.io/repo-name</code></li>
+      </ol>
+      <p>تفاصيل أكثر في ملف <a href="../README.md">README.md</a></p>
+    </section>
+
+    <section class="about-section" style="text-align: center; background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-paper) 100%);">
+      <h2 style="border: none;">جاهز للبدء؟</h2>
+      <p>ابدأ من الفصل الأول، أو تصفّح الأدوات مباشرة.</p>
+      <div style="display: flex; gap: 1em; justify-content: center; flex-wrap: wrap; margin-top: 1.5em;">
+        <a href="chapter-01.html" class="btn btn-primary">📚 ابدأ الفصل الأول</a>
+        <a href="../index.html#tools" class="btn btn-ghost">🛠️ تصفّح الأدوات</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 المساعد الإداري المحترف — Eng. Kaasem Mohammad Al-Daaas</p>
+    </div>
+  </footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
